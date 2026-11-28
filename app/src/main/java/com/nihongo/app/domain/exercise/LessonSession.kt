@@ -18,7 +18,7 @@ class LessonSession(exercises: List<Exercise>, private val maxRepeats: Int = 2) 
     private val _mistakes = LinkedHashSet<String>()
     val mistakes: Set<String> get() = _mistakes
 
-    val current: Exercise? get() = queue.firstOrNull()
+    val current: Exercise? get() = queue.firstOrNull()?.exercise
     val isFinished: Boolean get() = queue.isEmpty()
     val remaining: Int get() = queue.size
 

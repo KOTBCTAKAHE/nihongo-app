@@ -6,6 +6,7 @@ import android.media.MediaPlayer
 import android.media.PlaybackParams
 import android.util.Log
 import com.nihongo.app.domain.model.Furigana
+import com.nihongo.app.domain.repository.SettingsRepository
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -30,8 +31,14 @@ object AudioKey {
 class Speaker @Inject constructor(
     @ApplicationContext private val context: Context,
     private val tts: TtsManager,
+    settings: SettingsRepository,
 ) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    @Volatile private var speed: Float = 1.0f
+
+    init {
+        scope.launch { settings.settings.collect { speed = it.audioSpeed } }
+    }
     @Volatile private var available: Set<String>? = null
     private var player: MediaPlayer? = null
 
@@ -49,7 +56,7 @@ class Speaker @Inject constructor(
         if (text.isBlank()) return
         scope.launch {
             val key = AudioKey.of(text)
-            if (key in index()) play(key, slow) else tts.speak(text, slow)
+            if (key in index()) play(key, slow) else tts.speak(text, slow, speed)
         }
     }
 
@@ -68,7 +75,8 @@ class Speaker @Inject constructor(
             mp.setDataSource(afd.fileDescriptor, afd.startOffset, afd.length)
             afd.close()
             mp.prepare()
-            if (slow) mp.playbackParams = PlaybackParams().setSpeed(0.7f)
+            val rate = (if (slow) speed * 0.7f else speed).coerceIn(0.4f, 1.5f)
+            if (rate != 1.0f) mp.playbackParams = PlaybackParams().setSpeed(rate)
             mp.setOnCompletionListener { it.release(); if (player === it) player = null }
             mp.start()
             player = mp

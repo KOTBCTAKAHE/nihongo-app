@@ -121,6 +121,7 @@ interface SettingsRepository {
     suspend fun setGoal(type: GoalType, value: Int)
     suspend fun setReminder(enabled: Boolean, hour: Int, minute: Int)
     suspend fun setJapaneseFontScale(scale: Float)
+    suspend fun setAudioSpeed(speed: Float)
     suspend fun replaceAll(settings: UserSettings)
     val onboarded: Flow<Boolean>
     suspend fun setOnboarded()

@@ -95,12 +95,17 @@ def render(text: str):
     s = synth_text(text)
     if not s or set(s) <= set("ッっーン。、"):
         return key, "skip"
+    plain_len = len(re.sub(r"[。、！？\s]", "", s))
+    # Медленнее, чем по умолчанию: для новичков. Короткие — ещё медленнее.
+    speed = 0.65 if plain_len <= 3 else 0.75 if plain_len <= 12 else 0.8
     try:
-        x, sr = pyopenjtalk.tts(s)
+        x, sr = pyopenjtalk.tts(s, speed=speed)
     except Exception as e:  # noqa: BLE001
         return key, f"error {e}"
     if len(x) < sr * 0.05:
         return key, "skip"
+    # Паузы: 0.15 с в начале (чтобы плеер не «съедал» начало) и 0.3 с в конце.
+    x = np.concatenate([np.zeros(int(sr * 0.15)), x, np.zeros(int(sr * 0.3))])
     x = np.clip(x, -32768, 32767).astype(np.int16)
     with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as tmp:
         with wave.open(tmp.name, "wb") as w:
@@ -109,8 +114,7 @@ def render(text: str):
             w.setframerate(sr)
             w.writeframes(x.tobytes())
         subprocess.run(
-            ["ffmpeg", "-loglevel", "error", "-y", "-i", tmp.name, "-af", "silenceremove=start_periods=1:start_threshold=-50dB",
-             "-ac", "1", "-ar", "22050", "-c:a", "libvorbis", "-q:a", "1", dst],
+            ["ffmpeg", "-loglevel", "error", "-y", "-i", tmp.name, "-ac", "1", "-ar", "22050", "-c:a", "libvorbis", "-q:a", "1", dst],
             check=True,
         )
         os.unlink(tmp.name)

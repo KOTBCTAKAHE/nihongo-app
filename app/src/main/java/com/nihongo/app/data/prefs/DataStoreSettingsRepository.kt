@@ -35,6 +35,7 @@ class DataStoreSettingsRepository @Inject constructor(
         val REMINDER_MINUTE = intPreferencesKey("reminder_minute")
         val JP_SCALE = floatPreferencesKey("jp_font_scale")
         val ONBOARDED = booleanPreferencesKey("onboarded")
+        val AUDIO_SPEED = floatPreferencesKey("audio_speed")
         val SEEN = stringSetPreferencesKey("seen_achievements")
     }
 
@@ -51,6 +52,7 @@ class DataStoreSettingsRepository @Inject constructor(
             reminderHour = p[Keys.REMINDER_HOUR] ?: d.reminderHour,
             reminderMinute = p[Keys.REMINDER_MINUTE] ?: d.reminderMinute,
             japaneseFontScale = p[Keys.JP_SCALE] ?: d.japaneseFontScale,
+            audioSpeed = p[Keys.AUDIO_SPEED] ?: d.audioSpeed,
         )
     }
 
@@ -77,6 +79,10 @@ class DataStoreSettingsRepository @Inject constructor(
         dataStore.edit { it[Keys.JP_SCALE] = scale.coerceIn(0.8f, 2.0f) }
     }
 
+    override suspend fun setAudioSpeed(speed: Float) {
+        dataStore.edit { it[Keys.AUDIO_SPEED] = speed.coerceIn(0.5f, 1.5f) }
+    }
+
     override val onboarded: Flow<Boolean> = dataStore.data.map { it[Keys.ONBOARDED] ?: false }
     override suspend fun setOnboarded() { dataStore.edit { it[Keys.ONBOARDED] = true } }
     override val seenAchievements: Flow<Set<String>> = dataStore.data.map { it[Keys.SEEN] ?: emptySet() }
@@ -96,6 +102,7 @@ class DataStoreSettingsRepository @Inject constructor(
             it[Keys.REMINDER_HOUR] = settings.reminderHour.coerceIn(0, 23)
             it[Keys.REMINDER_MINUTE] = settings.reminderMinute.coerceIn(0, 59)
             it[Keys.JP_SCALE] = settings.japaneseFontScale.coerceIn(0.8f, 2.0f)
+            it[Keys.AUDIO_SPEED] = settings.audioSpeed.coerceIn(0.5f, 1.5f)
         }
     }
 

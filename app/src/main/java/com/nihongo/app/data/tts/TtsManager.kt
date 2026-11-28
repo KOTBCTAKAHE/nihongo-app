@@ -52,7 +52,7 @@ class TtsManager @Inject constructor(
     }
 
     /** Произносит текст; разметка фуриганы заменяется чтением каной. */
-    fun speak(text: String, slow: Boolean = false) {
+    fun speak(text: String, slow: Boolean = false, speed: Float = 1.0f) {
         val engine = tts
         if (engine == null || _state.value == TtsState.INITIALIZING) {
             pending = text
@@ -61,7 +61,7 @@ class TtsManager @Inject constructor(
         }
         if (_state.value != TtsState.READY) return
         runCatching {
-            engine.setSpeechRate(if (slow) 0.6f else 0.9f)
+            engine.setSpeechRate((if (slow) 0.5f else 0.75f) * speed)
             engine.speak(Furigana.reading(text), TextToSpeech.QUEUE_FLUSH, null, "nihongo")
         }.onFailure { Log.w("TtsManager", "speak failed", it) }
     }

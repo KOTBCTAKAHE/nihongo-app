@@ -107,6 +107,7 @@ class SettingsViewModel @Inject constructor(
     fun setNewPerDay(n: Int) = io { repo.setNewItemsPerDay(n) }
     fun setGoal(t: GoalType, v: Int) = io { repo.setGoal(t, v) }
     fun setJpScale(s: Float) = io { repo.setJapaneseFontScale(s) }
+    fun setAudioSpeed(s: Float) = io { repo.setAudioSpeed(s) }
 
     private fun io(block: suspend () -> Unit) {
         viewModelScope.launch { block() }
@@ -150,6 +151,20 @@ fun SettingsScreen(onOpenAbout: () -> Unit, viewModel: SettingsViewModel = hiltV
                         "Системный синтезатор используется, только если записи нет.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Text(
+                    "Скорость: ${(s.audioSpeed * 100).roundToInt()}%" + when {
+                        s.audioSpeed < 0.8f -> " (очень медленно)"
+                        s.audioSpeed < 0.95f -> " (медленно)"
+                        s.audioSpeed > 1.1f -> " (быстро)"
+                        else -> " (обычно)"
+                    },
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+                Slider(
+                    value = s.audioSpeed,
+                    onValueChange = { viewModel.setAudioSpeed((it * 20).roundToInt() / 20f) },
+                    valueRange = 0.5f..1.3f,
                 )
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     com.nihongo.app.ui.components.SpeakButton("こんにちは")

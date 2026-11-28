@@ -16,8 +16,8 @@ android {
         applicationId = "com.nihongo.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = (System.getenv("VERSION_CODE") ?: "3").toInt()
-        versionName = (System.getenv("VERSION_NAME") ?: "1.1.0")
+        versionCode = (System.getenv("VERSION_CODE") ?: "4").toInt()
+        versionName = (System.getenv("VERSION_NAME") ?: "1.1.1")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables { useSupportLibrary = true }
     }

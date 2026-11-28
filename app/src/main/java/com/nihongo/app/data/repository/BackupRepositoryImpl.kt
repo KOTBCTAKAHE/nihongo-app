@@ -39,7 +39,7 @@ import javax.inject.Singleton
 @Serializable data class BackupSettings(
     val themeMode: String, val showFurigana: Boolean, val romajiMode: String, val newItemsPerDay: Int,
     val goalType: String, val goalValue: Int, val reminderEnabled: Boolean, val reminderHour: Int,
-    val reminderMinute: Int, val japaneseFontScale: Float,
+    val reminderMinute: Int, val japaneseFontScale: Float, val audioSpeed: Float = 1.0f,
 )
 
 @Serializable
@@ -73,7 +73,7 @@ object BackupCodec {
 
     fun settingsOf(s: UserSettings) = BackupSettings(
         s.themeMode.name, s.showFurigana, s.romajiMode.name, s.newItemsPerDay, s.goalType.name, s.goalValue,
-        s.reminderEnabled, s.reminderHour, s.reminderMinute, s.japaneseFontScale,
+        s.reminderEnabled, s.reminderHour, s.reminderMinute, s.japaneseFontScale, s.audioSpeed,
     )
 
     fun settingsFrom(b: BackupSettings): UserSettings {
@@ -89,6 +89,7 @@ object BackupCodec {
             reminderHour = b.reminderHour,
             reminderMinute = b.reminderMinute,
             japaneseFontScale = b.japaneseFontScale,
+            audioSpeed = b.audioSpeed,
         )
     }
 }

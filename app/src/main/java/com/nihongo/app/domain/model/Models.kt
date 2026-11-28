@@ -147,6 +147,8 @@ data class UserSettings(
     val reminderHour: Int = 19,
     val reminderMinute: Int = 0,
     val japaneseFontScale: Float = 1.15f,
+    /** Скорость воспроизведения озвучки (1.0 — как записано). */
+    val audioSpeed: Float = 1.0f,
 ) {
     fun showRomajiFor(stage: Stage): Boolean = when (romajiMode) {
         RomajiMode.ALWAYS -> true

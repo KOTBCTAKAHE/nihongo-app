@@ -2,6 +2,8 @@ package com.nihongo.app.data.db
 
 import androidx.room.Database
 import androidx.room.RoomDatabase
+import androidx.room.migration.Migration
+import androidx.sqlite.db.SupportSQLiteDatabase
 
 @Database(
     entities = [
@@ -16,7 +18,7 @@ import androidx.room.RoomDatabase
         DailyActivityEntity::class,
         MockExamResultEntity::class,
     ],
-    version = 1,
+    version = 2,
     exportSchema = true,
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -30,5 +32,12 @@ abstract class AppDatabase : RoomDatabase() {
 
     companion object {
         const val NAME = "nihongo.db"
+
+        /** v2: payload уроков (чтение, экзамены, повторения). */
+        val MIGRATION_1_2 = object : Migration(1, 2) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE lessons ADD COLUMN payloadJson TEXT")
+            }
+        }
     }
 }

@@ -74,6 +74,21 @@ class DataStoreSettingsRepository @Inject constructor(
         dataStore.edit { it[Keys.JP_SCALE] = scale.coerceIn(0.8f, 2.0f) }
     }
 
+    override suspend fun replaceAll(settings: UserSettings) {
+        dataStore.edit {
+            it[Keys.THEME] = settings.themeMode.name
+            it[Keys.FURIGANA] = settings.showFurigana
+            it[Keys.ROMAJI] = settings.romajiMode.name
+            it[Keys.NEW_PER_DAY] = settings.newItemsPerDay.coerceIn(1, 50)
+            it[Keys.GOAL_TYPE] = settings.goalType.name
+            it[Keys.GOAL_VALUE] = settings.goalValue.coerceIn(1, 500)
+            it[Keys.REMINDER_ON] = settings.reminderEnabled
+            it[Keys.REMINDER_HOUR] = settings.reminderHour.coerceIn(0, 23)
+            it[Keys.REMINDER_MINUTE] = settings.reminderMinute.coerceIn(0, 59)
+            it[Keys.JP_SCALE] = settings.japaneseFontScale.coerceIn(0.8f, 2.0f)
+        }
+    }
+
     private inline fun <reified E : Enum<E>> enumOr(name: String?, default: E): E =
         name?.let { n -> enumValues<E>().firstOrNull { it.name == n } } ?: default
 }

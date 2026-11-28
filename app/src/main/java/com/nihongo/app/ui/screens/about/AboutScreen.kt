@@ -39,6 +39,20 @@ private val sources = listOf(
         usage = "Контуры и порядок черт каны и кандзи для упражнений на написание.",
     ),
     Source(
+        name = "Списки слов JLPT",
+        author = "Jonathan Waller (tanos.co.uk); open-anki-jlpt-decks (Jamie Sinclair)",
+        license = "CC BY 4.0 / MIT; значения — JMdict (CC BY-SA 4.0)",
+        url = "https://github.com/jamsinclair/open-anki-jlpt-decks",
+        usage = "Состав словаря уровней N5 и N4 и чтения слов.",
+    ),
+    Source(
+        name = "kanji-data",
+        author = "David Luz Gouveia",
+        license = "MIT; данные KANJIDIC2 — CC BY-SA 4.0",
+        url = "https://github.com/davidluzgouveia/kanji-data",
+        usage = "Распределение кандзи по уровням JLPT, чтения и число черт.",
+    ),
+    Source(
         name = "Noto Sans JP",
         author = "Google, Adobe",
         license = "SIL Open Font License 1.1",

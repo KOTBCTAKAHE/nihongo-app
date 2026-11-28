@@ -9,10 +9,13 @@ import javax.inject.Singleton
 interface TimeProvider {
     fun now(): Long
     fun today(): LocalDate
+    fun zone(): ZoneId
+    fun startOfToday(): Long = today().atStartOfDay(zone()).toInstant().toEpochMilli()
 }
 
 @Singleton
 class SystemTimeProvider @Inject constructor() : TimeProvider {
     override fun now(): Long = System.currentTimeMillis()
-    override fun today(): LocalDate = LocalDate.now(ZoneId.systemDefault())
+    override fun zone(): ZoneId = ZoneId.systemDefault()
+    override fun today(): LocalDate = LocalDate.now(zone())
 }

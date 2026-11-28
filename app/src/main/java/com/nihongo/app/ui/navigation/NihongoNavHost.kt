@@ -26,6 +26,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.nihongo.app.ui.screens.about.AboutScreen
 import com.nihongo.app.ui.screens.dictionary.DictionaryScreen
+import com.nihongo.app.ui.screens.exam.ExamScreen
 import com.nihongo.app.ui.screens.home.HomeScreen
 import com.nihongo.app.ui.screens.lesson.LessonScreen
 import com.nihongo.app.ui.screens.path.PathScreen
@@ -42,7 +43,9 @@ object Routes {
     const val REVIEW = "review"
     const val ABOUT = "about"
     const val LESSON = "lesson/{lessonId}"
+    const val EXAM = "exam/{lessonId}"
     fun lesson(id: String) = "lesson/$id"
+    fun exam(id: String) = "exam/$id"
 }
 
 private data class TopDestination(val route: String, val label: String, val icon: ImageVector)
@@ -103,7 +106,18 @@ fun NihongoNavHost(navController: NavHostController = rememberNavController()) {
                 Routes.LESSON,
                 arguments = listOf(navArgument("lessonId") { type = NavType.StringType }),
             ) {
-                LessonScreen(onBack = { navController.popBackStack() })
+                LessonScreen(
+                    onBack = { navController.popBackStack() },
+                    onOpenExam = { id ->
+                        navController.navigate(Routes.exam(id)) { popUpTo(Routes.LESSON) { inclusive = true } }
+                    },
+                )
+            }
+            composable(
+                Routes.EXAM,
+                arguments = listOf(navArgument("lessonId") { type = NavType.StringType }),
+            ) {
+                ExamScreen(onBack = { navController.popBackStack() })
             }
         }
     }

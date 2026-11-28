@@ -1,5 +1,22 @@
 package com.nihongo.app.ui.screens.settings
 
+import android.Manifest
+import android.app.TimePickerDialog
+import android.content.Context
+import android.content.pm.PackageManager
+import android.net.Uri
+import android.os.Build
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.ui.platform.LocalContext
+import androidx.core.content.ContextCompat
+import com.nihongo.app.domain.repository.BackupRepository
+import com.nihongo.app.domain.repository.ReminderScheduler
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.withContext
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -44,7 +61,43 @@ import kotlin.math.roundToInt
 @HiltViewModel
 class SettingsViewModel @Inject constructor(
     private val repo: SettingsRepository,
+    private val reminders: ReminderScheduler,
+    private val backup: BackupRepository,
 ) : ViewModel() {
+
+    val message = MutableStateFlow<String?>(null)
+
+    fun setReminder(enabled: Boolean, hour: Int, minute: Int) = io {
+        repo.setReminder(enabled, hour, minute)
+        reminders.schedule(enabled, hour, minute)
+    }
+
+    fun export(context: Context, uri: Uri) = io {
+        runCatching {
+            val json = backup.exportJson()
+            withContext(Dispatchers.IO) {
+                context.contentResolver.openOutputStream(uri)?.use { it.write(json.toByteArray(Charsets.UTF_8)) }
+            }
+        }.fold(
+            onSuccess = { message.value = "Прогресс сохранён" },
+            onFailure = { message.value = "Не удалось сохранить: ${it.message}" },
+        )
+    }
+
+    fun importFrom(context: Context, uri: Uri) = io {
+        runCatching {
+            val json = withContext(Dispatchers.IO) {
+                context.contentResolver.openInputStream(uri)?.use { it.readBytes().toString(Charsets.UTF_8) }
+            } ?: error("файл пуст")
+            backup.importJson(json)
+            val s = repo.settings.first()
+            reminders.schedule(s.reminderEnabled, s.reminderHour, s.reminderMinute)
+        }.fold(
+            onSuccess = { message.value = "Прогресс восстановлен" },
+            onFailure = { message.value = "Не удалось загрузить: ${it.message}" },
+        )
+    }
+
     val settings: StateFlow<UserSettings> =
         repo.settings.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), UserSettings())
 
@@ -63,6 +116,15 @@ class SettingsViewModel @Inject constructor(
 @Composable
 fun SettingsScreen(onOpenAbout: () -> Unit, viewModel: SettingsViewModel = hiltViewModel()) {
     val s by viewModel.settings.collectAsStateWithLifecycle()
+    val message by viewModel.message.collectAsStateWithLifecycle()
+    val context = LocalContext.current
+    val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
+    val exportLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
+        uri?.let { viewModel.export(context, it) }
+    }
+    val importLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        uri?.let { viewModel.importFrom(context, it) }
+    }
 
     NihongoScaffold(title = "Настройки") { modifier ->
         Column(
@@ -112,16 +174,39 @@ fun SettingsScreen(onOpenAbout: () -> Unit, viewModel: SettingsViewModel = hiltV
             }
 
             SectionCard {
-                Text("Данные", style = MaterialTheme.typography.titleMedium)
+                Text("Напоминание", style = MaterialTheme.typography.titleMedium)
+                SwitchRow("Ежедневно напоминать", s.reminderEnabled) { on ->
+                    if (on && Build.VERSION.SDK_INT >= 33 &&
+                        ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+                    ) {
+                        permission.launch(Manifest.permission.POST_NOTIFICATIONS)
+                    }
+                    viewModel.setReminder(on, s.reminderHour, s.reminderMinute)
+                }
+                if (s.reminderEnabled) {
+                    TextButton(onClick = {
+                        TimePickerDialog(context, { _, h, m -> viewModel.setReminder(true, h, m) }, s.reminderHour, s.reminderMinute, true).show()
+                    }) { Text("Время: %02d:%02d".format(s.reminderHour, s.reminderMinute)) }
+                    Text(
+                        "Напомним, только если цель на сегодня ещё не выполнена.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
+
+            SectionCard {
+                Text("Резервная копия", style = MaterialTheme.typography.titleMedium)
                 Text(
-                    "Напоминания, экспорт и импорт прогресса в JSON появятся на этапе 6.",
+                    "Экспорт сохраняет прогресс, карточки повторений, статистику и настройки в JSON-файл. Импорт заменит текущий прогресс.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    OutlinedButton(onClick = {}, enabled = false) { Text("Экспорт") }
-                    OutlinedButton(onClick = {}, enabled = false) { Text("Импорт") }
+                    OutlinedButton(onClick = { exportLauncher.launch("nihongo-progress-${java.time.LocalDate.now()}.json") }) { Text("Экспорт") }
+                    OutlinedButton(onClick = { importLauncher.launch(arrayOf("application/json", "text/plain", "*/*")) }) { Text("Импорт") }
                 }
+                message?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary) }
             }
 
             TextButton(onClick = onOpenAbout) { Text("Об источниках и лицензиях") }

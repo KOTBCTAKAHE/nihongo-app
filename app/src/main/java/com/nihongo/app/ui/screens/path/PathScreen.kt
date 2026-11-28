@@ -131,6 +131,7 @@ private fun LessonRow(item: LessonWithState, onOpenLesson: (String) -> Unit) {
             val subtitle = when (item.lesson.kind) {
                 LessonKind.EXAM -> "Пробный тест"
                 LessonKind.REVIEW -> "Повторение блока"
+                LessonKind.READING -> "Чтение · ${item.lesson.itemCount} вопросов"
                 LessonKind.LESSON -> "${item.lesson.itemCount} новых элементов"
             }
             Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)

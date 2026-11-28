@@ -1,13 +1,9 @@
 package com.nihongo.app.data.repository
 
 import com.nihongo.app.data.db.AppDatabase
-import com.nihongo.app.data.db.ItemEntity
 import com.nihongo.app.data.db.LessonEntity
 import com.nihongo.app.data.db.LessonProgressEntity
 import com.nihongo.app.domain.model.CourseUnit
-import com.nihongo.app.domain.model.ItemType
-import com.nihongo.app.domain.model.Lesson
-import com.nihongo.app.domain.model.LessonKind
 import com.nihongo.app.domain.model.LessonState
 import com.nihongo.app.domain.model.LessonWithState
 import com.nihongo.app.domain.model.Stage
@@ -99,26 +95,3 @@ class CurriculumRepositoryImpl @Inject constructor(
     }
 }
 
-internal fun LessonEntity.toDomain() = Lesson(
-    id = id,
-    unitId = unitId,
-    stage = Stage.fromId(stage),
-    orderIndex = orderIndex,
-    globalOrder = globalOrder,
-    kind = LessonKind.entries.firstOrNull { it.name == kind } ?: LessonKind.LESSON,
-    title = title,
-    explanation = explanation,
-    itemCount = itemCount,
-)
-
-internal fun ItemEntity.toDomain(learned: Boolean) = StudyItem(
-    id = id,
-    type = ItemType.entries.firstOrNull { it.name == type } ?: ItemType.WORD,
-    stage = Stage.fromId(stage),
-    lessonId = lessonId,
-    japanese = japanese,
-    reading = reading,
-    romaji = romaji,
-    meaning = meaning,
-    learned = learned,
-)

@@ -1,5 +1,6 @@
 package com.nihongo.app.data.content
 
+import com.nihongo.app.domain.model.ReadingPassage
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
@@ -36,6 +37,10 @@ data class LessonDto(
     val items: List<ItemDto> = emptyList(),
     /** Ссылки на элементы из других уроков (для уроков-повторений и экзаменов). */
     val reviewOf: List<String> = emptyList(),
+    /** Текст с вопросами для урока чтения. */
+    val reading: ReadingPassage? = null,
+    /** Уровень пробного теста (N5/N4) для урока-экзамена. */
+    val exam: String? = null,
 )
 
 @Serializable
@@ -60,4 +65,6 @@ data class ExampleDto(
 val ContentJson = Json {
     ignoreUnknownKeys = true
     isLenient = false
+    encodeDefaults = false
+    explicitNulls = false
 }

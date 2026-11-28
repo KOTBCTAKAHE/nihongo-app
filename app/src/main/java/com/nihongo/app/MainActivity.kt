@@ -16,6 +16,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -24,7 +25,12 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
+import com.nihongo.app.data.tts.TtsManager
 import com.nihongo.app.domain.model.UserSettings
+import com.nihongo.app.domain.repository.ReminderScheduler
+import com.nihongo.app.ui.components.LocalShowFurigana
+import com.nihongo.app.ui.components.LocalTts
+import kotlinx.coroutines.flow.first
 import com.nihongo.app.domain.repository.ContentRepository
 import com.nihongo.app.domain.repository.SettingsRepository
 import com.nihongo.app.ui.navigation.NihongoNavHost
@@ -50,6 +56,7 @@ sealed interface StartupState {
 class MainViewModel @Inject constructor(
     private val content: ContentRepository,
     settingsRepository: SettingsRepository,
+    reminders: ReminderScheduler,
 ) : ViewModel() {
 
     private val _startup = MutableStateFlow<StartupState>(StartupState.Loading)
@@ -58,7 +65,14 @@ class MainViewModel @Inject constructor(
     val settings: StateFlow<UserSettings?> =
         settingsRepository.settings.stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
-    init { importContent() }
+    init {
+        importContent()
+        // Пересоздаём расписание напоминаний при запуске (на случай обновления приложения).
+        viewModelScope.launch {
+            val s = settingsRepository.settings.first()
+            if (s.reminderEnabled) reminders.schedule(true, s.reminderHour, s.reminderMinute)
+        }
+    }
 
     fun importContent() {
         _startup.value = StartupState.Loading
@@ -76,14 +90,18 @@ class MainActivity : ComponentActivity() {
 
     private val viewModel: MainViewModel by viewModels()
 
+    @Inject lateinit var tts: TtsManager
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        tts.init()
         setContent {
             val settings by viewModel.settings.collectAsStateWithLifecycle()
             val startup by viewModel.startup.collectAsStateWithLifecycle()
             val s = settings ?: UserSettings()
             NihongoTheme(themeMode = s.themeMode, japaneseScale = s.japaneseFontScale) {
+              CompositionLocalProvider(LocalTts provides tts, LocalShowFurigana provides s.showFurigana) {
                 Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
                     when (val st = startup) {
                         StartupState.Loading -> Splash(null, onRetry = {})
@@ -91,6 +109,7 @@ class MainActivity : ComponentActivity() {
                         StartupState.Ready -> if (settings != null) NihongoNavHost() else Splash(null, onRetry = {})
                     }
                 }
+              }
             }
         }
     }

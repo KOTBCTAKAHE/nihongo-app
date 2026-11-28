@@ -1,5 +1,7 @@
 package com.nihongo.app.domain.model
 
+import kotlinx.serialization.Serializable
+
 /** Крупные блоки учебного пути. Порядок enum = порядок прохождения. */
 enum class Stage(val titleRu: String, val shortRu: String) {
     HIRAGANA("Хирагана", "ひらがな"),
@@ -17,7 +19,7 @@ enum class Stage(val titleRu: String, val shortRu: String) {
 
 enum class ItemType { KANA, WORD, KANJI, GRAMMAR }
 
-enum class LessonKind { LESSON, REVIEW, EXAM }
+enum class LessonKind { LESSON, REVIEW, READING, EXAM }
 
 enum class LessonState { LOCKED, AVAILABLE, COMPLETED }
 
@@ -31,7 +33,52 @@ data class Lesson(
     val title: String,
     val explanation: String,
     val itemCount: Int,
+    val payload: LessonPayload = LessonPayload(),
 )
+
+/** Доп. данные урока: текст для чтения, уровень экзамена, ссылки на повторяемые элементы. */
+@Serializable
+data class LessonPayload(
+    val reading: ReadingPassage? = null,
+    val exam: String? = null,
+    val reviewOf: List<String> = emptyList(),
+)
+
+@Serializable
+data class ReadingPassage(val title: String, val text: String, val questions: List<ReadingQuestion>)
+
+@Serializable
+data class ReadingQuestion(val q: String, val options: List<String>, val answer: Int = 0)
+
+@Serializable
+data class KanjiWord(val ja: String, val reading: String, val ru: String)
+
+/** Предложение-пример грамматики: сегменты с фуриганой, пропуск и варианты-ловушки. */
+@Serializable
+data class GrammarSentence(
+    val segments: List<String>,
+    val blank: Int,
+    val answer: String,
+    val options: List<String>,
+    val ru: String,
+    val chunks: List<String> = segments,
+)
+
+/** Дополнительные поля элемента (хранятся в items.extraJson). */
+@Serializable
+data class ItemExtra(
+    val alt: List<String> = emptyList(),
+    val topic: String? = null,
+    val note: String? = null,
+    val on: List<String> = emptyList(),
+    val kun: List<String> = emptyList(),
+    val strokes: Int = 0,
+    val words: List<KanjiWord> = emptyList(),
+    val title: String? = null,
+    val sentences: List<GrammarSentence> = emptyList(),
+)
+
+data class Example(val japanese: String, val furigana: String, val translation: String)
 
 data class LessonWithState(val lesson: Lesson, val state: LessonState, val bestScore: Int?)
 
@@ -56,7 +103,24 @@ data class StudyItem(
     val romaji: String,
     val meaning: String,
     val learned: Boolean = false,
-)
+    val extra: ItemExtra = ItemExtra(),
+    val examples: List<Example> = emptyList(),
+) {
+    /** Разметка для показа с фуриганой: {漢字|かな}. */
+    val furiganaMarkup: String
+        get() = if (reading.isNotBlank() && reading != japanese && type == ItemType.WORD &&
+            japanese.any { it in '\u4e00'..'\u9fff' || it == '々' }
+        ) "{$japanese|$reading}" else japanese
+
+    /** Что произносить через TTS (кана надёжнее кандзи). */
+    val speech: String
+        get() = when (type) {
+            ItemType.WORD -> reading.ifBlank { japanese }
+            ItemType.KANJI -> extra.words.firstOrNull()?.reading ?: extra.kun.firstOrNull() ?: extra.on.firstOrNull() ?: japanese
+            ItemType.GRAMMAR -> extra.sentences.firstOrNull()?.let { s -> Furigana.reading(s.segments.joinToString("")) } ?: japanese
+            ItemType.KANA -> japanese
+        }
+}
 
 data class StageProgress(val stage: Stage, val completedLessons: Int, val totalLessons: Int) {
     val fraction: Float get() = if (totalLessons == 0) 0f else completedLessons.toFloat() / totalLessons

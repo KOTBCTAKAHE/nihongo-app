@@ -53,6 +53,8 @@ data class HomeUiState(
     val goalProgress: Float = 0f,
     val goalLabel: String = "",
     val stages: List<StageProgress> = emptyList(),
+    val newToday: Int = 0,
+    val newLimit: Int = 10,
 )
 
 @HiltViewModel
@@ -65,14 +67,15 @@ class HomeViewModel @Inject constructor(
 
     private val goal = combine(activity.observeToday(), settings.settings) { today, s -> goalOf(today.studySeconds, today.reviews + today.newItems, s) }
 
+    private val newInfo = combine(reviews.observeNewToday(), settings.settings) { n, s -> n to s.newItemsPerDay }
+
     val state: StateFlow<HomeUiState> = combine(
-        curriculum.observeNextLesson(),
-        reviews.observeDueCount(),
-        activity.observeStreak(),
+        combine(curriculum.observeNextLesson(), reviews.observeDueCount(), activity.observeStreak()) { a, b, c -> Triple(a, b, c) },
         goal,
         curriculum.observeStageProgress(),
-    ) { next, due, streak, g, stages ->
-        HomeUiState(next, due, streak, g.first, g.second, stages)
+        newInfo,
+    ) { (next, due, streak), g, stages, nl ->
+        HomeUiState(next, due, streak, g.first, g.second, stages, nl.first, nl.second)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), HomeUiState())
 
     private fun goalOf(seconds: Long, cards: Int, s: UserSettings): Pair<Float, String> = when (s.goalType) {
@@ -122,6 +125,10 @@ fun HomeScreen(
                     if (state.dueCount > 0) "Ждут повторения: ${state.dueCount}" else "Сейчас повторять нечего — отлично!",
                     style = MaterialTheme.typography.bodyMedium,
                 )
+                Text(
+                    "Новых карточек сегодня: ${state.newToday} из ${state.newLimit}",
+                    style = MaterialTheme.typography.bodySmall,
+                )
                 FilledTonalButton(onClick = onOpenReview, enabled = state.dueCount > 0) {
                     Icon(Icons.Filled.Refresh, contentDescription = null)
                     Spacer(Modifier.width(8.dp))
@@ -142,7 +149,7 @@ fun HomeScreen(
                         Text("Начать")
                     }
                 } else {
-                    Text("Новые уроки появятся с обновлениями контента.", style = MaterialTheme.typography.bodyMedium)
+                    Text("Все доступные уроки пройдены. Повторяйте карточки или пройдите пробный тест ещё раз.", style = MaterialTheme.typography.bodyMedium)
                 }
                 TextButton(onClick = onOpenPath) { Text("Весь учебный путь") }
             }

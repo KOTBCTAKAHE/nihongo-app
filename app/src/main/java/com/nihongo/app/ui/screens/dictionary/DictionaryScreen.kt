@@ -1,6 +1,14 @@
 package com.nihongo.app.ui.screens.dictionary
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.TextButton
+import com.nihongo.app.domain.repository.StudyRepository
+import com.nihongo.app.ui.screens.lesson.ItemCard
+import kotlinx.coroutines.launch
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -50,7 +58,18 @@ import javax.inject.Inject
 @HiltViewModel
 class DictionaryViewModel @Inject constructor(
     private val repository: DictionaryRepository,
+    private val study: StudyRepository,
 ) : ViewModel() {
+
+    val selected = MutableStateFlow<StudyItem?>(null)
+
+    fun open(id: String) {
+        viewModelScope.launch { selected.value = study.itemDetails(id) }
+    }
+
+    fun close() {
+        selected.value = null
+    }
 
     val query = MutableStateFlow("")
     val onlyLearned = MutableStateFlow(false)
@@ -86,6 +105,19 @@ fun DictionaryScreen(viewModel: DictionaryViewModel = hiltViewModel()) {
     val onlyLearned by viewModel.onlyLearned.collectAsStateWithLifecycle()
     val results by viewModel.results.collectAsStateWithLifecycle()
     val totals by viewModel.totals.collectAsStateWithLifecycle()
+    val selected by viewModel.selected.collectAsStateWithLifecycle()
+
+    selected?.let { item ->
+        AlertDialog(
+            onDismissRequest = viewModel::close,
+            confirmButton = { TextButton(onClick = viewModel::close) { Text("Закрыть") } },
+            text = {
+                Column(Modifier.verticalScroll(rememberScrollState())) {
+                    ItemCard(item, showRomaji = true)
+                }
+            },
+        )
+    }
 
     NihongoScaffold(title = "Словарь") { modifier ->
         Column(modifier.padding(horizontal = 16.dp)) {
@@ -115,7 +147,7 @@ fun DictionaryScreen(viewModel: DictionaryViewModel = hiltViewModel()) {
             }
             LazyColumn(contentPadding = PaddingValues(bottom = 16.dp)) {
                 items(results, key = { it.id }) { item ->
-                    DictionaryRow(item)
+                    DictionaryRow(item, onClick = { viewModel.open(item.id) })
                     HorizontalDivider()
                 }
             }
@@ -124,13 +156,13 @@ fun DictionaryScreen(viewModel: DictionaryViewModel = hiltViewModel()) {
 }
 
 @Composable
-private fun DictionaryRow(item: StudyItem) {
+private fun DictionaryRow(item: StudyItem, onClick: () -> Unit) {
     Row(
-        Modifier.fillMaxWidth().padding(vertical = 10.dp),
+        Modifier.fillMaxWidth().clickable(onClick = onClick).padding(vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        Text(item.japanese, style = JpText.title(), modifier = Modifier.widthIn(min = 56.dp))
+        Text(item.japanese, style = JpText.title(), modifier = Modifier.widthIn(min = 56.dp, max = 140.dp))
         Column(Modifier.weight(1f)) {
             val sub = listOf(item.reading, item.romaji).filter { it.isNotBlank() && it != item.japanese }.joinToString(" · ")
             if (sub.isNotEmpty()) Text(sub, style = JpText.small(), color = MaterialTheme.colorScheme.secondary)

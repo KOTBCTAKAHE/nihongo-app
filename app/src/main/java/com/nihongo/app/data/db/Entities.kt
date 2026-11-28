@@ -28,6 +28,8 @@ data class LessonEntity(
     val title: String,
     val explanation: String,
     val itemCount: Int,
+    /** JSON LessonPayload: текст для чтения, уровень экзамена, reviewOf. */
+    val payloadJson: String? = null,
 )
 
 @Entity(tableName = "items", indices = [Index("lessonId"), Index("type"), Index("stage")])

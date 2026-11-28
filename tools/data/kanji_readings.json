@@ -1,0 +1,4182 @@
+{
+"帰": {
+"strokes": 10,
+"readings_on": [
+"き"
+],
+"readings_kun": [
+"かえ.る",
+"かえ.す",
+"おく.る",
+"とつ.ぐ"
+],
+"meanings": [
+"Homecoming",
+"Arrive At",
+"Lead To",
+"Result In"
+],
+"jlpt_new": 4
+},
+"入": {
+"strokes": 2,
+"readings_on": [
+"にゅう",
+"じゅ"
+],
+"readings_kun": [
+"い.る",
+"-い.る",
+"-い.り",
+"い.れる",
+"-い.れ",
+"はい.る"
+],
+"meanings": [
+"Enter",
+"Insert"
+],
+"jlpt_new": 5
+},
+"送": {
+"strokes": 9,
+"readings_on": [
+"そう"
+],
+"readings_kun": [
+"おく.る"
+],
+"meanings": [
+"Escort",
+"Send"
+],
+"jlpt_new": 4
+},
+"切": {
+"strokes": 4,
+"readings_on": [
+"せつ",
+"さい"
+],
+"readings_kun": [
+"き.る",
+"-き.る",
+"き.り",
+"-き.り",
+"-ぎ.り",
+"き.れる",
+"-き.れる",
+"き.れ",
+"-き.れ",
+"-ぎ.れ"
+],
+"meanings": [
+"Cut",
+"Cutoff",
+"Be Sharp"
+],
+"jlpt_new": 4
+},
+"立": {
+"strokes": 5,
+"readings_on": [
+"りつ",
+"りゅう",
+"りっとる"
+],
+"readings_kun": [
+"た.つ",
+"-た.つ",
+"た.ち-",
+"た.てる",
+"-た.てる",
+"た.て-",
+"たて-",
+"-た.て",
+"-だ.て",
+"-だ.てる"
+],
+"meanings": [
+"Stand Up",
+"Rise",
+"Set Up",
+"Erect"
+],
+"jlpt_new": 4
+},
+"町": {
+"strokes": 7,
+"readings_on": [
+"ちょう"
+],
+"readings_kun": [
+"まち"
+],
+"meanings": [
+"Town",
+"Village",
+"Block",
+"Street"
+],
+"jlpt_new": 4
+},
+"親": {
+"strokes": 16,
+"readings_on": [
+"しん"
+],
+"readings_kun": [
+"おや",
+"おや-",
+"した.しい",
+"した.しむ"
+],
+"meanings": [
+"Parent",
+"Intimacy",
+"Relative",
+"Familiarity",
+"Dealer (cards)"
+],
+"jlpt_new": 4
+},
+"元": {
+"strokes": 4,
+"readings_on": [
+"げん",
+"がん"
+],
+"readings_kun": [
+"もと"
+],
+"meanings": [
+"Beginning",
+"Former Time",
+"Origin"
+],
+"jlpt_new": 4
+},
+"歌": {
+"strokes": 14,
+"readings_on": [
+"か"
+],
+"readings_kun": [
+"うた",
+"うた.う"
+],
+"meanings": [
+"Song",
+"Sing"
+],
+"jlpt_new": 4
+},
+"験": {
+"strokes": 18,
+"readings_on": [
+"けん",
+"げん"
+],
+"readings_kun": [
+"あかし",
+"しるし",
+"ため.す",
+"ためし"
+],
+"meanings": [
+"Verification",
+"Effect",
+"Testing"
+],
+"jlpt_new": 4
+},
+"界": {
+"strokes": 9,
+"readings_on": [
+"かい"
+],
+"readings_kun": [],
+"meanings": [
+"World",
+"Boundary"
+],
+"jlpt_new": 4
+},
+"古": {
+"strokes": 5,
+"readings_on": [
+"こ"
+],
+"readings_kun": [
+"ふる.い",
+"ふる-",
+"-ふる.す"
+],
+"meanings": [
+"Old"
+],
+"jlpt_new": 4
+},
+"思": {
+"strokes": 9,
+"readings_on": [
+"し"
+],
+"readings_kun": [
+"おも.う",
+"おもえら.く",
+"おぼ.す"
+],
+"meanings": [
+"Think"
+],
+"jlpt_new": 4
+},
+"冬": {
+"strokes": 5,
+"readings_on": [
+"とう"
+],
+"readings_kun": [
+"ふゆ"
+],
+"meanings": [
+"Winter"
+],
+"jlpt_new": 4
+},
+"半": {
+"strokes": 5,
+"readings_on": [
+"はん"
+],
+"readings_kun": [
+"なか.ば"
+],
+"meanings": [
+"Half",
+"Middle",
+"Odd Number",
+"Semi-",
+"Part-"
+],
+"jlpt_new": 5
+},
+"場": {
+"strokes": 12,
+"readings_on": [
+"じょう",
+"ちょう"
+],
+"readings_kun": [
+"ば"
+],
+"meanings": [
+"Location",
+"Place"
+],
+"jlpt_new": 4
+},
+"朝": {
+"strokes": 12,
+"readings_on": [
+"ちょう"
+],
+"readings_kun": [
+"あさ"
+],
+"meanings": [
+"Morning",
+"Dynasty",
+"Regime",
+"Epoch",
+"Period",
+"(north) Korea"
+],
+"jlpt_new": 4
+},
+"人": {
+"strokes": 2,
+"readings_on": [
+"じん",
+"にん"
+],
+"readings_kun": [
+"ひと",
+"-り",
+"-と"
+],
+"meanings": [
+"Person"
+],
+"jlpt_new": 5
+},
+"口": {
+"strokes": 3,
+"readings_on": [
+"こう",
+"く"
+],
+"readings_kun": [
+"くち"
+],
+"meanings": [
+"Mouth"
+],
+"jlpt_new": 4
+},
+"起": {
+"strokes": 10,
+"readings_on": [
+"き"
+],
+"readings_kun": [
+"お.きる",
+"お.こる",
+"お.こす",
+"おこ.す",
+"た.つ"
+],
+"meanings": [
+"Rouse",
+"Wake Up",
+"Get Up"
+],
+"jlpt_new": 4
+},
+"飲": {
+"strokes": 12,
+"readings_on": [
+"いん",
+"おん"
+],
+"readings_kun": [
+"の.む",
+"-の.み"
+],
+"meanings": [
+"Drink",
+"Smoke",
+"Take"
+],
+"jlpt_new": 4
+},
+"兄": {
+"strokes": 5,
+"readings_on": [
+"けい",
+"きょう"
+],
+"readings_kun": [
+"あに"
+],
+"meanings": [
+"Elder Brother",
+"Big Brother"
+],
+"jlpt_new": 4
+},
+"足": {
+"strokes": 7,
+"readings_on": [
+"そく"
+],
+"readings_kun": [
+"あし",
+"た.りる",
+"た.る",
+"た.す"
+],
+"meanings": [
+"Leg",
+"Foot",
+"Be Sufficient",
+"Counter For Pairs Of Footwear"
+],
+"jlpt_new": 4
+},
+"世": {
+"strokes": 5,
+"readings_on": [
+"せい",
+"せ",
+"そう"
+],
+"readings_kun": [
+"よ"
+],
+"meanings": [
+"Generation",
+"World",
+"Society",
+"Public"
+],
+"jlpt_new": 4
+},
+"上": {
+"strokes": 3,
+"readings_on": [
+"じょう",
+"しょう",
+"しゃん"
+],
+"readings_kun": [
+"うえ",
+"-うえ",
+"うわ-",
+"かみ",
+"あ.げる",
+"-あ.げる",
+"あ.がる",
+"-あ.がる",
+"あ.がり",
+"-あ.がり",
+"のぼ.る",
+"のぼ.り",
+"のぼ.せる",
+"のぼ.す",
+"たてまつ.る"
+],
+"meanings": [
+"Above",
+"Up"
+],
+"jlpt_new": 5
+},
+"三": {
+"strokes": 3,
+"readings_on": [
+"さん",
+"ぞう"
+],
+"readings_kun": [
+"み",
+"み.つ",
+"みっ.つ"
+],
+"meanings": [
+"Three"
+],
+"jlpt_new": 5
+},
+"電": {
+"strokes": 13,
+"readings_on": [
+"でん"
+],
+"readings_kun": [],
+"meanings": [
+"Electricity"
+],
+"jlpt_new": 5
+},
+"業": {
+"strokes": 13,
+"readings_on": [
+"ぎょう",
+"ごう"
+],
+"readings_kun": [
+"わざ"
+],
+"meanings": [
+"Business",
+"Vocation",
+"Arts",
+"Performance"
+],
+"jlpt_new": 4
+},
+"考": {
+"strokes": 6,
+"readings_on": [
+"こう"
+],
+"readings_kun": [
+"かんが.える",
+"かんが.え"
+],
+"meanings": [
+"Consider",
+"Think Over"
+],
+"jlpt_new": 4
+},
+"休": {
+"strokes": 6,
+"readings_on": [
+"きゅう"
+],
+"readings_kun": [
+"やす.む",
+"やす.まる",
+"やす.める"
+],
+"meanings": [
+"Rest",
+"Day Off",
+"Retire",
+"Sleep"
+],
+"jlpt_new": 5
+},
+"銀": {
+"strokes": 14,
+"readings_on": [
+"ぎん"
+],
+"readings_kun": [
+"しろがね"
+],
+"meanings": [
+"Silver"
+],
+"jlpt_new": 4
+},
+"発": {
+"strokes": 9,
+"readings_on": [
+"はつ",
+"ほつ"
+],
+"readings_kun": [
+"た.つ",
+"あば.く",
+"おこ.る",
+"つか.わす",
+"はな.つ"
+],
+"meanings": [
+"Departure",
+"Discharge",
+"Publish",
+"Emit",
+"Start From",
+"Disclose",
+"Counter For Gunshots"
+],
+"jlpt_new": 4
+},
+"代": {
+"strokes": 5,
+"readings_on": [
+"だい",
+"たい"
+],
+"readings_kun": [
+"か.わる",
+"かわ.る",
+"かわ.り",
+"か.わり",
+"-がわ.り",
+"-が.わり",
+"か.える",
+"よ",
+"しろ"
+],
+"meanings": [
+"Substitute",
+"Change",
+"Convert",
+"Replace",
+"Period",
+"Age",
+"Counter For Decades Of Ages, Eras, Etc.",
+"Generation",
+"Charge",
+"Rate",
+"Fee"
+],
+"jlpt_new": 4
+},
+"体": {
+"strokes": 7,
+"readings_on": [
+"たい",
+"てい"
+],
+"readings_kun": [
+"からだ",
+"かたち"
+],
+"meanings": [
+"Body",
+"Substance",
+"Object",
+"Reality",
+"Counter For Images"
+],
+"jlpt_new": 4
+},
+"悪": {
+"strokes": 11,
+"readings_on": [
+"あく",
+"お"
+],
+"readings_kun": [
+"わる.い",
+"わる-",
+"あ.し",
+"にく.い",
+"-にく.い",
+"ああ",
+"いずくに",
+"いずくんぞ",
+"にく.む"
+],
+"meanings": [
+"Bad",
+"Vice",
+"Rascal",
+"False",
+"Evil",
+"Wrong"
+],
+"jlpt_new": 4
+},
+"南": {
+"strokes": 9,
+"readings_on": [
+"なん",
+"な"
+],
+"readings_kun": [
+"みなみ"
+],
+"meanings": [
+"South"
+],
+"jlpt_new": 5
+},
+"天": {
+"strokes": 4,
+"readings_on": [
+"てん"
+],
+"readings_kun": [
+"あまつ",
+"あめ",
+"あま-"
+],
+"meanings": [
+"Heavens",
+"Sky",
+"Imperial"
+],
+"jlpt_new": 5
+},
+"究": {
+"strokes": 7,
+"readings_on": [
+"きゅう",
+"く"
+],
+"readings_kun": [
+"きわ.める"
+],
+"meanings": [
+"Research",
+"Study"
+],
+"jlpt_new": 4
+},
+"分": {
+"strokes": 4,
+"readings_on": [
+"ぶん",
+"ふん",
+"ぶ"
+],
+"readings_kun": [
+"わ.ける",
+"わ.け",
+"わ.かれる",
+"わ.かる",
+"わ.かつ"
+],
+"meanings": [
+"Part",
+"Minute Of Time",
+"Segment",
+"Share",
+"Degree",
+"One's Lot",
+"Duty",
+"Understand",
+"Know",
+"Rate",
+"1%",
+"Chances",
+"Shaku/100"
+],
+"jlpt_new": null
+},
+"春": {
+"strokes": 9,
+"readings_on": [
+"しゅん"
+],
+"readings_kun": [
+"はる"
+],
+"meanings": [
+"Springtime",
+"Spring (season)"
+],
+"jlpt_new": 4
+},
+"飯": {
+"strokes": 12,
+"readings_on": [
+"はん"
+],
+"readings_kun": [
+"めし"
+],
+"meanings": [
+"Meal",
+"Boiled Rice"
+],
+"jlpt_new": 4
+},
+"女": {
+"strokes": 3,
+"readings_on": [
+"じょ",
+"にょ",
+"にょう"
+],
+"readings_kun": [
+"おんな",
+"め"
+],
+"meanings": [
+"Woman",
+"Female"
+],
+"jlpt_new": 5
+},
+"水": {
+"strokes": 4,
+"readings_on": [
+"すい"
+],
+"readings_kun": [
+"みず",
+"みず-"
+],
+"meanings": [
+"Water"
+],
+"jlpt_new": 5
+},
+"目": {
+"strokes": 5,
+"readings_on": [
+"もく",
+"ぼく"
+],
+"readings_kun": [
+"め",
+"-め",
+"ま-"
+],
+"meanings": [
+"Eye",
+"Class",
+"Look",
+"Insight",
+"Experience",
+"Care",
+"Favor"
+],
+"jlpt_new": 4
+},
+"集": {
+"strokes": 12,
+"readings_on": [
+"しゅう"
+],
+"readings_kun": [
+"あつ.まる",
+"あつ.める",
+"つど.う"
+],
+"meanings": [
+"Gather",
+"Meet",
+"Congregate",
+"Swarm",
+"Flock"
+],
+"jlpt_new": 4
+},
+"画": {
+"strokes": 8,
+"readings_on": [
+"が",
+"かく",
+"え",
+"かい"
+],
+"readings_kun": [
+"えが.く",
+"かく.する",
+"かぎ.る",
+"はかりごと",
+"はか.る"
+],
+"meanings": [
+"Brush-stroke",
+"Picture"
+],
+"jlpt_new": 4
+},
+"国": {
+"strokes": 8,
+"readings_on": [
+"こく"
+],
+"readings_kun": [
+"くに"
+],
+"meanings": [
+"Country"
+],
+"jlpt_new": 5
+},
+"月": {
+"strokes": 4,
+"readings_on": [
+"げつ",
+"がつ"
+],
+"readings_kun": [
+"つき"
+],
+"meanings": [
+"Month",
+"Moon"
+],
+"jlpt_new": 5
+},
+"先": {
+"strokes": 6,
+"readings_on": [
+"せん"
+],
+"readings_kun": [
+"さき",
+"ま.ず"
+],
+"meanings": [
+"Before",
+"Ahead",
+"Previous",
+"Future",
+"Precedence"
+],
+"jlpt_new": 5
+},
+"大": {
+"strokes": 3,
+"readings_on": [
+"だい",
+"たい"
+],
+"readings_kun": [
+"おお-",
+"おお.きい",
+"-おお.いに"
+],
+"meanings": [
+"Large",
+"Big"
+],
+"jlpt_new": 5
+},
+"品": {
+"strokes": 9,
+"readings_on": [
+"ひん",
+"ほん"
+],
+"readings_kun": [
+"しな"
+],
+"meanings": [
+"Goods",
+"Refinement",
+"Dignity",
+"Article",
+"Counter For Meal Courses"
+],
+"jlpt_new": 4
+},
+"写": {
+"strokes": 5,
+"readings_on": [
+"しゃ",
+"じゃ"
+],
+"readings_kun": [
+"うつ.す",
+"うつ.る",
+"うつ-",
+"うつ.し"
+],
+"meanings": [
+"Copy",
+"Be Photographed",
+"Describe"
+],
+"jlpt_new": 4
+},
+"度": {
+"strokes": 9,
+"readings_on": [
+"ど",
+"と",
+"たく"
+],
+"readings_kun": [
+"たび",
+"-た.い"
+],
+"meanings": [
+"Degrees",
+"Occurrence",
+"Time",
+"Counter For Occurrences",
+"Consider",
+"Attitude"
+],
+"jlpt_new": 4
+},
+"雨": {
+"strokes": 8,
+"readings_on": [
+"う"
+],
+"readings_kun": [
+"あめ",
+"あま-",
+"-さめ"
+],
+"meanings": [
+"Rain"
+],
+"jlpt_new": 5
+},
+"時": {
+"strokes": 10,
+"readings_on": [
+"じ"
+],
+"readings_kun": [
+"とき",
+"-どき"
+],
+"meanings": [
+"Time",
+"Hour"
+],
+"jlpt_new": 5
+},
+"学": {
+"strokes": 8,
+"readings_on": [
+"がく"
+],
+"readings_kun": [
+"まな.ぶ"
+],
+"meanings": [
+"Study",
+"Learning",
+"Science"
+],
+"jlpt_new": 5
+},
+"室": {
+"strokes": 9,
+"readings_on": [
+"しつ"
+],
+"readings_kun": [
+"むろ"
+],
+"meanings": [
+"Room",
+"Apartment",
+"Chamber",
+"Greenhouse",
+"Cellar"
+],
+"jlpt_new": 4
+},
+"行": {
+"strokes": 6,
+"readings_on": [
+"こう",
+"ぎょう",
+"あん"
+],
+"readings_kun": [
+"い.く",
+"ゆ.く",
+"-ゆ.き",
+"-ゆき",
+"-い.き",
+"-いき",
+"おこな.う",
+"おこ.なう"
+],
+"meanings": [
+"Going",
+"Journey",
+"Carry Out",
+"Conduct",
+"Act",
+"Line",
+"Row",
+"Bank"
+],
+"jlpt_new": 5
+},
+"風": {
+"strokes": 9,
+"readings_on": [
+"ふう",
+"ふ"
+],
+"readings_kun": [
+"かぜ",
+"かざ-",
+"-かぜ"
+],
+"meanings": [
+"Wind",
+"Air",
+"Style",
+"Manner"
+],
+"jlpt_new": 4
+},
+"問": {
+"strokes": 11,
+"readings_on": [
+"もん"
+],
+"readings_kun": [
+"と.う",
+"と.い",
+"とん"
+],
+"meanings": [
+"Question",
+"Ask",
+"Problem"
+],
+"jlpt_new": 4
+},
+"教": {
+"strokes": 11,
+"readings_on": [
+"きょう"
+],
+"readings_kun": [
+"おし.える",
+"おそ.わる"
+],
+"meanings": [
+"Teach",
+"Faith",
+"Doctrine"
+],
+"jlpt_new": 4
+},
+"鳥": {
+"strokes": 11,
+"readings_on": [
+"ちょう"
+],
+"readings_kun": [
+"とり"
+],
+"meanings": [
+"Bird",
+"Chicken"
+],
+"jlpt_new": 4
+},
+"止": {
+"strokes": 4,
+"readings_on": [
+"し"
+],
+"readings_kun": [
+"と.まる",
+"-ど.まり",
+"と.める",
+"-と.める",
+"-ど.め",
+"とど.める",
+"とど.め",
+"とど.まる",
+"や.める",
+"や.む",
+"-や.む",
+"よ.す",
+"-さ.す",
+"-さ.し"
+],
+"meanings": [
+"Stop",
+"Halt"
+],
+"jlpt_new": 4
+},
+"千": {
+"strokes": 3,
+"readings_on": [
+"せん"
+],
+"readings_kun": [
+"ち"
+],
+"meanings": [
+"Thousand"
+],
+"jlpt_new": 5
+},
+"物": {
+"strokes": 8,
+"readings_on": [
+"ぶつ",
+"もつ"
+],
+"readings_kun": [
+"もの",
+"もの-"
+],
+"meanings": [
+"Thing",
+"Object",
+"Matter"
+],
+"jlpt_new": 4
+},
+"西": {
+"strokes": 6,
+"readings_on": [
+"せい",
+"さい",
+"す"
+],
+"readings_kun": [
+"にし"
+],
+"meanings": [
+"West",
+"Spain"
+],
+"jlpt_new": 5
+},
+"牛": {
+"strokes": 4,
+"readings_on": [
+"ぎゅう"
+],
+"readings_kun": [
+"うし"
+],
+"meanings": [
+"Cow"
+],
+"jlpt_new": 4
+},
+"川": {
+"strokes": 3,
+"readings_on": [
+"せん"
+],
+"readings_kun": [
+"かわ"
+],
+"meanings": [
+"Stream",
+"River",
+"River Or Three-stroke River Radical (no. 47)"
+],
+"jlpt_new": 5
+},
+"二": {
+"strokes": 2,
+"readings_on": [
+"に",
+"じ"
+],
+"readings_kun": [
+"ふた",
+"ふた.つ",
+"ふたたび"
+],
+"meanings": [
+"Two",
+"Two Radical (no. 7)"
+],
+"jlpt_new": 5
+},
+"運": {
+"strokes": 12,
+"readings_on": [
+"うん"
+],
+"readings_kun": [
+"はこ.ぶ"
+],
+"meanings": [
+"Carry",
+"Luck",
+"Destiny",
+"Fate",
+"Lot",
+"Transport",
+"Progress",
+"Advance"
+],
+"jlpt_new": 4
+},
+"野": {
+"strokes": 11,
+"readings_on": [
+"や",
+"しょ"
+],
+"readings_kun": [
+"の",
+"の-"
+],
+"meanings": [
+"Plains",
+"Field",
+"Rustic",
+"Civilian Life"
+],
+"jlpt_new": 4
+},
+"研": {
+"strokes": 9,
+"readings_on": [
+"けん"
+],
+"readings_kun": [
+"と.ぐ"
+],
+"meanings": [
+"Polish",
+"Study Of",
+"Sharpen"
+],
+"jlpt_new": 4
+},
+"試": {
+"strokes": 13,
+"readings_on": [
+"し"
+],
+"readings_kun": [
+"こころ.みる",
+"ため.す"
+],
+"meanings": [
+"Test",
+"Try",
+"Attempt",
+"Experiment",
+"Ordeal"
+],
+"jlpt_new": 4
+},
+"外": {
+"strokes": 5,
+"readings_on": [
+"がい",
+"げ"
+],
+"readings_kun": [
+"そと",
+"ほか",
+"はず.す",
+"はず.れる",
+"と-"
+],
+"meanings": [
+"Outside"
+],
+"jlpt_new": 5
+},
+"海": {
+"strokes": 9,
+"readings_on": [
+"かい"
+],
+"readings_kun": [
+"うみ"
+],
+"meanings": [
+"Sea",
+"Ocean"
+],
+"jlpt_new": 4
+},
+"持": {
+"strokes": 9,
+"readings_on": [
+"じ"
+],
+"readings_kun": [
+"も.つ",
+"-も.ち",
+"も.てる"
+],
+"meanings": [
+"Hold",
+"Have"
+],
+"jlpt_new": 4
+},
+"店": {
+"strokes": 8,
+"readings_on": [
+"てん"
+],
+"readings_kun": [
+"みせ",
+"たな"
+],
+"meanings": [
+"Store",
+"Shop"
+],
+"jlpt_new": 4
+},
+"肉": {
+"strokes": 6,
+"readings_on": [
+"にく"
+],
+"readings_kun": [
+"しし"
+],
+"meanings": [
+"Meat"
+],
+"jlpt_new": 4
+},
+"漢": {
+"strokes": 13,
+"readings_on": [
+"かん"
+],
+"readings_kun": [],
+"meanings": [
+"Sino-",
+"China"
+],
+"jlpt_new": 4
+},
+"書": {
+"strokes": 10,
+"readings_on": [
+"しょ"
+],
+"readings_kun": [
+"か.く",
+"-が.き",
+"-がき"
+],
+"meanings": [
+"Write"
+],
+"jlpt_new": 5
+},
+"文": {
+"strokes": 4,
+"readings_on": [
+"ぶん",
+"もん"
+],
+"readings_kun": [
+"ふみ",
+"あや"
+],
+"meanings": [
+"Sentence",
+"Literature",
+"Style",
+"Art",
+"Decoration",
+"Figures",
+"Plan",
+"Literary Radical (no. 67)"
+],
+"jlpt_new": 4
+},
+"見": {
+"strokes": 7,
+"readings_on": [
+"けん"
+],
+"readings_kun": [
+"み.る",
+"み.える",
+"み.せる"
+],
+"meanings": [
+"See",
+"Hopes",
+"Chances",
+"Idea",
+"Opinion",
+"Look At",
+"Visible"
+],
+"jlpt_new": 5
+},
+"社": {
+"strokes": 7,
+"readings_on": [
+"しゃ"
+],
+"readings_kun": [
+"やしろ"
+],
+"meanings": [
+"Company",
+"Firm",
+"Office",
+"Association",
+"Shrine"
+],
+"jlpt_new": 4
+},
+"医": {
+"strokes": 7,
+"readings_on": [
+"い"
+],
+"readings_kun": [
+"い.やす",
+"い.する",
+"くすし"
+],
+"meanings": [
+"Doctor",
+"Medicine"
+],
+"jlpt_new": 4
+},
+"堂": {
+"strokes": 11,
+"readings_on": [
+"どう"
+],
+"readings_kun": [],
+"meanings": [
+"Public Chamber",
+"Hall"
+],
+"jlpt_new": 4
+},
+"少": {
+"strokes": 4,
+"readings_on": [
+"しょう"
+],
+"readings_kun": [
+"すく.ない",
+"すこ.し"
+],
+"meanings": [
+"Few",
+"Little"
+],
+"jlpt_new": 4
+},
+"赤": {
+"strokes": 7,
+"readings_on": [
+"せき",
+"しゃく"
+],
+"readings_kun": [
+"あか",
+"あか-",
+"あか.い",
+"あか.らむ",
+"あか.らめる"
+],
+"meanings": [
+"Red"
+],
+"jlpt_new": 4
+},
+"意": {
+"strokes": 13,
+"readings_on": [
+"い"
+],
+"readings_kun": [],
+"meanings": [
+"Idea",
+"Mind",
+"Heart",
+"Taste",
+"Thought",
+"Desire",
+"Care",
+"Liking"
+],
+"jlpt_new": 4
+},
+"安": {
+"strokes": 6,
+"readings_on": [
+"あん"
+],
+"readings_kun": [
+"やす.い",
+"やす.まる",
+"やす",
+"やす.らか"
+],
+"meanings": [
+"Relax",
+"Cheap",
+"Low",
+"Quiet",
+"Rested",
+"Contented",
+"Peaceful"
+],
+"jlpt_new": 4
+},
+"会": {
+"strokes": 6,
+"readings_on": [
+"かい",
+"え"
+],
+"readings_kun": [
+"あ.う",
+"あ.わせる",
+"あつ.まる"
+],
+"meanings": [
+"Meeting",
+"Meet",
+"Party",
+"Association",
+"Interview",
+"Join"
+],
+"jlpt_new": 4
+},
+"院": {
+"strokes": 10,
+"readings_on": [
+"いん"
+],
+"readings_kun": [],
+"meanings": [
+"Inst.",
+"Institution",
+"Temple",
+"Mansion",
+"School"
+],
+"jlpt_new": 4
+},
+"借": {
+"strokes": 10,
+"readings_on": [
+"しゃく"
+],
+"readings_kun": [
+"か.りる"
+],
+"meanings": [
+"Borrow",
+"Rent"
+],
+"jlpt_new": 4
+},
+"族": {
+"strokes": 11,
+"readings_on": [
+"ぞく"
+],
+"readings_kun": [],
+"meanings": [
+"Tribe",
+"Family"
+],
+"jlpt_new": 4
+},
+"地": {
+"strokes": 6,
+"readings_on": [
+"ち",
+"じ"
+],
+"readings_kun": [],
+"meanings": [
+"Ground",
+"Earth"
+],
+"jlpt_new": 4
+},
+"男": {
+"strokes": 7,
+"readings_on": [
+"だん",
+"なん"
+],
+"readings_kun": [
+"おとこ",
+"お"
+],
+"meanings": [
+"Male"
+],
+"jlpt_new": 5
+},
+"読": {
+"strokes": 14,
+"readings_on": [
+"どく",
+"とく",
+"とう"
+],
+"readings_kun": [
+"よ.む",
+"-よ.み"
+],
+"meanings": [
+"Read"
+],
+"jlpt_new": 5
+},
+"員": {
+"strokes": 10,
+"readings_on": [
+"いん"
+],
+"readings_kun": [],
+"meanings": [
+"Employee",
+"Member",
+"Number",
+"The One In Charge"
+],
+"jlpt_new": 4
+},
+"黒": {
+"strokes": 11,
+"readings_on": [
+"こく"
+],
+"readings_kun": [
+"くろ",
+"くろ.ずむ",
+"くろ.い"
+],
+"meanings": [
+"Black"
+],
+"jlpt_new": 4
+},
+"題": {
+"strokes": 18,
+"readings_on": [
+"だい"
+],
+"readings_kun": [],
+"meanings": [
+"Topic",
+"Subject"
+],
+"jlpt_new": 4
+},
+"週": {
+"strokes": 11,
+"readings_on": [
+"しゅう"
+],
+"readings_kun": [],
+"meanings": [
+"Week"
+],
+"jlpt_new": 4
+},
+"台": {
+"strokes": 5,
+"readings_on": [
+"だい",
+"たい"
+],
+"readings_kun": [
+"うてな",
+"われ",
+"つかさ"
+],
+"meanings": [
+"Pedestal",
+"A Stand",
+"Counter For Machines And Vehicles"
+],
+"jlpt_new": 4
+},
+"転": {
+"strokes": 11,
+"readings_on": [
+"てん"
+],
+"readings_kun": [
+"ころ.がる",
+"ころ.げる",
+"ころ.がす",
+"ころ.ぶ",
+"まろ.ぶ",
+"うたた",
+"うつ.る",
+"くる.めく"
+],
+"meanings": [
+"Revolve",
+"Turn Around",
+"Change"
+],
+"jlpt_new": 4
+},
+"犬": {
+"strokes": 4,
+"readings_on": [
+"けん"
+],
+"readings_kun": [
+"いぬ",
+"いぬ-"
+],
+"meanings": [
+"Dog"
+],
+"jlpt_new": 4
+},
+"友": {
+"strokes": 4,
+"readings_on": [
+"ゆう"
+],
+"readings_kun": [
+"とも"
+],
+"meanings": [
+"Friend"
+],
+"jlpt_new": 5
+},
+"英": {
+"strokes": 8,
+"readings_on": [
+"えい"
+],
+"readings_kun": [
+"はなぶさ"
+],
+"meanings": [
+"England",
+"English",
+"Hero",
+"Outstanding",
+"Calyx"
+],
+"jlpt_new": 4
+},
+"去": {
+"strokes": 5,
+"readings_on": [
+"きょ",
+"こ"
+],
+"readings_kun": [
+"さ.る",
+"-さ.る"
+],
+"meanings": [
+"Gone",
+"Past",
+"Quit",
+"Leave",
+"Elapse",
+"Eliminate",
+"Divorce"
+],
+"jlpt_new": 4
+},
+"左": {
+"strokes": 5,
+"readings_on": [
+"さ",
+"しゃ"
+],
+"readings_kun": [
+"ひだり"
+],
+"meanings": [
+"Left"
+],
+"jlpt_new": 5
+},
+"長": {
+"strokes": 8,
+"readings_on": [
+"ちょう"
+],
+"readings_kun": [
+"なが.い",
+"おさ"
+],
+"meanings": [
+"Long",
+"Leader",
+"Superior",
+"Senior"
+],
+"jlpt_new": 5
+},
+"多": {
+"strokes": 6,
+"readings_on": [
+"た"
+],
+"readings_kun": [
+"おお.い",
+"まさ.に",
+"まさ.る"
+],
+"meanings": [
+"Many",
+"Frequent",
+"Much"
+],
+"jlpt_new": 4
+},
+"同": {
+"strokes": 6,
+"readings_on": [
+"どう"
+],
+"readings_kun": [
+"おな.じ"
+],
+"meanings": [
+"Same",
+"Agree",
+"Equal"
+],
+"jlpt_new": 4
+},
+"茶": {
+"strokes": 9,
+"readings_on": [
+"ちゃ",
+"さ"
+],
+"readings_kun": [],
+"meanings": [
+"Tea"
+],
+"jlpt_new": 4
+},
+"作": {
+"strokes": 7,
+"readings_on": [
+"さく",
+"さ"
+],
+"readings_kun": [
+"つく.る",
+"つく.り",
+"-づく.り"
+],
+"meanings": [
+"Make",
+"Production",
+"Prepare",
+"Build"
+],
+"jlpt_new": 4
+},
+"図": {
+"strokes": 7,
+"readings_on": [
+"ず",
+"と"
+],
+"readings_kun": [
+"え",
+"はか.る"
+],
+"meanings": [
+"Map",
+"Drawing",
+"Plan",
+"Extraordinary",
+"Audacious"
+],
+"jlpt_new": 4
+},
+"母": {
+"strokes": 5,
+"readings_on": [
+"ぼ"
+],
+"readings_kun": [
+"はは",
+"も"
+],
+"meanings": [
+"Mother"
+],
+"jlpt_new": 5
+},
+"注": {
+"strokes": 8,
+"readings_on": [
+"ちゅう"
+],
+"readings_kun": [
+"そそ.ぐ",
+"さ.す",
+"つ.ぐ"
+],
+"meanings": [
+"Pour",
+"Irrigate",
+"Shed (tears)",
+"Flow Into",
+"Concentrate On",
+"Notes",
+"Comment",
+"Annotate"
+],
+"jlpt_new": 4
+},
+"道": {
+"strokes": 12,
+"readings_on": [
+"どう",
+"とう"
+],
+"readings_kun": [
+"みち",
+"いう"
+],
+"meanings": [
+"Road-way",
+"Street",
+"District",
+"Journey",
+"Course",
+"Moral",
+"Teachings"
+],
+"jlpt_new": 4
+},
+"円": {
+"strokes": 4,
+"readings_on": [
+"えん"
+],
+"readings_kun": [
+"まる.い",
+"まる",
+"まど",
+"まど.か",
+"まろ.やか"
+],
+"meanings": [
+"Circle",
+"Yen",
+"Round"
+],
+"jlpt_new": 5
+},
+"方": {
+"strokes": 4,
+"readings_on": [
+"ほう"
+],
+"readings_kun": [
+"かた",
+"-かた",
+"-がた"
+],
+"meanings": [
+"Direction",
+"Person",
+"Alternative"
+],
+"jlpt_new": 4
+},
+"走": {
+"strokes": 7,
+"readings_on": [
+"そう"
+],
+"readings_kun": [
+"はし.る"
+],
+"meanings": [
+"Run"
+],
+"jlpt_new": 4
+},
+"主": {
+"strokes": 5,
+"readings_on": [
+"しゅ",
+"す",
+"しゅう"
+],
+"readings_kun": [
+"ぬし",
+"おも",
+"あるじ"
+],
+"meanings": [
+"Lord",
+"Chief",
+"Master",
+"Main Thing",
+"Principal"
+],
+"jlpt_new": 4
+},
+"映": {
+"strokes": 9,
+"readings_on": [
+"えい"
+],
+"readings_kun": [
+"うつ.る",
+"うつ.す",
+"は.える",
+"-ば.え"
+],
+"meanings": [
+"Reflect",
+"Reflection",
+"Projection"
+],
+"jlpt_new": 4
+},
+"聞": {
+"strokes": 14,
+"readings_on": [
+"ぶん",
+"もん"
+],
+"readings_kun": [
+"き.く",
+"き.こえる"
+],
+"meanings": [
+"Hear",
+"Ask",
+"Listen"
+],
+"jlpt_new": 5
+},
+"勉": {
+"strokes": 10,
+"readings_on": [
+"べん"
+],
+"readings_kun": [
+"つと.める"
+],
+"meanings": [
+"Exertion",
+"Endeavour",
+"Encourage",
+"Strive",
+"Make Effort",
+"Diligent"
+],
+"jlpt_new": 4
+},
+"手": {
+"strokes": 4,
+"readings_on": [
+"しゅ",
+"ず"
+],
+"readings_kun": [
+"て",
+"て-",
+"-て",
+"た-"
+],
+"meanings": [
+"Hand"
+],
+"jlpt_new": 4
+},
+"正": {
+"strokes": 5,
+"readings_on": [
+"せい",
+"しょう"
+],
+"readings_kun": [
+"ただ.しい",
+"ただ.す",
+"まさ",
+"まさ.に"
+],
+"meanings": [
+"Correct",
+"Justice",
+"Righteous",
+"10**40"
+],
+"jlpt_new": 4
+},
+"言": {
+"strokes": 7,
+"readings_on": [
+"げん",
+"ごん"
+],
+"readings_kun": [
+"い.う",
+"こと"
+],
+"meanings": [
+"Say",
+"Word"
+],
+"jlpt_new": 4
+},
+"重": {
+"strokes": 9,
+"readings_on": [
+"じゅう",
+"ちょう"
+],
+"readings_kun": [
+"え",
+"おも.い",
+"おも.り",
+"おも.なう",
+"かさ.ねる",
+"かさ.なる",
+"おも"
+],
+"meanings": [
+"Heavy",
+"Important",
+"Esteem",
+"Respect",
+"Heap Up",
+"Pile Up",
+"Nest Of Boxes",
+"-fold"
+],
+"jlpt_new": 4
+},
+"青": {
+"strokes": 8,
+"readings_on": [
+"せい",
+"しょう"
+],
+"readings_kun": [
+"あお",
+"あお-",
+"あお.い"
+],
+"meanings": [
+"Blue",
+"Green"
+],
+"jlpt_new": 4
+},
+"字": {
+"strokes": 6,
+"readings_on": [
+"じ"
+],
+"readings_kun": [
+"あざ",
+"あざな",
+"-な"
+],
+"meanings": [
+"Character",
+"Letter",
+"Word",
+"Section Of Village"
+],
+"jlpt_new": 4
+},
+"貸": {
+"strokes": 12,
+"readings_on": [
+"たい"
+],
+"readings_kun": [
+"か.す",
+"か.し-",
+"かし-"
+],
+"meanings": [
+"Lend"
+],
+"jlpt_new": 4
+},
+"弟": {
+"strokes": 7,
+"readings_on": [
+"てい",
+"だい",
+"で"
+],
+"readings_kun": [
+"おとうと"
+],
+"meanings": [
+"Younger Brother",
+"Faithful Service To Elders"
+],
+"jlpt_new": 4
+},
+"昼": {
+"strokes": 9,
+"readings_on": [
+"ちゅう"
+],
+"readings_kun": [
+"ひる"
+],
+"meanings": [
+"Daytime",
+"Noon"
+],
+"jlpt_new": 4
+},
+"七": {
+"strokes": 2,
+"readings_on": [
+"しち"
+],
+"readings_kun": [
+"なな",
+"なな.つ",
+"なの"
+],
+"meanings": [
+"Seven"
+],
+"jlpt_new": 5
+},
+"山": {
+"strokes": 3,
+"readings_on": [
+"さん",
+"せん"
+],
+"readings_kun": [
+"やま"
+],
+"meanings": [
+"Mountain"
+],
+"jlpt_new": 5
+},
+"生": {
+"strokes": 5,
+"readings_on": [
+"せい",
+"しょう"
+],
+"readings_kun": [
+"い.きる",
+"い.かす",
+"い.ける",
+"う.まれる",
+"うま.れる",
+"う.まれ",
+"うまれ",
+"う.む",
+"お.う",
+"は.える",
+"は.やす",
+"き",
+"なま",
+"なま-",
+"な.る",
+"な.す",
+"む.す",
+"-う"
+],
+"meanings": [
+"Life",
+"Genuine",
+"Birth"
+],
+"jlpt_new": 5
+},
+"力": {
+"strokes": 2,
+"readings_on": [
+"りょく",
+"りき",
+"りい"
+],
+"readings_kun": [
+"ちから"
+],
+"meanings": [
+"Power",
+"Strength",
+"Strong",
+"Strain",
+"Bear Up",
+"Exert"
+],
+"jlpt_new": 4
+},
+"魚": {
+"strokes": 11,
+"readings_on": [
+"ぎょ"
+],
+"readings_kun": [
+"うお",
+"さかな",
+"-ざかな"
+],
+"meanings": [
+"Fish"
+],
+"jlpt_new": 4
+},
+"待": {
+"strokes": 9,
+"readings_on": [
+"たい"
+],
+"readings_kun": [
+"ま.つ",
+"-ま.ち"
+],
+"meanings": [
+"Wait",
+"Depend On"
+],
+"jlpt_new": 4
+},
+"来": {
+"strokes": 7,
+"readings_on": [
+"らい",
+"たい"
+],
+"readings_kun": [
+"く.る",
+"きた.る",
+"きた.す",
+"き.たす",
+"き.たる",
+"き",
+"こ"
+],
+"meanings": [
+"Come",
+"Due",
+"Next",
+"Cause",
+"Become"
+],
+"jlpt_new": 5
+},
+"後": {
+"strokes": 9,
+"readings_on": [
+"ご",
+"こう"
+],
+"readings_kun": [
+"のち",
+"うし.ろ",
+"うしろ",
+"あと",
+"おく.れる"
+],
+"meanings": [
+"Behind",
+"Back",
+"Later"
+],
+"jlpt_new": 5
+},
+"夜": {
+"strokes": 8,
+"readings_on": [
+"や"
+],
+"readings_kun": [
+"よ",
+"よる"
+],
+"meanings": [
+"Night",
+"Evening"
+],
+"jlpt_new": 4
+},
+"真": {
+"strokes": 10,
+"readings_on": [
+"しん"
+],
+"readings_kun": [
+"ま",
+"ま-",
+"まこと"
+],
+"meanings": [
+"True",
+"Reality",
+"Buddhist Sect"
+],
+"jlpt_new": 4
+},
+"花": {
+"strokes": 7,
+"readings_on": [
+"か",
+"け"
+],
+"readings_kun": [
+"はな"
+],
+"meanings": [
+"Flower"
+],
+"jlpt_new": 4
+},
+"下": {
+"strokes": 3,
+"readings_on": [
+"か",
+"げ"
+],
+"readings_kun": [
+"した",
+"しも",
+"もと",
+"さ.げる",
+"さ.がる",
+"くだ.る",
+"くだ.り",
+"くだ.す",
+"-くだ.す",
+"くだ.さる",
+"お.ろす",
+"お.りる"
+],
+"meanings": [
+"Below",
+"Down",
+"Descend",
+"Give",
+"Low",
+"Inferior"
+],
+"jlpt_new": 5
+},
+"空": {
+"strokes": 8,
+"readings_on": [
+"くう"
+],
+"readings_kun": [
+"そら",
+"あ.く",
+"あ.き",
+"あ.ける",
+"から",
+"す.く",
+"す.かす",
+"むな.しい"
+],
+"meanings": [
+"Empty",
+"Sky",
+"Void",
+"Vacant",
+"Vacuum"
+],
+"jlpt_new": 4
+},
+"田": {
+"strokes": 5,
+"readings_on": [
+"でん"
+],
+"readings_kun": [
+"た"
+],
+"meanings": [
+"Rice Field",
+"Rice Paddy"
+],
+"jlpt_new": 4
+},
+"百": {
+"strokes": 6,
+"readings_on": [
+"ひゃく",
+"びゃく"
+],
+"readings_kun": [
+"もも"
+],
+"meanings": [
+"Hundred"
+],
+"jlpt_new": 5
+},
+"公": {
+"strokes": 4,
+"readings_on": [
+"こう",
+"く"
+],
+"readings_kun": [
+"おおやけ"
+],
+"meanings": [
+"Public",
+"Prince",
+"Official",
+"Governmental"
+],
+"jlpt_new": 4
+},
+"開": {
+"strokes": 12,
+"readings_on": [
+"かい"
+],
+"readings_kun": [
+"ひら.く",
+"ひら.き",
+"-びら.き",
+"ひら.ける",
+"あ.く",
+"あ.ける"
+],
+"meanings": [
+"Open",
+"Unfold",
+"Unseal"
+],
+"jlpt_new": 4
+},
+"色": {
+"strokes": 6,
+"readings_on": [
+"しょく",
+"しき"
+],
+"readings_kun": [
+"いろ"
+],
+"meanings": [
+"Color"
+],
+"jlpt_new": 4
+},
+"九": {
+"strokes": 2,
+"readings_on": [
+"きゅう",
+"く"
+],
+"readings_kun": [
+"ここの",
+"ここの.つ"
+],
+"meanings": [
+"Nine"
+],
+"jlpt_new": 5
+},
+"売": {
+"strokes": 7,
+"readings_on": [
+"ばい"
+],
+"readings_kun": [
+"う.る",
+"う.れる"
+],
+"meanings": [
+"Sell"
+],
+"jlpt_new": 4
+},
+"質": {
+"strokes": 15,
+"readings_on": [
+"しつ",
+"しち",
+"ち"
+],
+"readings_kun": [
+"たち",
+"ただ.す",
+"もと",
+"わりふ"
+],
+"meanings": [
+"Substance",
+"Quality",
+"Matter",
+"Temperament"
+],
+"jlpt_new": 4
+},
+"洋": {
+"strokes": 9,
+"readings_on": [
+"よう"
+],
+"readings_kun": [],
+"meanings": [
+"Ocean",
+"Sea",
+"Foreign",
+"Western Style"
+],
+"jlpt_new": 4
+},
+"自": {
+"strokes": 6,
+"readings_on": [
+"じ",
+"し"
+],
+"readings_kun": [
+"みずか.ら",
+"おの.ずから",
+"おの.ずと"
+],
+"meanings": [
+"Oneself"
+],
+"jlpt_new": 4
+},
+"気": {
+"strokes": 6,
+"readings_on": [
+"き",
+"け"
+],
+"readings_kun": [
+"いき"
+],
+"meanings": [
+"Spirit",
+"Mind",
+"Air",
+"Atmosphere",
+"Mood"
+],
+"jlpt_new": 5
+},
+"早": {
+"strokes": 6,
+"readings_on": [
+"そう",
+"さっ"
+],
+"readings_kun": [
+"はや.い",
+"はや",
+"はや-",
+"はや.まる",
+"はや.める",
+"さ-"
+],
+"meanings": [
+"Early",
+"Fast"
+],
+"jlpt_new": 4
+},
+"子": {
+"strokes": 3,
+"readings_on": [
+"し",
+"す",
+"つ"
+],
+"readings_kun": [
+"こ",
+"-こ",
+"ね"
+],
+"meanings": [
+"Child",
+"Sign Of The Rat",
+"11pm-1am",
+"First Sign Of Chinese Zodiac"
+],
+"jlpt_new": 5
+},
+"計": {
+"strokes": 9,
+"readings_on": [
+"けい"
+],
+"readings_kun": [
+"はか.る",
+"はか.らう"
+],
+"meanings": [
+"Plot",
+"Plan",
+"Scheme",
+"Measure"
+],
+"jlpt_new": 4
+},
+"有": {
+"strokes": 6,
+"readings_on": [
+"ゆう",
+"う"
+],
+"readings_kun": [
+"あ.る"
+],
+"meanings": [
+"Possess",
+"Have",
+"Exist",
+"Happen",
+"Occur",
+"Approx"
+],
+"jlpt_new": 4
+},
+"旅": {
+"strokes": 10,
+"readings_on": [
+"りょ"
+],
+"readings_kun": [
+"たび"
+],
+"meanings": [
+"Trip",
+"Travel"
+],
+"jlpt_new": 4
+},
+"料": {
+"strokes": 10,
+"readings_on": [
+"りょう"
+],
+"readings_kun": [],
+"meanings": [
+"Fee",
+"Materials"
+],
+"jlpt_new": 4
+},
+"本": {
+"strokes": 5,
+"readings_on": [
+"ほん"
+],
+"readings_kun": [
+"もと"
+],
+"meanings": [
+"Book",
+"Present",
+"Main",
+"Origin",
+"True",
+"Real",
+"Counter For Long Cylindrical Things"
+],
+"jlpt_new": 5
+},
+"駅": {
+"strokes": 14,
+"readings_on": [
+"えき"
+],
+"readings_kun": [],
+"meanings": [
+"Station"
+],
+"jlpt_new": 4
+},
+"工": {
+"strokes": 3,
+"readings_on": [
+"こう",
+"く",
+"ぐ"
+],
+"readings_kun": [],
+"meanings": [
+"Craft",
+"Construction",
+"Katakana E Radical (no. 48)"
+],
+"jlpt_new": 4
+},
+"理": {
+"strokes": 11,
+"readings_on": [
+"り"
+],
+"readings_kun": [
+"ことわり"
+],
+"meanings": [
+"Logic",
+"Arrangement",
+"Reason",
+"Justice",
+"Truth"
+],
+"jlpt_new": 4
+},
+"着": {
+"strokes": 12,
+"readings_on": [
+"ちゃく",
+"じゃく"
+],
+"readings_kun": [
+"き.る",
+"-ぎ",
+"き.せる",
+"-き.せ",
+"つ.く",
+"つ.ける"
+],
+"meanings": [
+"Don",
+"Arrive",
+"Wear",
+"Counter For Suits Of Clothing"
+],
+"jlpt_new": 4
+},
+"者": {
+"strokes": 8,
+"readings_on": [
+"しゃ"
+],
+"readings_kun": [
+"もの"
+],
+"meanings": [
+"Someone",
+"Person"
+],
+"jlpt_new": 4
+},
+"以": {
+"strokes": 5,
+"readings_on": [
+"い"
+],
+"readings_kun": [
+"もっ.て"
+],
+"meanings": [
+"By Means Of",
+"Because",
+"In View Of",
+"Compared With"
+],
+"jlpt_new": 4
+},
+"姉": {
+"strokes": 8,
+"readings_on": [
+"し"
+],
+"readings_kun": [
+"あね",
+"はは"
+],
+"meanings": [
+"Elder Sister"
+],
+"jlpt_new": 4
+},
+"夕": {
+"strokes": 3,
+"readings_on": [
+"せき"
+],
+"readings_kun": [
+"ゆう"
+],
+"meanings": [
+"Evening"
+],
+"jlpt_new": 4
+},
+"高": {
+"strokes": 10,
+"readings_on": [
+"こう"
+],
+"readings_kun": [
+"たか.い",
+"たか",
+"-だか",
+"たか.まる",
+"たか.める"
+],
+"meanings": [
+"Tall",
+"High",
+"Expensive"
+],
+"jlpt_new": 5
+},
+"小": {
+"strokes": 3,
+"readings_on": [
+"しょう"
+],
+"readings_kun": [
+"ちい.さい",
+"こ-",
+"お-",
+"さ-"
+],
+"meanings": [
+"Little",
+"Small"
+],
+"jlpt_new": 5
+},
+"夏": {
+"strokes": 10,
+"readings_on": [
+"か",
+"が",
+"げ"
+],
+"readings_kun": [
+"なつ"
+],
+"meanings": [
+"Summer"
+],
+"jlpt_new": 4
+},
+"六": {
+"strokes": 4,
+"readings_on": [
+"ろく",
+"りく"
+],
+"readings_kun": [
+"む",
+"む.つ",
+"むっ.つ",
+"むい"
+],
+"meanings": [
+"Six"
+],
+"jlpt_new": 5
+},
+"車": {
+"strokes": 7,
+"readings_on": [
+"しゃ"
+],
+"readings_kun": [
+"くるま"
+],
+"meanings": [
+"Car"
+],
+"jlpt_new": 5
+},
+"別": {
+"strokes": 7,
+"readings_on": [
+"べつ"
+],
+"readings_kun": [
+"わか.れる",
+"わ.ける"
+],
+"meanings": [
+"Separate",
+"Branch Off",
+"Diverge",
+"Fork",
+"Another",
+"Extra",
+"Specially"
+],
+"jlpt_new": 4
+},
+"強": {
+"strokes": 11,
+"readings_on": [
+"きょう",
+"ごう"
+],
+"readings_kun": [
+"つよ.い",
+"つよ.まる",
+"つよ.める",
+"し.いる",
+"こわ.い"
+],
+"meanings": [
+"Strong"
+],
+"jlpt_new": 4
+},
+"金": {
+"strokes": 8,
+"readings_on": [
+"きん",
+"こん",
+"ごん"
+],
+"readings_kun": [
+"かね",
+"かな-",
+"-がね"
+],
+"meanings": [
+"Gold"
+],
+"jlpt_new": 5
+},
+"五": {
+"strokes": 4,
+"readings_on": [
+"ご"
+],
+"readings_kun": [
+"いつ",
+"いつ.つ"
+],
+"meanings": [
+"Five"
+],
+"jlpt_new": 5
+},
+"使": {
+"strokes": 8,
+"readings_on": [
+"し"
+],
+"readings_kun": [
+"つか.う",
+"つか.い",
+"-つか.い",
+"-づか.い"
+],
+"meanings": [
+"Use",
+"Send On A Mission",
+"Order",
+"Messenger",
+"Envoy",
+"Ambassador",
+"Cause"
+],
+"jlpt_new": 4
+},
+"明": {
+"strokes": 8,
+"readings_on": [
+"めい",
+"みょう",
+"みん"
+],
+"readings_kun": [
+"あ.かり",
+"あか.るい",
+"あか.るむ",
+"あか.らむ",
+"あき.らか",
+"あ.ける",
+"-あ.け",
+"あ.く",
+"あ.くる",
+"あ.かす"
+],
+"meanings": [
+"Bright",
+"Light"
+],
+"jlpt_new": 4
+},
+"火": {
+"strokes": 4,
+"readings_on": [
+"か"
+],
+"readings_kun": [
+"ひ",
+"-び",
+"ほ-"
+],
+"meanings": [
+"Fire"
+],
+"jlpt_new": 5
+},
+"万": {
+"strokes": 3,
+"readings_on": [
+"まん",
+"ばん"
+],
+"readings_kun": [
+"よろず"
+],
+"meanings": [
+"Ten Thousand",
+"10,000"
+],
+"jlpt_new": 5
+},
+"北": {
+"strokes": 5,
+"readings_on": [
+"ほく"
+],
+"readings_kun": [
+"きた"
+],
+"meanings": [
+"North"
+],
+"jlpt_new": 5
+},
+"動": {
+"strokes": 11,
+"readings_on": [
+"どう"
+],
+"readings_kun": [
+"うご.く",
+"うご.かす"
+],
+"meanings": [
+"Move",
+"Motion",
+"Change",
+"Confusion",
+"Shift",
+"Shake"
+],
+"jlpt_new": 4
+},
+"通": {
+"strokes": 10,
+"readings_on": [
+"つう",
+"つ"
+],
+"readings_kun": [
+"とお.る",
+"とお.り",
+"-とお.り",
+"-どお.り",
+"とお.す",
+"とお.し",
+"-どお.し",
+"かよ.う"
+],
+"meanings": [
+"Traffic",
+"Pass Through",
+"Avenue",
+"Commute",
+"Counter For Letters, Notes, Documents, Etc."
+],
+"jlpt_new": 4
+},
+"死": {
+"strokes": 6,
+"readings_on": [
+"し"
+],
+"readings_kun": [
+"し.ぬ",
+"し.に-"
+],
+"meanings": [
+"Death",
+"Die"
+],
+"jlpt_new": 4
+},
+"始": {
+"strokes": 8,
+"readings_on": [
+"し"
+],
+"readings_kun": [
+"はじ.める",
+"-はじ.める",
+"はじ.まる"
+],
+"meanings": [
+"Commence",
+"Begin"
+],
+"jlpt_new": 4
+},
+"病": {
+"strokes": 10,
+"readings_on": [
+"びょう",
+"へい"
+],
+"readings_kun": [
+"や.む",
+"-や.み",
+"やまい"
+],
+"meanings": [
+"Ill",
+"Sick"
+],
+"jlpt_new": 4
+},
+"知": {
+"strokes": 8,
+"readings_on": [
+"ち"
+],
+"readings_kun": [
+"し.る",
+"し.らせる"
+],
+"meanings": [
+"Know",
+"Wisdom"
+],
+"jlpt_new": 4
+},
+"答": {
+"strokes": 12,
+"readings_on": [
+"とう"
+],
+"readings_kun": [
+"こた.える",
+"こた.え"
+],
+"meanings": [
+"Solution",
+"Answer"
+],
+"jlpt_new": 4
+},
+"音": {
+"strokes": 9,
+"readings_on": [
+"おん",
+"いん",
+"-のん"
+],
+"readings_kun": [
+"おと",
+"ね"
+],
+"meanings": [
+"Sound",
+"Noise"
+],
+"jlpt_new": 4
+},
+"語": {
+"strokes": 14,
+"readings_on": [
+"ご"
+],
+"readings_kun": [
+"かた.る",
+"かた.らう"
+],
+"meanings": [
+"Word",
+"Speech",
+"Language"
+],
+"jlpt_new": 5
+},
+"秋": {
+"strokes": 9,
+"readings_on": [
+"しゅう"
+],
+"readings_kun": [
+"あき",
+"とき"
+],
+"meanings": [
+"Autumn"
+],
+"jlpt_new": 4
+},
+"父": {
+"strokes": 4,
+"readings_on": [
+"ふ"
+],
+"readings_kun": [
+"ちち"
+],
+"meanings": [
+"Father"
+],
+"jlpt_new": 5
+},
+"京": {
+"strokes": 8,
+"readings_on": [
+"きょう",
+"けい",
+"きん"
+],
+"readings_kun": [
+"みやこ"
+],
+"meanings": [
+"Capital",
+"10**16"
+],
+"jlpt_new": 4
+},
+"十": {
+"strokes": 2,
+"readings_on": [
+"じゅう",
+"じっ",
+"じゅっ"
+],
+"readings_kun": [
+"とお",
+"と"
+],
+"meanings": [
+"Ten"
+],
+"jlpt_new": 5
+},
+"食": {
+"strokes": 9,
+"readings_on": [
+"しょく",
+"じき"
+],
+"readings_kun": [
+"く.う",
+"く.らう",
+"た.べる",
+"は.む"
+],
+"meanings": [
+"Eat",
+"Food"
+],
+"jlpt_new": 5
+},
+"味": {
+"strokes": 8,
+"readings_on": [
+"み"
+],
+"readings_kun": [
+"あじ",
+"あじ.わう"
+],
+"meanings": [
+"Flavor",
+"Taste"
+],
+"jlpt_new": 4
+},
+"習": {
+"strokes": 11,
+"readings_on": [
+"しゅう",
+"じゅ"
+],
+"readings_kun": [
+"なら.う",
+"なら.い"
+],
+"meanings": [
+"Learn"
+],
+"jlpt_new": 4
+},
+"四": {
+"strokes": 5,
+"readings_on": [
+"し"
+],
+"readings_kun": [
+"よ",
+"よ.つ",
+"よっ.つ",
+"よん"
+],
+"meanings": [
+"Four"
+],
+"jlpt_new": 5
+},
+"名": {
+"strokes": 6,
+"readings_on": [
+"めい",
+"みょう"
+],
+"readings_kun": [
+"な",
+"-な"
+],
+"meanings": [
+"Name",
+"Noted",
+"Distinguished",
+"Reputation"
+],
+"jlpt_new": 5
+},
+"右": {
+"strokes": 5,
+"readings_on": [
+"う",
+"ゆう"
+],
+"readings_kun": [
+"みぎ"
+],
+"meanings": [
+"Right"
+],
+"jlpt_new": 5
+},
+"東": {
+"strokes": 8,
+"readings_on": [
+"とう"
+],
+"readings_kun": [
+"ひがし"
+],
+"meanings": [
+"East"
+],
+"jlpt_new": 5
+},
+"私": {
+"strokes": 7,
+"readings_on": [
+"し"
+],
+"readings_kun": [
+"わたくし",
+"わたし"
+],
+"meanings": [
+"Private",
+"I",
+"Me"
+],
+"jlpt_new": 4
+},
+"歩": {
+"strokes": 8,
+"readings_on": [
+"ほ",
+"ぶ",
+"ふ"
+],
+"readings_kun": [
+"ある.く",
+"あゆ.む"
+],
+"meanings": [
+"Walk",
+"Counter For Steps"
+],
+"jlpt_new": 4
+},
+"屋": {
+"strokes": 9,
+"readings_on": [
+"おく"
+],
+"readings_kun": [
+"や"
+],
+"meanings": [
+"Roof",
+"House",
+"Shop",
+"Dealer",
+"Seller"
+],
+"jlpt_new": 4
+},
+"終": {
+"strokes": 11,
+"readings_on": [
+"しゅう"
+],
+"readings_kun": [
+"お.わる",
+"-お.わる",
+"おわ.る",
+"お.える",
+"つい",
+"つい.に"
+],
+"meanings": [
+"End",
+"Finish"
+],
+"jlpt_new": 4
+},
+"中": {
+"strokes": 4,
+"readings_on": [
+"ちゅう"
+],
+"readings_kun": [
+"なか",
+"うち",
+"あた.る"
+],
+"meanings": [
+"In",
+"Inside",
+"Middle",
+"Mean",
+"Center"
+],
+"jlpt_new": 5
+},
+"一": {
+"strokes": 1,
+"readings_on": [
+"いち",
+"いつ"
+],
+"readings_kun": [
+"ひと-",
+"ひと.つ"
+],
+"meanings": [
+"One",
+"One Radical (no.1)"
+],
+"jlpt_new": 5
+},
+"新": {
+"strokes": 13,
+"readings_on": [
+"しん"
+],
+"readings_kun": [
+"あたら.しい",
+"あら.た",
+"あら-",
+"にい-"
+],
+"meanings": [
+"New"
+],
+"jlpt_new": 4
+},
+"日": {
+"strokes": 4,
+"readings_on": [
+"にち",
+"じつ"
+],
+"readings_kun": [
+"ひ",
+"-び",
+"-か"
+],
+"meanings": [
+"Day",
+"Sun",
+"Japan",
+"Counter For Days"
+],
+"jlpt_new": 5
+},
+"特": {
+"strokes": 10,
+"readings_on": [
+"とく"
+],
+"readings_kun": [],
+"meanings": [
+"Special"
+],
+"jlpt_new": 4
+},
+"急": {
+"strokes": 9,
+"readings_on": [
+"きゅう"
+],
+"readings_kun": [
+"いそ.ぐ",
+"いそ.ぎ",
+"せ.く"
+],
+"meanings": [
+"Hurry",
+"Emergency",
+"Sudden",
+"Steep"
+],
+"jlpt_new": 4
+},
+"出": {
+"strokes": 5,
+"readings_on": [
+"しゅつ",
+"すい"
+],
+"readings_kun": [
+"で.る",
+"-で",
+"だ.す",
+"-だ.す",
+"い.でる",
+"い.だす"
+],
+"meanings": [
+"Exit",
+"Leave",
+"Go Out",
+"Come Out",
+"Put Out",
+"Protrude"
+],
+"jlpt_new": 5
+},
+"買": {
+"strokes": 12,
+"readings_on": [
+"ばい"
+],
+"readings_kun": [
+"か.う"
+],
+"meanings": [
+"Buy"
+],
+"jlpt_new": 4
+},
+"紙": {
+"strokes": 10,
+"readings_on": [
+"し"
+],
+"readings_kun": [
+"かみ"
+],
+"meanings": [
+"Paper"
+],
+"jlpt_new": 4
+},
+"不": {
+"strokes": 4,
+"readings_on": [
+"ふ",
+"ぶ"
+],
+"readings_kun": [],
+"meanings": [
+"Negative",
+"Non-",
+"Bad",
+"Ugly",
+"Clumsy"
+],
+"jlpt_new": 4
+},
+"午": {
+"strokes": 4,
+"readings_on": [
+"ご"
+],
+"readings_kun": [
+"うま"
+],
+"meanings": [
+"Noon",
+"Sign Of The Horse",
+"11am-1pm",
+"Seventh Sign Of Chinese Zodiac"
+],
+"jlpt_new": 5
+},
+"木": {
+"strokes": 4,
+"readings_on": [
+"ぼく",
+"もく"
+],
+"readings_kun": [
+"き",
+"こ-"
+],
+"meanings": [
+"Tree",
+"Wood"
+],
+"jlpt_new": 5
+},
+"何": {
+"strokes": 7,
+"readings_on": [
+"か"
+],
+"readings_kun": [
+"なに",
+"なん",
+"なに-",
+"なん-"
+],
+"meanings": [
+"What"
+],
+"jlpt_new": 5
+},
+"事": {
+"strokes": 8,
+"readings_on": [
+"じ",
+"ず"
+],
+"readings_kun": [
+"こと",
+"つか.う",
+"つか.える"
+],
+"meanings": [
+"Matter",
+"Thing",
+"Fact",
+"Business",
+"Reason",
+"Possibly"
+],
+"jlpt_new": 4
+},
+"近": {
+"strokes": 7,
+"readings_on": [
+"きん",
+"こん"
+],
+"readings_kun": [
+"ちか.い"
+],
+"meanings": [
+"Near",
+"Early",
+"Akin",
+"Tantamount"
+],
+"jlpt_new": 4
+},
+"妹": {
+"strokes": 8,
+"readings_on": [
+"まい"
+],
+"readings_kun": [
+"いもうと"
+],
+"meanings": [
+"Younger Sister"
+],
+"jlpt_new": 4
+},
+"八": {
+"strokes": 2,
+"readings_on": [
+"はち"
+],
+"readings_kun": [
+"や",
+"や.つ",
+"やっ.つ",
+"よう"
+],
+"meanings": [
+"Eight",
+"Eight Radical (no. 12)"
+],
+"jlpt_new": 5
+},
+"建": {
+"strokes": 9,
+"readings_on": [
+"けん",
+"こん"
+],
+"readings_kun": [
+"た.てる",
+"た.て",
+"-だ.て",
+"た.つ"
+],
+"meanings": [
+"Build"
+],
+"jlpt_new": 4
+},
+"年": {
+"strokes": 6,
+"readings_on": [
+"ねん"
+],
+"readings_kun": [
+"とし"
+],
+"meanings": [
+"Year",
+"Counter For Years"
+],
+"jlpt_new": 5
+},
+"家": {
+"strokes": 10,
+"readings_on": [
+"か",
+"け"
+],
+"readings_kun": [
+"いえ",
+"や",
+"うち"
+],
+"meanings": [
+"House",
+"Home",
+"Family",
+"Professional",
+"Expert",
+"Performer"
+],
+"jlpt_new": 4
+},
+"服": {
+"strokes": 8,
+"readings_on": [
+"ふく"
+],
+"readings_kun": [],
+"meanings": [
+"Clothing",
+"Admit",
+"Obey",
+"Discharge"
+],
+"jlpt_new": 4
+},
+"前": {
+"strokes": 9,
+"readings_on": [
+"ぜん"
+],
+"readings_kun": [
+"まえ",
+"-まえ"
+],
+"meanings": [
+"In Front",
+"Before"
+],
+"jlpt_new": 5
+},
+"楽": {
+"strokes": 13,
+"readings_on": [
+"がく",
+"らく",
+"ごう"
+],
+"readings_kun": [
+"たの.しい",
+"たの.しむ",
+"この.む"
+],
+"meanings": [
+"Music",
+"Comfort",
+"Ease"
+],
+"jlpt_new": 4
+},
+"校": {
+"strokes": 10,
+"readings_on": [
+"こう",
+"きょう"
+],
+"readings_kun": [],
+"meanings": [
+"Exam",
+"School",
+"Printing",
+"Proof",
+"Correction"
+],
+"jlpt_new": 5
+},
+"毎": {
+"strokes": 6,
+"readings_on": [
+"まい"
+],
+"readings_kun": [
+"ごと",
+"-ごと.に"
+],
+"meanings": [
+"Every"
+],
+"jlpt_new": 5
+},
+"用": {
+"strokes": 5,
+"readings_on": [
+"よう"
+],
+"readings_kun": [
+"もち.いる"
+],
+"meanings": [
+"Utilize",
+"Business",
+"Service",
+"Use",
+"Employ"
+],
+"jlpt_new": 4
+},
+"館": {
+"strokes": 16,
+"readings_on": [
+"かん"
+],
+"readings_kun": [
+"やかた",
+"たて"
+],
+"meanings": [
+"Building",
+"Mansion",
+"Large Building",
+"Palace"
+],
+"jlpt_new": 4
+},
+"心": {
+"strokes": 4,
+"readings_on": [
+"しん"
+],
+"readings_kun": [
+"こころ",
+"-ごころ"
+],
+"meanings": [
+"Heart",
+"Mind",
+"Spirit",
+"Heart Radical (no. 61)"
+],
+"jlpt_new": 4
+},
+"仕": {
+"strokes": 5,
+"readings_on": [
+"し",
+"じ"
+],
+"readings_kun": [
+"つか.える"
+],
+"meanings": [
+"Attend",
+"Doing",
+"Official",
+"Serve"
+],
+"jlpt_new": 4
+},
+"曜": {
+"strokes": 18,
+"readings_on": [
+"よう"
+],
+"readings_kun": [],
+"meanings": [
+"Weekday"
+],
+"jlpt_new": 4
+},
+"白": {
+"strokes": 5,
+"readings_on": [
+"はく",
+"びゃく"
+],
+"readings_kun": [
+"しろ",
+"しら-",
+"しろ.い"
+],
+"meanings": [
+"White"
+],
+"jlpt_new": 5
+},
+"今": {
+"strokes": 4,
+"readings_on": [
+"こん",
+"きん"
+],
+"readings_kun": [
+"いま"
+],
+"meanings": [
+"Now"
+],
+"jlpt_new": 5
+},
+"話": {
+"strokes": 13,
+"readings_on": [
+"わ"
+],
+"readings_kun": [
+"はな.す",
+"はなし"
+],
+"meanings": [
+"Tale",
+"Talk"
+],
+"jlpt_new": 5
+},
+"住": {
+"strokes": 7,
+"readings_on": [
+"じゅう",
+"ぢゅう",
+"ちゅう"
+],
+"readings_kun": [
+"す.む",
+"す.まう",
+"-ず.まい"
+],
+"meanings": [
+"Dwell",
+"Reside",
+"Live",
+"Inhabit"
+],
+"jlpt_new": 4
+},
+"広": {
+"strokes": 5,
+"readings_on": [
+"こう"
+],
+"readings_kun": [
+"ひろ.い",
+"ひろ.まる",
+"ひろ.める",
+"ひろ.がる",
+"ひろ.げる"
+],
+"meanings": [
+"Wide",
+"Broad",
+"Spacious"
+],
+"jlpt_new": 4
+},
+"土": {
+"strokes": 3,
+"readings_on": [
+"ど",
+"と"
+],
+"readings_kun": [
+"つち"
+],
+"meanings": [
+"Soil",
+"Earth",
+"Ground",
+"Turkey"
+],
+"jlpt_new": 5
+}
+}

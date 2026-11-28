@@ -6,6 +6,7 @@ import com.nihongo.app.data.db.LessonEntity
 import com.nihongo.app.data.db.UnitEntity
 import com.nihongo.app.domain.model.ItemType
 import com.nihongo.app.domain.model.LessonKind
+import com.nihongo.app.domain.model.LessonPayload
 import com.nihongo.app.domain.model.Stage
 
 /** Результат преобразования JSON-контента в строки БД. Чистая логика — покрыта юнит-тестами. */
@@ -50,7 +51,11 @@ object ContentMapper {
                         kind = kind.name,
                         title = lesson.title,
                         explanation = lesson.explanation,
-                        itemCount = lesson.items.size + lesson.reviewOf.size,
+                        itemCount = lesson.items.size + lesson.reviewOf.size +
+                            (lesson.reading?.questions?.size ?: 0) + (if (kind == LessonKind.EXAM) 1 else 0),
+                        payloadJson = LessonPayload(lesson.reading, lesson.exam, lesson.reviewOf)
+                            .takeIf { it.reading != null || it.exam != null || it.reviewOf.isNotEmpty() }
+                            ?.let { ContentJson.encodeToString(LessonPayload.serializer(), it) },
                     )
 
                     lesson.items.forEachIndexed { itemIndex, item ->

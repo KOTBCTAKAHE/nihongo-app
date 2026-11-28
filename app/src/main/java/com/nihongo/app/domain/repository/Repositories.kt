@@ -1,15 +1,20 @@
 package com.nihongo.app.domain.repository
 
+import com.nihongo.app.domain.exam.ExamResult
 import com.nihongo.app.domain.model.CourseUnit
 import com.nihongo.app.domain.model.DayActivity
 import com.nihongo.app.domain.model.GoalType
 import com.nihongo.app.domain.model.ItemType
 import com.nihongo.app.domain.model.LessonWithState
+import com.nihongo.app.domain.model.ReadingPassage
 import com.nihongo.app.domain.model.RomajiMode
+import com.nihongo.app.domain.model.Stage
 import com.nihongo.app.domain.model.StageProgress
 import com.nihongo.app.domain.model.StudyItem
 import com.nihongo.app.domain.model.ThemeMode
 import com.nihongo.app.domain.model.UserSettings
+import com.nihongo.app.domain.srs.Rating
+import com.nihongo.app.domain.srs.SrsCard
 import kotlinx.coroutines.flow.Flow
 
 interface ContentRepository {
@@ -26,9 +31,58 @@ interface CurriculumRepository {
     suspend fun markLessonCompleted(lessonId: String, score: Int)
 }
 
+data class LessonContent(
+    val lesson: LessonWithState,
+    /** Новые элементы урока (или повторяемые — для уроков-повторений). */
+    val items: List<StudyItem>,
+    /** Элементы того же блока для вариантов-ловушек. */
+    val pool: List<StudyItem>,
+)
+
+data class ExamContent(val items: List<StudyItem>, val passages: List<ReadingPassage>)
+
+data class ExamRecord(
+    val level: String,
+    val takenAt: Long,
+    val vocabulary: Int,
+    val grammar: Int,
+    val reading: Int,
+    val listening: Int,
+    val total: Int,
+    val passed: Boolean,
+)
+
+interface StudyRepository {
+    suspend fun loadLesson(lessonId: String): LessonContent?
+
+    /** Сохраняет итог урока: прогресс, карточки SRS (ошибки → сразу в повторение), активность. */
+    suspend fun finishLesson(
+        content: LessonContent,
+        mistakes: Set<String>,
+        score: Int,
+        passed: Boolean,
+        durationMs: Long,
+        answered: Int,
+        correct: Int,
+    )
+
+    suspend fun loadExam(stage: Stage): ExamContent
+    suspend fun saveExam(lessonId: String, stage: Stage, result: ExamResult, durationMs: Long, answered: Int, correct: Int)
+    fun observeExamResults(): Flow<List<ExamRecord>>
+    suspend fun itemDetails(id: String): StudyItem?
+}
+
+data class ReviewEntry(val card: SrsCard, val item: StudyItem)
+
 interface ReviewRepository {
+    /** Сколько карточек ждёт сегодня: повторения + доступные новые (с учётом лимита). */
     fun observeDueCount(): Flow<Int>
     fun observeLearnedCount(type: ItemType): Flow<Int>
+    fun observeNewToday(): Flow<Int>
+    fun observeForecast(): Flow<IntArray>
+    suspend fun buildQueue(): List<ReviewEntry>
+    suspend fun rate(entry: ReviewEntry, rating: Rating, durationMs: Long): SrsCard
+    fun preview(card: SrsCard): Map<Rating, Long>
 }
 
 interface DictionaryRepository {
@@ -39,7 +93,19 @@ interface DictionaryRepository {
 interface ActivityRepository {
     fun observeActivity(): Flow<List<DayActivity>>
     fun observeStreak(): Flow<Int>
+    fun observeLongestStreak(): Flow<Int>
     fun observeToday(): Flow<DayActivity>
+    suspend fun addStudy(seconds: Long, reviews: Int = 0, newItems: Int = 0, correct: Int = 0, answered: Int = 0)
+    suspend fun isGoalMetToday(): Boolean
+}
+
+interface StrokeRepository {
+    suspend fun strokes(character: String): List<String>?
+}
+
+interface BackupRepository {
+    suspend fun exportJson(): String
+    suspend fun importJson(json: String)
 }
 
 interface SettingsRepository {
@@ -51,4 +117,9 @@ interface SettingsRepository {
     suspend fun setGoal(type: GoalType, value: Int)
     suspend fun setReminder(enabled: Boolean, hour: Int, minute: Int)
     suspend fun setJapaneseFontScale(scale: Float)
+    suspend fun replaceAll(settings: UserSettings)
+}
+
+interface ReminderScheduler {
+    fun schedule(enabled: Boolean, hour: Int, minute: Int)
 }

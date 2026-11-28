@@ -1,0 +1,1581 @@
+{
+ "stage": "HIRAGANA",
+ "units": [
+  {
+   "id": "hira_u1",
+   "title": "Базовая хирагана",
+   "description": "46 основных знаков",
+   "lessons": [
+    {
+     "id": "hira_01",
+     "title": "Гласные: あ い う え お",
+     "explanation": "Хирагана — основная японская азбука: каждый знак обозначает слог. Начнём с пяти гласных. Японские гласные короткие и чистые: «а», «и», «у» (губы почти не округляются), «э», «о». Запомните порядок а-и-у-э-о: по нему устроена вся таблица каны.",
+     "items": [
+      {
+       "id": "h_a",
+       "type": "KANA",
+       "japanese": "あ",
+       "reading": "あ",
+       "romaji": "a",
+       "meaning": "слог «a»",
+       "examples": [
+        {
+         "ja": "あい",
+         "furigana": "あい",
+         "ru": "любовь"
+        },
+        {
+         "ja": "いえ",
+         "furigana": "いえ",
+         "ru": "дом"
+        },
+        {
+         "ja": "うえ",
+         "furigana": "うえ",
+         "ru": "верх"
+        }
+       ]
+      },
+      {
+       "id": "h_i",
+       "type": "KANA",
+       "japanese": "い",
+       "reading": "い",
+       "romaji": "i",
+       "meaning": "слог «i»"
+      },
+      {
+       "id": "h_u",
+       "type": "KANA",
+       "japanese": "う",
+       "reading": "う",
+       "romaji": "u",
+       "meaning": "слог «u»"
+      },
+      {
+       "id": "h_e",
+       "type": "KANA",
+       "japanese": "え",
+       "reading": "え",
+       "romaji": "e",
+       "meaning": "слог «e»"
+      },
+      {
+       "id": "h_o",
+       "type": "KANA",
+       "japanese": "お",
+       "reading": "お",
+       "romaji": "o",
+       "meaning": "слог «o»"
+      }
+     ]
+    },
+    {
+     "id": "hira_02",
+     "title": "Ряд К: か き く け こ",
+     "explanation": "Добавляем согласную «к» к каждой гласной: ка, ки, ку, кэ, ко. Обратите внимание: «く» похожа на угловую скобку «<». «き» и «さ» легко спутать: у «き» две горизонтальные черты, у «さ» — одна.",
+     "items": [
+      {
+       "id": "h_ka",
+       "type": "KANA",
+       "japanese": "か",
+       "reading": "か",
+       "romaji": "ka",
+       "meaning": "слог «ka»",
+       "examples": [
+        {
+         "ja": "かお",
+         "furigana": "かお",
+         "ru": "лицо"
+        },
+        {
+         "ja": "いけ",
+         "furigana": "いけ",
+         "ru": "пруд"
+        },
+        {
+         "ja": "こえ",
+         "furigana": "こえ",
+         "ru": "голос"
+        }
+       ]
+      },
+      {
+       "id": "h_ki",
+       "type": "KANA",
+       "japanese": "き",
+       "reading": "き",
+       "romaji": "ki",
+       "meaning": "слог «ki»"
+      },
+      {
+       "id": "h_ku",
+       "type": "KANA",
+       "japanese": "く",
+       "reading": "く",
+       "romaji": "ku",
+       "meaning": "слог «ku»"
+      },
+      {
+       "id": "h_ke",
+       "type": "KANA",
+       "japanese": "け",
+       "reading": "け",
+       "romaji": "ke",
+       "meaning": "слог «ke»"
+      },
+      {
+       "id": "h_ko",
+       "type": "KANA",
+       "japanese": "こ",
+       "reading": "こ",
+       "romaji": "ko",
+       "meaning": "слог «ko»"
+      }
+     ]
+    },
+    {
+     "id": "hira_03",
+     "title": "Ряд С: さ し す せ そ",
+     "explanation": "Ряд «с»: са, си, су, сэ, со. Слог «し» звучит мягко — ближе к русскому «щи» без «щ»: записывается как shi. В конце слов и в «です», «ます» гласная «у» часто почти не слышна: «дэс», «мас».",
+     "items": [
+      {
+       "id": "h_sa",
+       "type": "KANA",
+       "japanese": "さ",
+       "reading": "さ",
+       "romaji": "sa",
+       "meaning": "слог «sa»",
+       "examples": [
+        {
+         "ja": "すし",
+         "furigana": "すし",
+         "ru": "суши"
+        },
+        {
+         "ja": "あさ",
+         "furigana": "あさ",
+         "ru": "утро"
+        },
+        {
+         "ja": "そこ",
+         "furigana": "そこ",
+         "ru": "там"
+        }
+       ]
+      },
+      {
+       "id": "h_shi",
+       "type": "KANA",
+       "japanese": "し",
+       "reading": "し",
+       "romaji": "shi",
+       "meaning": "слог «shi»",
+       "extra": {
+        "alt": [
+         "si"
+        ]
+       }
+      },
+      {
+       "id": "h_su",
+       "type": "KANA",
+       "japanese": "す",
+       "reading": "す",
+       "romaji": "su",
+       "meaning": "слог «su»"
+      },
+      {
+       "id": "h_se",
+       "type": "KANA",
+       "japanese": "せ",
+       "reading": "せ",
+       "romaji": "se",
+       "meaning": "слог «se»"
+      },
+      {
+       "id": "h_so",
+       "type": "KANA",
+       "japanese": "そ",
+       "reading": "そ",
+       "romaji": "so",
+       "meaning": "слог «so»"
+      }
+     ]
+    },
+    {
+     "id": "hira_04",
+     "title": "Ряд Т: た ち つ て と",
+     "explanation": "Ряд «т»: та, чи, цу, тэ, то. Два слога звучат особо: «ち» — мягкое «чи» (chi), «つ» — «цу» (tsu). Ромадзи по системе Хэпбёрна отражает реальное произношение.",
+     "items": [
+      {
+       "id": "h_ta",
+       "type": "KANA",
+       "japanese": "た",
+       "reading": "た",
+       "romaji": "ta",
+       "meaning": "слог «ta»",
+       "examples": [
+        {
+         "ja": "たこ",
+         "furigana": "たこ",
+         "ru": "осьминог"
+        },
+        {
+         "ja": "ちかてつ",
+         "furigana": "ちかてつ",
+         "ru": "метро"
+        },
+        {
+         "ja": "て",
+         "furigana": "て",
+         "ru": "рука"
+        }
+       ]
+      },
+      {
+       "id": "h_chi",
+       "type": "KANA",
+       "japanese": "ち",
+       "reading": "ち",
+       "romaji": "chi",
+       "meaning": "слог «chi»",
+       "extra": {
+        "alt": [
+         "ti"
+        ]
+       }
+      },
+      {
+       "id": "h_tsu",
+       "type": "KANA",
+       "japanese": "つ",
+       "reading": "つ",
+       "romaji": "tsu",
+       "meaning": "слог «tsu»",
+       "extra": {
+        "alt": [
+         "tu"
+        ]
+       }
+      },
+      {
+       "id": "h_te",
+       "type": "KANA",
+       "japanese": "て",
+       "reading": "て",
+       "romaji": "te",
+       "meaning": "слог «te»"
+      },
+      {
+       "id": "h_to",
+       "type": "KANA",
+       "japanese": "と",
+       "reading": "と",
+       "romaji": "to",
+       "meaning": "слог «to»"
+      }
+     ]
+    },
+    {
+     "id": "hira_05",
+     "title": "Ряд Н: な に ぬ ね の",
+     "explanation": "Ряд «н»: на, ни, ну, нэ, но. Знак «の» очень частый — это ещё и притяжательная частица «の» («мой», «чей-то»). «ぬ» и «め» похожи: у «ぬ» внизу петелька.",
+     "items": [
+      {
+       "id": "h_na",
+       "type": "KANA",
+       "japanese": "な",
+       "reading": "な",
+       "romaji": "na",
+       "meaning": "слог «na»",
+       "examples": [
+        {
+         "ja": "ねこ",
+         "furigana": "ねこ",
+         "ru": "кошка"
+        },
+        {
+         "ja": "いぬ",
+         "furigana": "いぬ",
+         "ru": "собака"
+        },
+        {
+         "ja": "なつ",
+         "furigana": "なつ",
+         "ru": "лето"
+        }
+       ]
+      },
+      {
+       "id": "h_ni",
+       "type": "KANA",
+       "japanese": "に",
+       "reading": "に",
+       "romaji": "ni",
+       "meaning": "слог «ni»"
+      },
+      {
+       "id": "h_nu",
+       "type": "KANA",
+       "japanese": "ぬ",
+       "reading": "ぬ",
+       "romaji": "nu",
+       "meaning": "слог «nu»"
+      },
+      {
+       "id": "h_ne",
+       "type": "KANA",
+       "japanese": "ね",
+       "reading": "ね",
+       "romaji": "ne",
+       "meaning": "слог «ne»"
+      },
+      {
+       "id": "h_no",
+       "type": "KANA",
+       "japanese": "の",
+       "reading": "の",
+       "romaji": "no",
+       "meaning": "слог «no»"
+      }
+     ]
+    },
+    {
+     "id": "hira_06",
+     "title": "Ряд Х: は ひ ふ へ ほ",
+     "explanation": "Ряд «х»: ха, хи, фу, хэ, хо. «ふ» произносится между «ф» и «х», губы не смыкаются. Важно: как частица «は» читается «ва», а «へ» как частица — «э». Этому посвящены уроки грамматики.",
+     "items": [
+      {
+       "id": "h_ha",
+       "type": "KANA",
+       "japanese": "は",
+       "reading": "は",
+       "romaji": "ha",
+       "meaning": "слог «ha»",
+       "examples": [
+        {
+         "ja": "はな",
+         "furigana": "はな",
+         "ru": "цветок; нос"
+        },
+        {
+         "ja": "ひと",
+         "furigana": "ひと",
+         "ru": "человек"
+        },
+        {
+         "ja": "ふね",
+         "furigana": "ふね",
+         "ru": "корабль"
+        }
+       ]
+      },
+      {
+       "id": "h_hi",
+       "type": "KANA",
+       "japanese": "ひ",
+       "reading": "ひ",
+       "romaji": "hi",
+       "meaning": "слог «hi»"
+      },
+      {
+       "id": "h_fu",
+       "type": "KANA",
+       "japanese": "ふ",
+       "reading": "ふ",
+       "romaji": "fu",
+       "meaning": "слог «fu»",
+       "extra": {
+        "alt": [
+         "hu"
+        ]
+       }
+      },
+      {
+       "id": "h_he",
+       "type": "KANA",
+       "japanese": "へ",
+       "reading": "へ",
+       "romaji": "he",
+       "meaning": "слог «he»"
+      },
+      {
+       "id": "h_ho",
+       "type": "KANA",
+       "japanese": "ほ",
+       "reading": "ほ",
+       "romaji": "ho",
+       "meaning": "слог «ho»"
+      }
+     ]
+    },
+    {
+     "id": "hira_07",
+     "title": "Ряд М: ま み む め も",
+     "explanation": "Ряд «м»: ма, ми, му, мэ, мо. Следите за различием «め» (мэ) и «ぬ» (ну), «ま» и «は».",
+     "items": [
+      {
+       "id": "h_ma",
+       "type": "KANA",
+       "japanese": "ま",
+       "reading": "ま",
+       "romaji": "ma",
+       "meaning": "слог «ma»",
+       "examples": [
+        {
+         "ja": "やま",
+         "furigana": "やま",
+         "ru": "гора"
+        },
+        {
+         "ja": "みみ",
+         "furigana": "みみ",
+         "ru": "ухо"
+        },
+        {
+         "ja": "むし",
+         "furigana": "むし",
+         "ru": "насекомое"
+        }
+       ]
+      },
+      {
+       "id": "h_mi",
+       "type": "KANA",
+       "japanese": "み",
+       "reading": "み",
+       "romaji": "mi",
+       "meaning": "слог «mi»"
+      },
+      {
+       "id": "h_mu",
+       "type": "KANA",
+       "japanese": "む",
+       "reading": "む",
+       "romaji": "mu",
+       "meaning": "слог «mu»"
+      },
+      {
+       "id": "h_me",
+       "type": "KANA",
+       "japanese": "め",
+       "reading": "め",
+       "romaji": "me",
+       "meaning": "слог «me»"
+      },
+      {
+       "id": "h_mo",
+       "type": "KANA",
+       "japanese": "も",
+       "reading": "も",
+       "romaji": "mo",
+       "meaning": "слог «mo»"
+      }
+     ]
+    },
+    {
+     "id": "hira_08",
+     "title": "Ряды Я и Ва, знак ん",
+     "explanation": "В ряду «я» всего три слога: я, ю, ё. В ряду «ва» используются «わ» (ва) и «を» (о) — «を» встречается только как частица прямого объекта. «ん» — единственная согласная без гласной: носовое «н», которое перед «м», «б», «п» звучит как «м».",
+     "items": [
+      {
+       "id": "h_ya",
+       "type": "KANA",
+       "japanese": "や",
+       "reading": "や",
+       "romaji": "ya",
+       "meaning": "слог «ya»",
+       "examples": [
+        {
+         "ja": "ゆき",
+         "furigana": "ゆき",
+         "ru": "снег"
+        },
+        {
+         "ja": "よる",
+         "furigana": "よる",
+         "ru": "ночь"
+        },
+        {
+         "ja": "ほんや",
+         "furigana": "ほんや",
+         "ru": "книжный магазин"
+        }
+       ]
+      },
+      {
+       "id": "h_yu",
+       "type": "KANA",
+       "japanese": "ゆ",
+       "reading": "ゆ",
+       "romaji": "yu",
+       "meaning": "слог «yu»"
+      },
+      {
+       "id": "h_yo",
+       "type": "KANA",
+       "japanese": "よ",
+       "reading": "よ",
+       "romaji": "yo",
+       "meaning": "слог «yo»"
+      },
+      {
+       "id": "h_wa",
+       "type": "KANA",
+       "japanese": "わ",
+       "reading": "わ",
+       "romaji": "wa",
+       "meaning": "слог «wa»"
+      },
+      {
+       "id": "h_wo",
+       "type": "KANA",
+       "japanese": "を",
+       "reading": "を",
+       "romaji": "wo",
+       "meaning": "слог «wo»",
+       "extra": {
+        "alt": [
+         "o"
+        ]
+       }
+      },
+      {
+       "id": "h_n",
+       "type": "KANA",
+       "japanese": "ん",
+       "reading": "ん",
+       "romaji": "n",
+       "meaning": "слог «n»",
+       "extra": {
+        "alt": [
+         "nn"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "hira_09",
+     "title": "Ряд Р: ら り る れ ろ",
+     "explanation": "Японский звук «р» — нечто среднее между «р» и «л»: кончик языка один раз касается нёба. После этого урока вы знаете все 46 базовых знаков!",
+     "items": [
+      {
+       "id": "h_ra",
+       "type": "KANA",
+       "japanese": "ら",
+       "reading": "ら",
+       "romaji": "ra",
+       "meaning": "слог «ra»",
+       "examples": [
+        {
+         "ja": "さくら",
+         "furigana": "さくら",
+         "ru": "сакура"
+        },
+        {
+         "ja": "くるま",
+         "furigana": "くるま",
+         "ru": "машина"
+        },
+        {
+         "ja": "いろ",
+         "furigana": "いろ",
+         "ru": "цвет"
+        }
+       ]
+      },
+      {
+       "id": "h_ri",
+       "type": "KANA",
+       "japanese": "り",
+       "reading": "り",
+       "romaji": "ri",
+       "meaning": "слог «ri»"
+      },
+      {
+       "id": "h_ru",
+       "type": "KANA",
+       "japanese": "る",
+       "reading": "る",
+       "romaji": "ru",
+       "meaning": "слог «ru»"
+      },
+      {
+       "id": "h_re",
+       "type": "KANA",
+       "japanese": "れ",
+       "reading": "れ",
+       "romaji": "re",
+       "meaning": "слог «re»"
+      },
+      {
+       "id": "h_ro",
+       "type": "KANA",
+       "japanese": "ろ",
+       "reading": "ろ",
+       "romaji": "ro",
+       "meaning": "слог «ro»"
+      }
+     ]
+    },
+    {
+     "id": "hira_10",
+     "title": "Повторение: базовая хирагана",
+     "kind": "REVIEW",
+     "explanation": "Закрепим все 46 знаков: узнавание, ввод и аудирование вперемешку.",
+     "reviewOf": [
+      "h_a",
+      "h_i",
+      "h_u",
+      "h_e",
+      "h_o",
+      "h_ka",
+      "h_ki",
+      "h_ku",
+      "h_ke",
+      "h_ko",
+      "h_sa",
+      "h_shi",
+      "h_su",
+      "h_se",
+      "h_so",
+      "h_ta",
+      "h_chi",
+      "h_tsu",
+      "h_te",
+      "h_to",
+      "h_na",
+      "h_ni",
+      "h_nu",
+      "h_ne",
+      "h_no",
+      "h_ha",
+      "h_hi",
+      "h_fu",
+      "h_he",
+      "h_ho",
+      "h_ma",
+      "h_mi",
+      "h_mu",
+      "h_me",
+      "h_mo",
+      "h_ya",
+      "h_yu",
+      "h_yo",
+      "h_wa",
+      "h_wo",
+      "h_n",
+      "h_ra",
+      "h_ri",
+      "h_ru",
+      "h_re",
+      "h_ro"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hira_u2",
+   "title": "Дакутэн и хандакутэн",
+   "description": "Звонкие и полузвонкие слоги",
+   "lessons": [
+    {
+     "id": "hira_11",
+     "title": "Звонкие: が… и ざ…",
+     "explanation": "Две чёрточки справа сверху (дакутэн «゛») делают согласную звонкой: к→г, с→з. «じ» читается «дзи» (ji).",
+     "items": [
+      {
+       "id": "h_ga",
+       "type": "KANA",
+       "japanese": "が",
+       "reading": "が",
+       "romaji": "ga",
+       "meaning": "слог «ga»",
+       "examples": [
+        {
+         "ja": "かぎ",
+         "furigana": "かぎ",
+         "ru": "ключ"
+        },
+        {
+         "ja": "ひざ",
+         "furigana": "ひざ",
+         "ru": "колено"
+        },
+        {
+         "ja": "かぜ",
+         "furigana": "かぜ",
+         "ru": "ветер; простуда"
+        }
+       ]
+      },
+      {
+       "id": "h_gi",
+       "type": "KANA",
+       "japanese": "ぎ",
+       "reading": "ぎ",
+       "romaji": "gi",
+       "meaning": "слог «gi»"
+      },
+      {
+       "id": "h_gu",
+       "type": "KANA",
+       "japanese": "ぐ",
+       "reading": "ぐ",
+       "romaji": "gu",
+       "meaning": "слог «gu»"
+      },
+      {
+       "id": "h_ge",
+       "type": "KANA",
+       "japanese": "げ",
+       "reading": "げ",
+       "romaji": "ge",
+       "meaning": "слог «ge»"
+      },
+      {
+       "id": "h_go",
+       "type": "KANA",
+       "japanese": "ご",
+       "reading": "ご",
+       "romaji": "go",
+       "meaning": "слог «go»"
+      },
+      {
+       "id": "h_za",
+       "type": "KANA",
+       "japanese": "ざ",
+       "reading": "ざ",
+       "romaji": "za",
+       "meaning": "слог «za»"
+      },
+      {
+       "id": "h_ji_zi",
+       "type": "KANA",
+       "japanese": "じ",
+       "reading": "じ",
+       "romaji": "ji",
+       "meaning": "слог «ji»",
+       "extra": {
+        "alt": [
+         "zi"
+        ]
+       }
+      },
+      {
+       "id": "h_zu",
+       "type": "KANA",
+       "japanese": "ず",
+       "reading": "ず",
+       "romaji": "zu",
+       "meaning": "слог «zu»"
+      },
+      {
+       "id": "h_ze",
+       "type": "KANA",
+       "japanese": "ぜ",
+       "reading": "ぜ",
+       "romaji": "ze",
+       "meaning": "слог «ze»"
+      },
+      {
+       "id": "h_zo",
+       "type": "KANA",
+       "japanese": "ぞ",
+       "reading": "ぞ",
+       "romaji": "zo",
+       "meaning": "слог «zo»"
+      }
+     ]
+    },
+    {
+     "id": "hira_12",
+     "title": "Звонкие: だ… и ば…",
+     "explanation": "Т→д, х→б. Знаки «ぢ» и «づ» звучат так же, как «じ» и «ず», и встречаются редко — в основном в составных словах. Пример: はな＋ち → はなぢ (кровь из носа).",
+     "items": [
+      {
+       "id": "h_da",
+       "type": "KANA",
+       "japanese": "だ",
+       "reading": "だ",
+       "romaji": "da",
+       "meaning": "слог «da»",
+       "examples": [
+        {
+         "ja": "でんわ",
+         "furigana": "でんわ",
+         "ru": "телефон"
+        },
+        {
+         "ja": "ぶた",
+         "furigana": "ぶた",
+         "ru": "свинья"
+        },
+        {
+         "ja": "ことば",
+         "furigana": "ことば",
+         "ru": "слово"
+        }
+       ]
+      },
+      {
+       "id": "h_ji_di",
+       "type": "KANA",
+       "japanese": "ぢ",
+       "reading": "ぢ",
+       "romaji": "ji",
+       "meaning": "слог «ji»",
+       "extra": {
+        "alt": [
+         "di"
+        ]
+       }
+      },
+      {
+       "id": "h_zu_du",
+       "type": "KANA",
+       "japanese": "づ",
+       "reading": "づ",
+       "romaji": "zu",
+       "meaning": "слог «zu»",
+       "extra": {
+        "alt": [
+         "du"
+        ]
+       }
+      },
+      {
+       "id": "h_de",
+       "type": "KANA",
+       "japanese": "で",
+       "reading": "で",
+       "romaji": "de",
+       "meaning": "слог «de»"
+      },
+      {
+       "id": "h_do",
+       "type": "KANA",
+       "japanese": "ど",
+       "reading": "ど",
+       "romaji": "do",
+       "meaning": "слог «do»"
+      },
+      {
+       "id": "h_ba",
+       "type": "KANA",
+       "japanese": "ば",
+       "reading": "ば",
+       "romaji": "ba",
+       "meaning": "слог «ba»"
+      },
+      {
+       "id": "h_bi",
+       "type": "KANA",
+       "japanese": "び",
+       "reading": "び",
+       "romaji": "bi",
+       "meaning": "слог «bi»"
+      },
+      {
+       "id": "h_bu",
+       "type": "KANA",
+       "japanese": "ぶ",
+       "reading": "ぶ",
+       "romaji": "bu",
+       "meaning": "слог «bu»"
+      },
+      {
+       "id": "h_be",
+       "type": "KANA",
+       "japanese": "べ",
+       "reading": "べ",
+       "romaji": "be",
+       "meaning": "слог «be»"
+      },
+      {
+       "id": "h_bo",
+       "type": "KANA",
+       "japanese": "ぼ",
+       "reading": "ぼ",
+       "romaji": "bo",
+       "meaning": "слог «bo»"
+      }
+     ]
+    },
+    {
+     "id": "hira_13",
+     "title": "Полузвонкие: ぱ ぴ ぷ ぺ ぽ",
+     "explanation": "Кружок «゜» (хандакутэн) у ряда «х» даёт звук «п»: ぱ, ぴ, ぷ, ぺ, ぽ.",
+     "items": [
+      {
+       "id": "h_pa",
+       "type": "KANA",
+       "japanese": "ぱ",
+       "reading": "ぱ",
+       "romaji": "pa",
+       "meaning": "слог «pa»",
+       "examples": [
+        {
+         "ja": "さんぽ",
+         "furigana": "さんぽ",
+         "ru": "прогулка"
+        },
+        {
+         "ja": "えんぴつ",
+         "furigana": "えんぴつ",
+         "ru": "карандаш"
+        },
+        {
+         "ja": "ぺこぺこ",
+         "furigana": "ぺこぺこ",
+         "ru": "голодный (звукоподражание)"
+        }
+       ]
+      },
+      {
+       "id": "h_pi",
+       "type": "KANA",
+       "japanese": "ぴ",
+       "reading": "ぴ",
+       "romaji": "pi",
+       "meaning": "слог «pi»"
+      },
+      {
+       "id": "h_pu",
+       "type": "KANA",
+       "japanese": "ぷ",
+       "reading": "ぷ",
+       "romaji": "pu",
+       "meaning": "слог «pu»"
+      },
+      {
+       "id": "h_pe",
+       "type": "KANA",
+       "japanese": "ぺ",
+       "reading": "ぺ",
+       "romaji": "pe",
+       "meaning": "слог «pe»"
+      },
+      {
+       "id": "h_po",
+       "type": "KANA",
+       "japanese": "ぽ",
+       "reading": "ぽ",
+       "romaji": "po",
+       "meaning": "слог «po»"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hira_u3",
+   "title": "Комбинации и особые случаи",
+   "description": "きゃ, っ, долгие гласные",
+   "lessons": [
+    {
+     "id": "hira_14",
+     "title": "Комбинации: きゃ, しゃ, ちゃ",
+     "explanation": "Маленькие «ゃ», «ゅ», «ょ» после слога на «-и» сливаются с ним в один слог: き＋ゃ → きゃ (кя). Пишите малый знак заметно мельче и чуть ниже — иначе получится другое слово: きや (кия) ≠ きゃ (кя).",
+     "items": [
+      {
+       "id": "h_kya",
+       "type": "KANA",
+       "japanese": "きゃ",
+       "reading": "きゃ",
+       "romaji": "kya",
+       "meaning": "слог «kya»",
+       "examples": [
+        {
+         "ja": "きょう",
+         "furigana": "きょう",
+         "ru": "сегодня"
+        },
+        {
+         "ja": "しゃしん",
+         "furigana": "しゃしん",
+         "ru": "фотография"
+        },
+        {
+         "ja": "おちゃ",
+         "furigana": "おちゃ",
+         "ru": "чай"
+        }
+       ]
+      },
+      {
+       "id": "h_kyu",
+       "type": "KANA",
+       "japanese": "きゅ",
+       "reading": "きゅ",
+       "romaji": "kyu",
+       "meaning": "слог «kyu»"
+      },
+      {
+       "id": "h_kyo",
+       "type": "KANA",
+       "japanese": "きょ",
+       "reading": "きょ",
+       "romaji": "kyo",
+       "meaning": "слог «kyo»"
+      },
+      {
+       "id": "h_sha",
+       "type": "KANA",
+       "japanese": "しゃ",
+       "reading": "しゃ",
+       "romaji": "sha",
+       "meaning": "слог «sha»",
+       "extra": {
+        "alt": [
+         "sya"
+        ]
+       }
+      },
+      {
+       "id": "h_shu",
+       "type": "KANA",
+       "japanese": "しゅ",
+       "reading": "しゅ",
+       "romaji": "shu",
+       "meaning": "слог «shu»",
+       "extra": {
+        "alt": [
+         "syu"
+        ]
+       }
+      },
+      {
+       "id": "h_sho",
+       "type": "KANA",
+       "japanese": "しょ",
+       "reading": "しょ",
+       "romaji": "sho",
+       "meaning": "слог «sho»",
+       "extra": {
+        "alt": [
+         "syo"
+        ]
+       }
+      },
+      {
+       "id": "h_cha",
+       "type": "KANA",
+       "japanese": "ちゃ",
+       "reading": "ちゃ",
+       "romaji": "cha",
+       "meaning": "слог «cha»",
+       "extra": {
+        "alt": [
+         "tya"
+        ]
+       }
+      },
+      {
+       "id": "h_chu",
+       "type": "KANA",
+       "japanese": "ちゅ",
+       "reading": "ちゅ",
+       "romaji": "chu",
+       "meaning": "слог «chu»",
+       "extra": {
+        "alt": [
+         "tyu"
+        ]
+       }
+      },
+      {
+       "id": "h_cho",
+       "type": "KANA",
+       "japanese": "ちょ",
+       "reading": "ちょ",
+       "romaji": "cho",
+       "meaning": "слог «cho»",
+       "extra": {
+        "alt": [
+         "tyo"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "hira_15",
+     "title": "Комбинации: にゃ, ひゃ, みゃ",
+     "explanation": "Тот же принцип для рядов «н», «х», «м».",
+     "items": [
+      {
+       "id": "h_nya",
+       "type": "KANA",
+       "japanese": "にゃ",
+       "reading": "にゃ",
+       "romaji": "nya",
+       "meaning": "слог «nya»",
+       "examples": [
+        {
+         "ja": "ひゃく",
+         "furigana": "ひゃく",
+         "ru": "сто"
+        },
+        {
+         "ja": "にゅうがく",
+         "furigana": "にゅうがく",
+         "ru": "поступление в школу"
+        },
+        {
+         "ja": "みょうじ",
+         "furigana": "みょうじ",
+         "ru": "фамилия"
+        }
+       ]
+      },
+      {
+       "id": "h_nyu",
+       "type": "KANA",
+       "japanese": "にゅ",
+       "reading": "にゅ",
+       "romaji": "nyu",
+       "meaning": "слог «nyu»"
+      },
+      {
+       "id": "h_nyo",
+       "type": "KANA",
+       "japanese": "にょ",
+       "reading": "にょ",
+       "romaji": "nyo",
+       "meaning": "слог «nyo»"
+      },
+      {
+       "id": "h_hya",
+       "type": "KANA",
+       "japanese": "ひゃ",
+       "reading": "ひゃ",
+       "romaji": "hya",
+       "meaning": "слог «hya»"
+      },
+      {
+       "id": "h_hyu",
+       "type": "KANA",
+       "japanese": "ひゅ",
+       "reading": "ひゅ",
+       "romaji": "hyu",
+       "meaning": "слог «hyu»"
+      },
+      {
+       "id": "h_hyo",
+       "type": "KANA",
+       "japanese": "ひょ",
+       "reading": "ひょ",
+       "romaji": "hyo",
+       "meaning": "слог «hyo»"
+      },
+      {
+       "id": "h_mya",
+       "type": "KANA",
+       "japanese": "みゃ",
+       "reading": "みゃ",
+       "romaji": "mya",
+       "meaning": "слог «mya»"
+      },
+      {
+       "id": "h_myu",
+       "type": "KANA",
+       "japanese": "みゅ",
+       "reading": "みゅ",
+       "romaji": "myu",
+       "meaning": "слог «myu»"
+      },
+      {
+       "id": "h_myo",
+       "type": "KANA",
+       "japanese": "みょ",
+       "reading": "みょ",
+       "romaji": "myo",
+       "meaning": "слог «myo»"
+      }
+     ]
+    },
+    {
+     "id": "hira_16",
+     "title": "Комбинации: りゃ, ぎゃ, じゃ",
+     "explanation": "Звонкие тоже сочетаются с малыми знаками. «じゃ» — «джа»: как в слове じゃあね (ну, пока).",
+     "items": [
+      {
+       "id": "h_rya",
+       "type": "KANA",
+       "japanese": "りゃ",
+       "reading": "りゃ",
+       "romaji": "rya",
+       "meaning": "слог «rya»",
+       "examples": [
+        {
+         "ja": "りょこう",
+         "furigana": "りょこう",
+         "ru": "путешествие"
+        },
+        {
+         "ja": "ぎゅうにゅう",
+         "furigana": "ぎゅうにゅう",
+         "ru": "молоко"
+        },
+        {
+         "ja": "じょうず",
+         "furigana": "じょうず",
+         "ru": "умелый"
+        }
+       ]
+      },
+      {
+       "id": "h_ryu",
+       "type": "KANA",
+       "japanese": "りゅ",
+       "reading": "りゅ",
+       "romaji": "ryu",
+       "meaning": "слог «ryu»"
+      },
+      {
+       "id": "h_ryo",
+       "type": "KANA",
+       "japanese": "りょ",
+       "reading": "りょ",
+       "romaji": "ryo",
+       "meaning": "слог «ryo»"
+      },
+      {
+       "id": "h_gya",
+       "type": "KANA",
+       "japanese": "ぎゃ",
+       "reading": "ぎゃ",
+       "romaji": "gya",
+       "meaning": "слог «gya»"
+      },
+      {
+       "id": "h_gyu",
+       "type": "KANA",
+       "japanese": "ぎゅ",
+       "reading": "ぎゅ",
+       "romaji": "gyu",
+       "meaning": "слог «gyu»"
+      },
+      {
+       "id": "h_gyo",
+       "type": "KANA",
+       "japanese": "ぎょ",
+       "reading": "ぎょ",
+       "romaji": "gyo",
+       "meaning": "слог «gyo»"
+      },
+      {
+       "id": "h_ja",
+       "type": "KANA",
+       "japanese": "じゃ",
+       "reading": "じゃ",
+       "romaji": "ja",
+       "meaning": "слог «ja»",
+       "extra": {
+        "alt": [
+         "jya",
+         "zya"
+        ]
+       }
+      },
+      {
+       "id": "h_ju",
+       "type": "KANA",
+       "japanese": "じゅ",
+       "reading": "じゅ",
+       "romaji": "ju",
+       "meaning": "слог «ju»",
+       "extra": {
+        "alt": [
+         "jyu",
+         "zyu"
+        ]
+       }
+      },
+      {
+       "id": "h_jo",
+       "type": "KANA",
+       "japanese": "じょ",
+       "reading": "じょ",
+       "romaji": "jo",
+       "meaning": "слог «jo»",
+       "extra": {
+        "alt": [
+         "jyo",
+         "zyo"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "hira_17",
+     "title": "Комбинации: びゃ, ぴゃ",
+     "explanation": "Последние комбинации: びゃ, びゅ, びょ, ぴゃ, ぴゅ, ぴょ. Встречаются нечасто, но важны: びょういん (больница) ≠ びよういん (салон красоты)!",
+     "items": [
+      {
+       "id": "h_bya",
+       "type": "KANA",
+       "japanese": "びゃ",
+       "reading": "びゃ",
+       "romaji": "bya",
+       "meaning": "слог «bya»",
+       "examples": [
+        {
+         "ja": "びょういん",
+         "furigana": "びょういん",
+         "ru": "больница"
+        },
+        {
+         "ja": "はっぴょう",
+         "furigana": "はっぴょう",
+         "ru": "доклад, объявление"
+        }
+       ]
+      },
+      {
+       "id": "h_byu",
+       "type": "KANA",
+       "japanese": "びゅ",
+       "reading": "びゅ",
+       "romaji": "byu",
+       "meaning": "слог «byu»"
+      },
+      {
+       "id": "h_byo",
+       "type": "KANA",
+       "japanese": "びょ",
+       "reading": "びょ",
+       "romaji": "byo",
+       "meaning": "слог «byo»"
+      },
+      {
+       "id": "h_pya",
+       "type": "KANA",
+       "japanese": "ぴゃ",
+       "reading": "ぴゃ",
+       "romaji": "pya",
+       "meaning": "слог «pya»"
+      },
+      {
+       "id": "h_pyu",
+       "type": "KANA",
+       "japanese": "ぴゅ",
+       "reading": "ぴゅ",
+       "romaji": "pyu",
+       "meaning": "слог «pyu»"
+      },
+      {
+       "id": "h_pyo",
+       "type": "KANA",
+       "japanese": "ぴょ",
+       "reading": "ぴょ",
+       "romaji": "pyo",
+       "meaning": "слог «pyo»"
+      }
+     ]
+    },
+    {
+     "id": "hira_18",
+     "title": "Маленькая っ",
+     "explanation": "Маленькая «っ» (сокуон) не читается сама: она удваивает следующую согласную, создавая короткую паузу. きて (китэ — «приходи») и きって (киттэ — «марка») — разные слова. В ромадзи удваивается согласная: kitte, gakkou.",
+     "items": [
+      {
+       "id": "h_sokuon",
+       "type": "KANA",
+       "japanese": "っ",
+       "reading": "っ",
+       "romaji": "(удвоение)",
+       "meaning": "удвоение следующей согласной",
+       "extra": {
+        "alt": [
+         "xtu",
+         "ltu"
+        ]
+       },
+       "examples": [
+        {
+         "ja": "きって",
+         "furigana": "きって",
+         "ru": "почтовая марка"
+        },
+        {
+         "ja": "がっこう",
+         "furigana": "がっこう",
+         "ru": "школа"
+        },
+        {
+         "ja": "ざっし",
+         "furigana": "ざっし",
+         "ru": "журнал"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "hira_19",
+     "title": "Долгие гласные",
+     "explanation": "Долгота гласной меняет смысл: おばさん (тётя) ≠ おばあさん (бабушка). В хирагане долгие гласные пишутся добавлением знака: ああ, いい, うう. Долгое «э» обычно пишется «えい» (せんせい), долгое «о» — «おう» (がっこう), реже «おお» (おおきい).",
+     "items": [
+      {
+       "id": "h_long_aa",
+       "type": "KANA",
+       "japanese": "ああ",
+       "reading": "ああ",
+       "romaji": "aa",
+       "meaning": "долгое «а»",
+       "examples": [
+        {
+         "ja": "おかあさん",
+         "furigana": "おかあさん",
+         "ru": "мама"
+        }
+       ]
+      },
+      {
+       "id": "h_long_ii",
+       "type": "KANA",
+       "japanese": "いい",
+       "reading": "いい",
+       "romaji": "ii",
+       "meaning": "долгое «и»",
+       "examples": [
+        {
+         "ja": "おにいさん",
+         "furigana": "おにいさん",
+         "ru": "старший брат"
+        }
+       ]
+      },
+      {
+       "id": "h_long_uu",
+       "type": "KANA",
+       "japanese": "うう",
+       "reading": "うう",
+       "romaji": "uu",
+       "meaning": "долгое «у»",
+       "examples": [
+        {
+         "ja": "くうき",
+         "furigana": "くうき",
+         "ru": "воздух"
+        }
+       ]
+      },
+      {
+       "id": "h_long_ei",
+       "type": "KANA",
+       "japanese": "えい",
+       "reading": "えい",
+       "romaji": "ei",
+       "meaning": "долгое «э»",
+       "extra": {
+        "alt": [
+         "ee"
+        ]
+       },
+       "examples": [
+        {
+         "ja": "せんせい",
+         "furigana": "せんせい",
+         "ru": "учитель"
+        }
+       ]
+      },
+      {
+       "id": "h_long_ou",
+       "type": "KANA",
+       "japanese": "おう",
+       "reading": "おう",
+       "romaji": "ou",
+       "meaning": "долгое «о»",
+       "extra": {
+        "alt": [
+         "oo"
+        ]
+       },
+       "examples": [
+        {
+         "ja": "ありがとう",
+         "furigana": "ありがとう",
+         "ru": "спасибо"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "hira_20",
+     "title": "Итоговое повторение хираганы",
+     "kind": "REVIEW",
+     "explanation": "Все знаки хираганы вперемешку. После этого урока откроется катакана.",
+     "reviewOf": [
+      "h_ga",
+      "h_gi",
+      "h_gu",
+      "h_ge",
+      "h_go",
+      "h_za",
+      "h_ji_zi",
+      "h_zu",
+      "h_ze",
+      "h_zo",
+      "h_da",
+      "h_ji_di",
+      "h_zu_du",
+      "h_de",
+      "h_do",
+      "h_ba",
+      "h_bi",
+      "h_bu",
+      "h_be",
+      "h_bo",
+      "h_pa",
+      "h_pi",
+      "h_pu",
+      "h_pe",
+      "h_po",
+      "h_kya",
+      "h_kyu",
+      "h_kyo",
+      "h_sha",
+      "h_shu",
+      "h_sho",
+      "h_cha",
+      "h_chu",
+      "h_cho",
+      "h_nya",
+      "h_nyu",
+      "h_nyo",
+      "h_hya",
+      "h_hyu",
+      "h_hyo",
+      "h_mya",
+      "h_myu",
+      "h_myo",
+      "h_rya",
+      "h_ryu",
+      "h_ryo",
+      "h_gya",
+      "h_gyu",
+      "h_gyo",
+      "h_ja",
+      "h_ju",
+      "h_jo",
+      "h_bya",
+      "h_byu",
+      "h_byo",
+      "h_pya",
+      "h_pyu",
+      "h_pyo",
+      "h_sokuon"
+     ]
+    }
+   ]
+  }
+ ]
+}

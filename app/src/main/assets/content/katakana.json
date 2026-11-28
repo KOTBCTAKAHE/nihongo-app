@@ -1,0 +1,1641 @@
+{
+ "stage": "KATAKANA",
+ "units": [
+  {
+   "id": "kata_u1",
+   "title": "Базовая катакана",
+   "description": "46 основных знаков",
+   "lessons": [
+    {
+     "id": "kata_01",
+     "title": "Гласные: ア イ ウ エ オ",
+     "explanation": "Катакана — вторая азбука. Ею пишут заимствованные слова, иностранные имена, звукоподражания и выделяют слова (как курсивом). Звуки те же, что у хираганы, — меняется только начертание. Знаки катаканы угловатее.",
+     "items": [
+      {
+       "id": "k_a",
+       "type": "KANA",
+       "japanese": "ア",
+       "reading": "ア",
+       "romaji": "a",
+       "meaning": "слог «a»",
+       "examples": [
+        {
+         "ja": "アイス",
+         "furigana": "アイス",
+         "ru": "мороженое"
+        },
+        {
+         "ja": "エア",
+         "furigana": "エア",
+         "ru": "воздух (в заимств.)"
+        }
+       ]
+      },
+      {
+       "id": "k_i",
+       "type": "KANA",
+       "japanese": "イ",
+       "reading": "イ",
+       "romaji": "i",
+       "meaning": "слог «i»"
+      },
+      {
+       "id": "k_u",
+       "type": "KANA",
+       "japanese": "ウ",
+       "reading": "ウ",
+       "romaji": "u",
+       "meaning": "слог «u»"
+      },
+      {
+       "id": "k_e",
+       "type": "KANA",
+       "japanese": "エ",
+       "reading": "エ",
+       "romaji": "e",
+       "meaning": "слог «e»"
+      },
+      {
+       "id": "k_o",
+       "type": "KANA",
+       "japanese": "オ",
+       "reading": "オ",
+       "romaji": "o",
+       "meaning": "слог «o»"
+      }
+     ]
+    },
+    {
+     "id": "kata_02",
+     "title": "Ряд К: カ キ ク ケ コ",
+     "explanation": "Ряд «к». Подсказка: «カ» похожа на «か» без последней черты.",
+     "items": [
+      {
+       "id": "k_ka",
+       "type": "KANA",
+       "japanese": "カ",
+       "reading": "カ",
+       "romaji": "ka",
+       "meaning": "слог «ka»",
+       "examples": [
+        {
+         "ja": "ケーキ",
+         "furigana": "ケーキ",
+         "ru": "торт"
+        },
+        {
+         "ja": "ココア",
+         "furigana": "ココア",
+         "ru": "какао"
+        }
+       ]
+      },
+      {
+       "id": "k_ki",
+       "type": "KANA",
+       "japanese": "キ",
+       "reading": "キ",
+       "romaji": "ki",
+       "meaning": "слог «ki»"
+      },
+      {
+       "id": "k_ku",
+       "type": "KANA",
+       "japanese": "ク",
+       "reading": "ク",
+       "romaji": "ku",
+       "meaning": "слог «ku»"
+      },
+      {
+       "id": "k_ke",
+       "type": "KANA",
+       "japanese": "ケ",
+       "reading": "ケ",
+       "romaji": "ke",
+       "meaning": "слог «ke»"
+      },
+      {
+       "id": "k_ko",
+       "type": "KANA",
+       "japanese": "コ",
+       "reading": "コ",
+       "romaji": "ko",
+       "meaning": "слог «ko»"
+      }
+     ]
+    },
+    {
+     "id": "kata_03",
+     "title": "Ряд С: サ シ ス セ ソ",
+     "explanation": "Ряд «с». Внимание: «シ» (си) и «ツ» (цу) — классическая ловушка. У «シ» черточки стоят слева и последняя черта идёт снизу вверх, у «ツ» — сверху и черта идёт сверху вниз.",
+     "items": [
+      {
+       "id": "k_sa",
+       "type": "KANA",
+       "japanese": "サ",
+       "reading": "サ",
+       "romaji": "sa",
+       "meaning": "слог «sa»",
+       "examples": [
+        {
+         "ja": "スキー",
+         "furigana": "スキー",
+         "ru": "лыжи"
+        },
+        {
+         "ja": "ソース",
+         "furigana": "ソース",
+         "ru": "соус"
+        }
+       ]
+      },
+      {
+       "id": "k_shi",
+       "type": "KANA",
+       "japanese": "シ",
+       "reading": "シ",
+       "romaji": "shi",
+       "meaning": "слог «shi»",
+       "extra": {
+        "alt": [
+         "si"
+        ]
+       }
+      },
+      {
+       "id": "k_su",
+       "type": "KANA",
+       "japanese": "ス",
+       "reading": "ス",
+       "romaji": "su",
+       "meaning": "слог «su»"
+      },
+      {
+       "id": "k_se",
+       "type": "KANA",
+       "japanese": "セ",
+       "reading": "セ",
+       "romaji": "se",
+       "meaning": "слог «se»"
+      },
+      {
+       "id": "k_so",
+       "type": "KANA",
+       "japanese": "ソ",
+       "reading": "ソ",
+       "romaji": "so",
+       "meaning": "слог «so»"
+      }
+     ]
+    },
+    {
+     "id": "kata_04",
+     "title": "Ряд Т: タ チ ツ テ ト",
+     "explanation": "Ряд «т». «チ» — «чи», «ツ» — «цу». Сравните «テ» и «ラ».",
+     "items": [
+      {
+       "id": "k_ta",
+       "type": "KANA",
+       "japanese": "タ",
+       "reading": "タ",
+       "romaji": "ta",
+       "meaning": "слог «ta»",
+       "examples": [
+        {
+         "ja": "テスト",
+         "furigana": "テスト",
+         "ru": "тест"
+        },
+        {
+         "ja": "チーズ",
+         "furigana": "チーズ",
+         "ru": "сыр"
+        }
+       ]
+      },
+      {
+       "id": "k_chi",
+       "type": "KANA",
+       "japanese": "チ",
+       "reading": "チ",
+       "romaji": "chi",
+       "meaning": "слог «chi»",
+       "extra": {
+        "alt": [
+         "ti"
+        ]
+       }
+      },
+      {
+       "id": "k_tsu",
+       "type": "KANA",
+       "japanese": "ツ",
+       "reading": "ツ",
+       "romaji": "tsu",
+       "meaning": "слог «tsu»",
+       "extra": {
+        "alt": [
+         "tu"
+        ]
+       }
+      },
+      {
+       "id": "k_te",
+       "type": "KANA",
+       "japanese": "テ",
+       "reading": "テ",
+       "romaji": "te",
+       "meaning": "слог «te»"
+      },
+      {
+       "id": "k_to",
+       "type": "KANA",
+       "japanese": "ト",
+       "reading": "ト",
+       "romaji": "to",
+       "meaning": "слог «to»"
+      }
+     ]
+    },
+    {
+     "id": "kata_05",
+     "title": "Ряд Н: ナ ニ ヌ ネ ノ",
+     "explanation": "Ряд «н». «ノ» — одна черта; «ヌ» похожа на «ス», но с дополнительной чертой.",
+     "items": [
+      {
+       "id": "k_na",
+       "type": "KANA",
+       "japanese": "ナ",
+       "reading": "ナ",
+       "romaji": "na",
+       "meaning": "слог «na»",
+       "examples": [
+        {
+         "ja": "ノート",
+         "furigana": "ノート",
+         "ru": "тетрадь"
+        },
+        {
+         "ja": "テニス",
+         "furigana": "テニス",
+         "ru": "теннис"
+        }
+       ]
+      },
+      {
+       "id": "k_ni",
+       "type": "KANA",
+       "japanese": "ニ",
+       "reading": "ニ",
+       "romaji": "ni",
+       "meaning": "слог «ni»"
+      },
+      {
+       "id": "k_nu",
+       "type": "KANA",
+       "japanese": "ヌ",
+       "reading": "ヌ",
+       "romaji": "nu",
+       "meaning": "слог «nu»"
+      },
+      {
+       "id": "k_ne",
+       "type": "KANA",
+       "japanese": "ネ",
+       "reading": "ネ",
+       "romaji": "ne",
+       "meaning": "слог «ne»"
+      },
+      {
+       "id": "k_no",
+       "type": "KANA",
+       "japanese": "ノ",
+       "reading": "ノ",
+       "romaji": "no",
+       "meaning": "слог «no»"
+      }
+     ]
+    },
+    {
+     "id": "kata_06",
+     "title": "Ряд Х: ハ ヒ フ ヘ ホ",
+     "explanation": "Ряд «х». «ヘ» почти одинакова в хирагане и катакане.",
+     "items": [
+      {
+       "id": "k_ha",
+       "type": "KANA",
+       "japanese": "ハ",
+       "reading": "ハ",
+       "romaji": "ha",
+       "meaning": "слог «ha»",
+       "examples": [
+        {
+         "ja": "ホテル",
+         "furigana": "ホテル",
+         "ru": "гостиница"
+        },
+        {
+         "ja": "ハンカチ",
+         "furigana": "ハンカチ",
+         "ru": "носовой платок"
+        }
+       ]
+      },
+      {
+       "id": "k_hi",
+       "type": "KANA",
+       "japanese": "ヒ",
+       "reading": "ヒ",
+       "romaji": "hi",
+       "meaning": "слог «hi»"
+      },
+      {
+       "id": "k_fu",
+       "type": "KANA",
+       "japanese": "フ",
+       "reading": "フ",
+       "romaji": "fu",
+       "meaning": "слог «fu»",
+       "extra": {
+        "alt": [
+         "hu"
+        ]
+       }
+      },
+      {
+       "id": "k_he",
+       "type": "KANA",
+       "japanese": "ヘ",
+       "reading": "ヘ",
+       "romaji": "he",
+       "meaning": "слог «he»"
+      },
+      {
+       "id": "k_ho",
+       "type": "KANA",
+       "japanese": "ホ",
+       "reading": "ホ",
+       "romaji": "ho",
+       "meaning": "слог «ho»"
+      }
+     ]
+    },
+    {
+     "id": "kata_07",
+     "title": "Ряд М: マ ミ ム メ モ",
+     "explanation": "Ряд «м». Ловушка: «マ» (ма) и «ム» (му).",
+     "items": [
+      {
+       "id": "k_ma",
+       "type": "KANA",
+       "japanese": "マ",
+       "reading": "マ",
+       "romaji": "ma",
+       "meaning": "слог «ma»",
+       "examples": [
+        {
+         "ja": "メモ",
+         "furigana": "メモ",
+         "ru": "заметка"
+        },
+        {
+         "ja": "ゲーム",
+         "furigana": "ゲーム",
+         "ru": "игра"
+        }
+       ]
+      },
+      {
+       "id": "k_mi",
+       "type": "KANA",
+       "japanese": "ミ",
+       "reading": "ミ",
+       "romaji": "mi",
+       "meaning": "слог «mi»"
+      },
+      {
+       "id": "k_mu",
+       "type": "KANA",
+       "japanese": "ム",
+       "reading": "ム",
+       "romaji": "mu",
+       "meaning": "слог «mu»"
+      },
+      {
+       "id": "k_me",
+       "type": "KANA",
+       "japanese": "メ",
+       "reading": "メ",
+       "romaji": "me",
+       "meaning": "слог «me»"
+      },
+      {
+       "id": "k_mo",
+       "type": "KANA",
+       "japanese": "モ",
+       "reading": "モ",
+       "romaji": "mo",
+       "meaning": "слог «mo»"
+      }
+     ]
+    },
+    {
+     "id": "kata_08",
+     "title": "Ряды Я и Ва, знак ン",
+     "explanation": "Ряды «я» и «ва». «ヲ» в современном языке почти не встречается. Ещё одна пара-ловушка: «ン» (н) и «ソ» (со).",
+     "items": [
+      {
+       "id": "k_ya",
+       "type": "KANA",
+       "japanese": "ヤ",
+       "reading": "ヤ",
+       "romaji": "ya",
+       "meaning": "слог «ya»",
+       "examples": [
+        {
+         "ja": "タオル",
+         "furigana": "タオル",
+         "ru": "полотенце"
+        },
+        {
+         "ja": "ワイン",
+         "furigana": "ワイン",
+         "ru": "вино"
+        }
+       ]
+      },
+      {
+       "id": "k_yu",
+       "type": "KANA",
+       "japanese": "ユ",
+       "reading": "ユ",
+       "romaji": "yu",
+       "meaning": "слог «yu»"
+      },
+      {
+       "id": "k_yo",
+       "type": "KANA",
+       "japanese": "ヨ",
+       "reading": "ヨ",
+       "romaji": "yo",
+       "meaning": "слог «yo»"
+      },
+      {
+       "id": "k_wa",
+       "type": "KANA",
+       "japanese": "ワ",
+       "reading": "ワ",
+       "romaji": "wa",
+       "meaning": "слог «wa»"
+      },
+      {
+       "id": "k_wo",
+       "type": "KANA",
+       "japanese": "ヲ",
+       "reading": "ヲ",
+       "romaji": "wo",
+       "meaning": "слог «wo»",
+       "extra": {
+        "alt": [
+         "o"
+        ]
+       }
+      },
+      {
+       "id": "k_n",
+       "type": "KANA",
+       "japanese": "ン",
+       "reading": "ン",
+       "romaji": "n",
+       "meaning": "слог «n»",
+       "extra": {
+        "alt": [
+         "nn"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "kata_09",
+     "title": "Ряд Р: ラ リ ル レ ロ",
+     "explanation": "Ряд «р». Теперь вы знаете все базовые знаки катаканы!",
+     "items": [
+      {
+       "id": "k_ra",
+       "type": "KANA",
+       "japanese": "ラ",
+       "reading": "ラ",
+       "romaji": "ra",
+       "meaning": "слог «ra»",
+       "examples": [
+        {
+         "ja": "ラーメン",
+         "furigana": "ラーメン",
+         "ru": "рамэн"
+        },
+        {
+         "ja": "カメラ",
+         "furigana": "カメラ",
+         "ru": "фотоаппарат"
+        }
+       ]
+      },
+      {
+       "id": "k_ri",
+       "type": "KANA",
+       "japanese": "リ",
+       "reading": "リ",
+       "romaji": "ri",
+       "meaning": "слог «ri»"
+      },
+      {
+       "id": "k_ru",
+       "type": "KANA",
+       "japanese": "ル",
+       "reading": "ル",
+       "romaji": "ru",
+       "meaning": "слог «ru»"
+      },
+      {
+       "id": "k_re",
+       "type": "KANA",
+       "japanese": "レ",
+       "reading": "レ",
+       "romaji": "re",
+       "meaning": "слог «re»"
+      },
+      {
+       "id": "k_ro",
+       "type": "KANA",
+       "japanese": "ロ",
+       "reading": "ロ",
+       "romaji": "ro",
+       "meaning": "слог «ro»"
+      }
+     ]
+    },
+    {
+     "id": "kata_10",
+     "title": "Повторение: базовая катакана",
+     "kind": "REVIEW",
+     "explanation": "Все 46 знаков катаканы вперемешку.",
+     "reviewOf": [
+      "k_a",
+      "k_i",
+      "k_u",
+      "k_e",
+      "k_o",
+      "k_ka",
+      "k_ki",
+      "k_ku",
+      "k_ke",
+      "k_ko",
+      "k_sa",
+      "k_shi",
+      "k_su",
+      "k_se",
+      "k_so",
+      "k_ta",
+      "k_chi",
+      "k_tsu",
+      "k_te",
+      "k_to",
+      "k_na",
+      "k_ni",
+      "k_nu",
+      "k_ne",
+      "k_no",
+      "k_ha",
+      "k_hi",
+      "k_fu",
+      "k_he",
+      "k_ho",
+      "k_ma",
+      "k_mi",
+      "k_mu",
+      "k_me",
+      "k_mo",
+      "k_ya",
+      "k_yu",
+      "k_yo",
+      "k_wa",
+      "k_wo",
+      "k_n",
+      "k_ra",
+      "k_ri",
+      "k_ru",
+      "k_re",
+      "k_ro"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kata_u2",
+   "title": "Звонкие слоги и комбинации",
+   "description": "ガ, パ, キャ и другие",
+   "lessons": [
+    {
+     "id": "kata_11",
+     "title": "Звонкие: ガ… и ザ…",
+     "explanation": "Дакутэн работает так же, как в хирагане: カ→ガ, サ→ザ.",
+     "items": [
+      {
+       "id": "k_ga",
+       "type": "KANA",
+       "japanese": "ガ",
+       "reading": "ガ",
+       "romaji": "ga",
+       "meaning": "слог «ga»",
+       "examples": [
+        {
+         "ja": "ガム",
+         "furigana": "ガム",
+         "ru": "жвачка"
+        },
+        {
+         "ja": "ゼロ",
+         "furigana": "ゼロ",
+         "ru": "ноль"
+        }
+       ]
+      },
+      {
+       "id": "k_gi",
+       "type": "KANA",
+       "japanese": "ギ",
+       "reading": "ギ",
+       "romaji": "gi",
+       "meaning": "слог «gi»"
+      },
+      {
+       "id": "k_gu",
+       "type": "KANA",
+       "japanese": "グ",
+       "reading": "グ",
+       "romaji": "gu",
+       "meaning": "слог «gu»"
+      },
+      {
+       "id": "k_ge",
+       "type": "KANA",
+       "japanese": "ゲ",
+       "reading": "ゲ",
+       "romaji": "ge",
+       "meaning": "слог «ge»"
+      },
+      {
+       "id": "k_go",
+       "type": "KANA",
+       "japanese": "ゴ",
+       "reading": "ゴ",
+       "romaji": "go",
+       "meaning": "слог «go»"
+      },
+      {
+       "id": "k_za",
+       "type": "KANA",
+       "japanese": "ザ",
+       "reading": "ザ",
+       "romaji": "za",
+       "meaning": "слог «za»"
+      },
+      {
+       "id": "k_ji_zi",
+       "type": "KANA",
+       "japanese": "ジ",
+       "reading": "ジ",
+       "romaji": "ji",
+       "meaning": "слог «ji»",
+       "extra": {
+        "alt": [
+         "zi"
+        ]
+       }
+      },
+      {
+       "id": "k_zu",
+       "type": "KANA",
+       "japanese": "ズ",
+       "reading": "ズ",
+       "romaji": "zu",
+       "meaning": "слог «zu»"
+      },
+      {
+       "id": "k_ze",
+       "type": "KANA",
+       "japanese": "ゼ",
+       "reading": "ゼ",
+       "romaji": "ze",
+       "meaning": "слог «ze»"
+      },
+      {
+       "id": "k_zo",
+       "type": "KANA",
+       "japanese": "ゾ",
+       "reading": "ゾ",
+       "romaji": "zo",
+       "meaning": "слог «zo»"
+      }
+     ]
+    },
+    {
+     "id": "kata_12",
+     "title": "Звонкие: ダ… и バ…",
+     "explanation": "タ→ダ, ハ→バ. Слоги «ヂ» и «ヅ» почти не используются.",
+     "items": [
+      {
+       "id": "k_da",
+       "type": "KANA",
+       "japanese": "ダ",
+       "reading": "ダ",
+       "romaji": "da",
+       "meaning": "слог «da»",
+       "examples": [
+        {
+         "ja": "バス",
+         "furigana": "バス",
+         "ru": "автобус"
+        },
+        {
+         "ja": "ドア",
+         "furigana": "ドア",
+         "ru": "дверь"
+        }
+       ]
+      },
+      {
+       "id": "k_ji_di",
+       "type": "KANA",
+       "japanese": "ヂ",
+       "reading": "ヂ",
+       "romaji": "ji",
+       "meaning": "слог «ji»",
+       "extra": {
+        "alt": [
+         "di"
+        ]
+       }
+      },
+      {
+       "id": "k_zu_du",
+       "type": "KANA",
+       "japanese": "ヅ",
+       "reading": "ヅ",
+       "romaji": "zu",
+       "meaning": "слог «zu»",
+       "extra": {
+        "alt": [
+         "du"
+        ]
+       }
+      },
+      {
+       "id": "k_de",
+       "type": "KANA",
+       "japanese": "デ",
+       "reading": "デ",
+       "romaji": "de",
+       "meaning": "слог «de»"
+      },
+      {
+       "id": "k_do",
+       "type": "KANA",
+       "japanese": "ド",
+       "reading": "ド",
+       "romaji": "do",
+       "meaning": "слог «do»"
+      },
+      {
+       "id": "k_ba",
+       "type": "KANA",
+       "japanese": "バ",
+       "reading": "バ",
+       "romaji": "ba",
+       "meaning": "слог «ba»"
+      },
+      {
+       "id": "k_bi",
+       "type": "KANA",
+       "japanese": "ビ",
+       "reading": "ビ",
+       "romaji": "bi",
+       "meaning": "слог «bi»"
+      },
+      {
+       "id": "k_bu",
+       "type": "KANA",
+       "japanese": "ブ",
+       "reading": "ブ",
+       "romaji": "bu",
+       "meaning": "слог «bu»"
+      },
+      {
+       "id": "k_be",
+       "type": "KANA",
+       "japanese": "ベ",
+       "reading": "ベ",
+       "romaji": "be",
+       "meaning": "слог «be»"
+      },
+      {
+       "id": "k_bo",
+       "type": "KANA",
+       "japanese": "ボ",
+       "reading": "ボ",
+       "romaji": "bo",
+       "meaning": "слог «bo»"
+      }
+     ]
+    },
+    {
+     "id": "kata_13",
+     "title": "Полузвонкие: パ ピ プ ペ ポ",
+     "explanation": "ハ→パ с кружком хандакутэн.",
+     "items": [
+      {
+       "id": "k_pa",
+       "type": "KANA",
+       "japanese": "パ",
+       "reading": "パ",
+       "romaji": "pa",
+       "meaning": "слог «pa»",
+       "examples": [
+        {
+         "ja": "パン",
+         "furigana": "パン",
+         "ru": "хлеб"
+        },
+        {
+         "ja": "ペン",
+         "furigana": "ペン",
+         "ru": "ручка"
+        }
+       ]
+      },
+      {
+       "id": "k_pi",
+       "type": "KANA",
+       "japanese": "ピ",
+       "reading": "ピ",
+       "romaji": "pi",
+       "meaning": "слог «pi»"
+      },
+      {
+       "id": "k_pu",
+       "type": "KANA",
+       "japanese": "プ",
+       "reading": "プ",
+       "romaji": "pu",
+       "meaning": "слог «pu»"
+      },
+      {
+       "id": "k_pe",
+       "type": "KANA",
+       "japanese": "ペ",
+       "reading": "ペ",
+       "romaji": "pe",
+       "meaning": "слог «pe»"
+      },
+      {
+       "id": "k_po",
+       "type": "KANA",
+       "japanese": "ポ",
+       "reading": "ポ",
+       "romaji": "po",
+       "meaning": "слог «po»"
+      }
+     ]
+    },
+    {
+     "id": "kata_14",
+     "title": "Комбинации: キャ, シャ, チャ",
+     "explanation": "Малые «ャ», «ュ», «ョ» образуют те же комбинации, что и в хирагане.",
+     "items": [
+      {
+       "id": "k_kya",
+       "type": "KANA",
+       "japanese": "キャ",
+       "reading": "キャ",
+       "romaji": "kya",
+       "meaning": "слог «kya»",
+       "examples": [
+        {
+         "ja": "シャツ",
+         "furigana": "シャツ",
+         "ru": "рубашка"
+        },
+        {
+         "ja": "チョコレート",
+         "furigana": "チョコレート",
+         "ru": "шоколад"
+        }
+       ]
+      },
+      {
+       "id": "k_kyu",
+       "type": "KANA",
+       "japanese": "キュ",
+       "reading": "キュ",
+       "romaji": "kyu",
+       "meaning": "слог «kyu»"
+      },
+      {
+       "id": "k_kyo",
+       "type": "KANA",
+       "japanese": "キョ",
+       "reading": "キョ",
+       "romaji": "kyo",
+       "meaning": "слог «kyo»"
+      },
+      {
+       "id": "k_sha",
+       "type": "KANA",
+       "japanese": "シャ",
+       "reading": "シャ",
+       "romaji": "sha",
+       "meaning": "слог «sha»",
+       "extra": {
+        "alt": [
+         "sya"
+        ]
+       }
+      },
+      {
+       "id": "k_shu",
+       "type": "KANA",
+       "japanese": "シュ",
+       "reading": "シュ",
+       "romaji": "shu",
+       "meaning": "слог «shu»",
+       "extra": {
+        "alt": [
+         "syu"
+        ]
+       }
+      },
+      {
+       "id": "k_sho",
+       "type": "KANA",
+       "japanese": "ショ",
+       "reading": "ショ",
+       "romaji": "sho",
+       "meaning": "слог «sho»",
+       "extra": {
+        "alt": [
+         "syo"
+        ]
+       }
+      },
+      {
+       "id": "k_cha",
+       "type": "KANA",
+       "japanese": "チャ",
+       "reading": "チャ",
+       "romaji": "cha",
+       "meaning": "слог «cha»",
+       "extra": {
+        "alt": [
+         "tya"
+        ]
+       }
+      },
+      {
+       "id": "k_chu",
+       "type": "KANA",
+       "japanese": "チュ",
+       "reading": "チュ",
+       "romaji": "chu",
+       "meaning": "слог «chu»",
+       "extra": {
+        "alt": [
+         "tyu"
+        ]
+       }
+      },
+      {
+       "id": "k_cho",
+       "type": "KANA",
+       "japanese": "チョ",
+       "reading": "チョ",
+       "romaji": "cho",
+       "meaning": "слог «cho»",
+       "extra": {
+        "alt": [
+         "tyo"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "kata_15",
+     "title": "Комбинации: ニャ, ヒャ, ミャ",
+     "explanation": "Комбинации рядов «н», «х», «м».",
+     "items": [
+      {
+       "id": "k_nya",
+       "type": "KANA",
+       "japanese": "ニャ",
+       "reading": "ニャ",
+       "romaji": "nya",
+       "meaning": "слог «nya»",
+       "examples": [
+        {
+         "ja": "ニュース",
+         "furigana": "ニュース",
+         "ru": "новости"
+        },
+        {
+         "ja": "メニュー",
+         "furigana": "メニュー",
+         "ru": "меню"
+        }
+       ]
+      },
+      {
+       "id": "k_nyu",
+       "type": "KANA",
+       "japanese": "ニュ",
+       "reading": "ニュ",
+       "romaji": "nyu",
+       "meaning": "слог «nyu»"
+      },
+      {
+       "id": "k_nyo",
+       "type": "KANA",
+       "japanese": "ニョ",
+       "reading": "ニョ",
+       "romaji": "nyo",
+       "meaning": "слог «nyo»"
+      },
+      {
+       "id": "k_hya",
+       "type": "KANA",
+       "japanese": "ヒャ",
+       "reading": "ヒャ",
+       "romaji": "hya",
+       "meaning": "слог «hya»"
+      },
+      {
+       "id": "k_hyu",
+       "type": "KANA",
+       "japanese": "ヒュ",
+       "reading": "ヒュ",
+       "romaji": "hyu",
+       "meaning": "слог «hyu»"
+      },
+      {
+       "id": "k_hyo",
+       "type": "KANA",
+       "japanese": "ヒョ",
+       "reading": "ヒョ",
+       "romaji": "hyo",
+       "meaning": "слог «hyo»"
+      },
+      {
+       "id": "k_mya",
+       "type": "KANA",
+       "japanese": "ミャ",
+       "reading": "ミャ",
+       "romaji": "mya",
+       "meaning": "слог «mya»"
+      },
+      {
+       "id": "k_myu",
+       "type": "KANA",
+       "japanese": "ミュ",
+       "reading": "ミュ",
+       "romaji": "myu",
+       "meaning": "слог «myu»"
+      },
+      {
+       "id": "k_myo",
+       "type": "KANA",
+       "japanese": "ミョ",
+       "reading": "ミョ",
+       "romaji": "myo",
+       "meaning": "слог «myo»"
+      }
+     ]
+    },
+    {
+     "id": "kata_16",
+     "title": "Комбинации: リャ, ギャ, ジャ",
+     "explanation": "Комбинации ряда «р» и звонких.",
+     "items": [
+      {
+       "id": "k_rya",
+       "type": "KANA",
+       "japanese": "リャ",
+       "reading": "リャ",
+       "romaji": "rya",
+       "meaning": "слог «rya»",
+       "examples": [
+        {
+         "ja": "ジュース",
+         "furigana": "ジュース",
+         "ru": "сок"
+        },
+        {
+         "ja": "ギャラリー",
+         "furigana": "ギャラリー",
+         "ru": "галерея"
+        }
+       ]
+      },
+      {
+       "id": "k_ryu",
+       "type": "KANA",
+       "japanese": "リュ",
+       "reading": "リュ",
+       "romaji": "ryu",
+       "meaning": "слог «ryu»"
+      },
+      {
+       "id": "k_ryo",
+       "type": "KANA",
+       "japanese": "リョ",
+       "reading": "リョ",
+       "romaji": "ryo",
+       "meaning": "слог «ryo»"
+      },
+      {
+       "id": "k_gya",
+       "type": "KANA",
+       "japanese": "ギャ",
+       "reading": "ギャ",
+       "romaji": "gya",
+       "meaning": "слог «gya»"
+      },
+      {
+       "id": "k_gyu",
+       "type": "KANA",
+       "japanese": "ギュ",
+       "reading": "ギュ",
+       "romaji": "gyu",
+       "meaning": "слог «gyu»"
+      },
+      {
+       "id": "k_gyo",
+       "type": "KANA",
+       "japanese": "ギョ",
+       "reading": "ギョ",
+       "romaji": "gyo",
+       "meaning": "слог «gyo»"
+      },
+      {
+       "id": "k_ja",
+       "type": "KANA",
+       "japanese": "ジャ",
+       "reading": "ジャ",
+       "romaji": "ja",
+       "meaning": "слог «ja»",
+       "extra": {
+        "alt": [
+         "jya",
+         "zya"
+        ]
+       }
+      },
+      {
+       "id": "k_ju",
+       "type": "KANA",
+       "japanese": "ジュ",
+       "reading": "ジュ",
+       "romaji": "ju",
+       "meaning": "слог «ju»",
+       "extra": {
+        "alt": [
+         "jyu",
+         "zyu"
+        ]
+       }
+      },
+      {
+       "id": "k_jo",
+       "type": "KANA",
+       "japanese": "ジョ",
+       "reading": "ジョ",
+       "romaji": "jo",
+       "meaning": "слог «jo»",
+       "extra": {
+        "alt": [
+         "jyo",
+         "zyo"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "kata_17",
+     "title": "Комбинации: ビャ, ピャ",
+     "explanation": "Последние комбинации со звонкими и полузвонкими.",
+     "items": [
+      {
+       "id": "k_bya",
+       "type": "KANA",
+       "japanese": "ビャ",
+       "reading": "ビャ",
+       "romaji": "bya",
+       "meaning": "слог «bya»",
+       "examples": [
+        {
+         "ja": "ピュア",
+         "furigana": "ピュア",
+         "ru": "чистый (заимств.)"
+        },
+        {
+         "ja": "ビュッフェ",
+         "furigana": "ビュッフェ",
+         "ru": "шведский стол"
+        }
+       ]
+      },
+      {
+       "id": "k_byu",
+       "type": "KANA",
+       "japanese": "ビュ",
+       "reading": "ビュ",
+       "romaji": "byu",
+       "meaning": "слог «byu»"
+      },
+      {
+       "id": "k_byo",
+       "type": "KANA",
+       "japanese": "ビョ",
+       "reading": "ビョ",
+       "romaji": "byo",
+       "meaning": "слог «byo»"
+      },
+      {
+       "id": "k_pya",
+       "type": "KANA",
+       "japanese": "ピャ",
+       "reading": "ピャ",
+       "romaji": "pya",
+       "meaning": "слог «pya»"
+      },
+      {
+       "id": "k_pyu",
+       "type": "KANA",
+       "japanese": "ピュ",
+       "reading": "ピュ",
+       "romaji": "pyu",
+       "meaning": "слог «pyu»"
+      },
+      {
+       "id": "k_pyo",
+       "type": "KANA",
+       "japanese": "ピョ",
+       "reading": "ピョ",
+       "romaji": "pyo",
+       "meaning": "слог «pyo»"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kata_u3",
+   "title": "Долгота и заимствованные сочетания",
+   "description": "ー, ッ, ファ, ティ…",
+   "lessons": [
+    {
+     "id": "kata_18",
+     "title": "Долгота ー и маленькая ッ",
+     "explanation": "В катакане долгая гласная обозначается чертой «ー»: コーヒー (ко:хи: — кофе). В вертикальном тексте черта становится вертикальной. Маленькая «ッ» удваивает согласную, как и в хирагане: ベッド (кровать).",
+     "items": [
+      {
+       "id": "k_choon",
+       "type": "KANA",
+       "japanese": "ー",
+       "reading": "ー",
+       "romaji": "-",
+       "meaning": "знак долготы гласной",
+       "examples": [
+        {
+         "ja": "コーヒー",
+         "furigana": "コーヒー",
+         "ru": "кофе"
+        },
+        {
+         "ja": "スーパー",
+         "furigana": "スーパー",
+         "ru": "супермаркет"
+        }
+       ]
+      },
+      {
+       "id": "k_sokuon",
+       "type": "KANA",
+       "japanese": "ッ",
+       "reading": "ッ",
+       "romaji": "(удвоение)",
+       "meaning": "удвоение следующей согласной",
+       "extra": {
+        "alt": [
+         "xtu",
+         "ltu"
+        ]
+       },
+       "examples": [
+        {
+         "ja": "ベッド",
+         "furigana": "ベッド",
+         "ru": "кровать"
+        },
+        {
+         "ja": "カップ",
+         "furigana": "カップ",
+         "ru": "чашка"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "kata_19",
+     "title": "Заимствованные звуки: ファ, ティ, ドゥ",
+     "explanation": "Для иностранных звуков катакана использует малые гласные: フ＋ァ → ファ (фа), テ＋ィ → ティ (ти), ド＋ゥ → ドゥ (ду). Так пишут, например, パーティー (вечеринка), ディズニー.",
+     "items": [
+      {
+       "id": "k_l_fa",
+       "type": "KANA",
+       "japanese": "ファ",
+       "reading": "ファ",
+       "romaji": "fa",
+       "meaning": "слог «fa»",
+       "examples": [
+        {
+         "ja": "ファン",
+         "furigana": "ファン",
+         "ru": "фанат"
+        },
+        {
+         "ja": "パーティー",
+         "furigana": "パーティー",
+         "ru": "вечеринка"
+        }
+       ]
+      },
+      {
+       "id": "k_l_fi",
+       "type": "KANA",
+       "japanese": "フィ",
+       "reading": "フィ",
+       "romaji": "fi",
+       "meaning": "слог «fi»"
+      },
+      {
+       "id": "k_l_fe",
+       "type": "KANA",
+       "japanese": "フェ",
+       "reading": "フェ",
+       "romaji": "fe",
+       "meaning": "слог «fe»"
+      },
+      {
+       "id": "k_l_fo",
+       "type": "KANA",
+       "japanese": "フォ",
+       "reading": "フォ",
+       "romaji": "fo",
+       "meaning": "слог «fo»"
+      },
+      {
+       "id": "k_l_ti",
+       "type": "KANA",
+       "japanese": "ティ",
+       "reading": "ティ",
+       "romaji": "ti",
+       "meaning": "слог «ti»",
+       "extra": {
+        "alt": [
+         "thi"
+        ]
+       }
+      },
+      {
+       "id": "k_l_di",
+       "type": "KANA",
+       "japanese": "ディ",
+       "reading": "ディ",
+       "romaji": "di",
+       "meaning": "слог «di»",
+       "extra": {
+        "alt": [
+         "dhi"
+        ]
+       }
+      },
+      {
+       "id": "k_l_tu",
+       "type": "KANA",
+       "japanese": "トゥ",
+       "reading": "トゥ",
+       "romaji": "tu",
+       "meaning": "слог «tu»",
+       "extra": {
+        "alt": [
+         "twu"
+        ]
+       }
+      },
+      {
+       "id": "k_l_du",
+       "type": "KANA",
+       "japanese": "ドゥ",
+       "reading": "ドゥ",
+       "romaji": "du",
+       "meaning": "слог «du»",
+       "extra": {
+        "alt": [
+         "dwu"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "kata_20",
+     "title": "Заимствованные звуки: シェ, ウィ, ヴァ",
+     "explanation": "Ещё сочетания: シェ (шэ), ジェ (джэ), チェ (чэ), ウィ (ви/уи), ウェ, ウォ, ツァ, а также ヴ для звука «в». ヴ встречается редко: чаще «в» передают через バ-ряд (ビデオ — видео).",
+     "items": [
+      {
+       "id": "k_l_she",
+       "type": "KANA",
+       "japanese": "シェ",
+       "reading": "シェ",
+       "romaji": "she",
+       "meaning": "слог «she»",
+       "examples": [
+        {
+         "ja": "シェフ",
+         "furigana": "シェフ",
+         "ru": "шеф-повар"
+        },
+        {
+         "ja": "ウェブ",
+         "furigana": "ウェブ",
+         "ru": "веб"
+        }
+       ]
+      },
+      {
+       "id": "k_l_je",
+       "type": "KANA",
+       "japanese": "ジェ",
+       "reading": "ジェ",
+       "romaji": "je",
+       "meaning": "слог «je»"
+      },
+      {
+       "id": "k_l_che",
+       "type": "KANA",
+       "japanese": "チェ",
+       "reading": "チェ",
+       "romaji": "che",
+       "meaning": "слог «che»"
+      },
+      {
+       "id": "k_l_wi",
+       "type": "KANA",
+       "japanese": "ウィ",
+       "reading": "ウィ",
+       "romaji": "wi",
+       "meaning": "слог «wi»"
+      },
+      {
+       "id": "k_l_we",
+       "type": "KANA",
+       "japanese": "ウェ",
+       "reading": "ウェ",
+       "romaji": "we",
+       "meaning": "слог «we»"
+      },
+      {
+       "id": "k_l_wo",
+       "type": "KANA",
+       "japanese": "ウォ",
+       "reading": "ウォ",
+       "romaji": "wo",
+       "meaning": "слог «wo»"
+      },
+      {
+       "id": "k_l_tsa",
+       "type": "KANA",
+       "japanese": "ツァ",
+       "reading": "ツァ",
+       "romaji": "tsa",
+       "meaning": "слог «tsa»"
+      },
+      {
+       "id": "k_l_va",
+       "type": "KANA",
+       "japanese": "ヴァ",
+       "reading": "ヴァ",
+       "romaji": "va",
+       "meaning": "слог «va»"
+      },
+      {
+       "id": "k_l_vu",
+       "type": "KANA",
+       "japanese": "ヴ",
+       "reading": "ヴ",
+       "romaji": "vu",
+       "meaning": "слог «vu»"
+      }
+     ]
+    },
+    {
+     "id": "kata_21",
+     "title": "Итоговое повторение катаканы",
+     "kind": "REVIEW",
+     "explanation": "Все знаки катаканы. После этого урока откроется блок JLPT N5.",
+     "reviewOf": [
+      "k_ga",
+      "k_gi",
+      "k_gu",
+      "k_ge",
+      "k_go",
+      "k_za",
+      "k_ji_zi",
+      "k_zu",
+      "k_ze",
+      "k_zo",
+      "k_da",
+      "k_ji_di",
+      "k_zu_du",
+      "k_de",
+      "k_do",
+      "k_ba",
+      "k_bi",
+      "k_bu",
+      "k_be",
+      "k_bo",
+      "k_pa",
+      "k_pi",
+      "k_pu",
+      "k_pe",
+      "k_po",
+      "k_kya",
+      "k_kyu",
+      "k_kyo",
+      "k_sha",
+      "k_shu",
+      "k_sho",
+      "k_cha",
+      "k_chu",
+      "k_cho",
+      "k_nya",
+      "k_nyu",
+      "k_nyo",
+      "k_hya",
+      "k_hyu",
+      "k_hyo",
+      "k_mya",
+      "k_myu",
+      "k_myo",
+      "k_rya",
+      "k_ryu",
+      "k_ryo",
+      "k_gya",
+      "k_gyu",
+      "k_gyo",
+      "k_ja",
+      "k_ju",
+      "k_jo",
+      "k_bya",
+      "k_byu",
+      "k_byo",
+      "k_pya",
+      "k_pyu",
+      "k_pyo",
+      "k_l_fa",
+      "k_l_fi",
+      "k_l_fe",
+      "k_l_fo",
+      "k_l_ti",
+      "k_l_di",
+      "k_l_tu",
+      "k_l_du",
+      "k_l_she",
+      "k_l_je",
+      "k_l_che",
+      "k_l_wi",
+      "k_l_we",
+      "k_l_wo",
+      "k_l_tsa",
+      "k_l_va",
+      "k_l_vu",
+      "k_choon",
+      "k_sokuon"
+     ]
+    }
+   ]
+  }
+ ]
+}

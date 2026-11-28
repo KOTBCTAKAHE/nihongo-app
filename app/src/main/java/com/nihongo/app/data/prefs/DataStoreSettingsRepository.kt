@@ -1,0 +1,79 @@
+package com.nihongo.app.data.prefs
+
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.booleanPreferencesKey
+import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.floatPreferencesKey
+import androidx.datastore.preferences.core.intPreferencesKey
+import androidx.datastore.preferences.core.stringPreferencesKey
+import com.nihongo.app.domain.model.GoalType
+import com.nihongo.app.domain.model.RomajiMode
+import com.nihongo.app.domain.model.ThemeMode
+import com.nihongo.app.domain.model.UserSettings
+import com.nihongo.app.domain.repository.SettingsRepository
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
+import javax.inject.Inject
+import javax.inject.Singleton
+
+@Singleton
+class DataStoreSettingsRepository @Inject constructor(
+    private val dataStore: DataStore<Preferences>,
+) : SettingsRepository {
+
+    private object Keys {
+        val THEME = stringPreferencesKey("theme_mode")
+        val FURIGANA = booleanPreferencesKey("show_furigana")
+        val ROMAJI = stringPreferencesKey("romaji_mode")
+        val NEW_PER_DAY = intPreferencesKey("new_per_day")
+        val GOAL_TYPE = stringPreferencesKey("goal_type")
+        val GOAL_VALUE = intPreferencesKey("goal_value")
+        val REMINDER_ON = booleanPreferencesKey("reminder_enabled")
+        val REMINDER_HOUR = intPreferencesKey("reminder_hour")
+        val REMINDER_MINUTE = intPreferencesKey("reminder_minute")
+        val JP_SCALE = floatPreferencesKey("jp_font_scale")
+    }
+
+    override val settings: Flow<UserSettings> = dataStore.data.map { p ->
+        val d = UserSettings()
+        UserSettings(
+            themeMode = enumOr(p[Keys.THEME], d.themeMode),
+            showFurigana = p[Keys.FURIGANA] ?: d.showFurigana,
+            romajiMode = enumOr(p[Keys.ROMAJI], d.romajiMode),
+            newItemsPerDay = p[Keys.NEW_PER_DAY] ?: d.newItemsPerDay,
+            goalType = enumOr(p[Keys.GOAL_TYPE], d.goalType),
+            goalValue = p[Keys.GOAL_VALUE] ?: d.goalValue,
+            reminderEnabled = p[Keys.REMINDER_ON] ?: d.reminderEnabled,
+            reminderHour = p[Keys.REMINDER_HOUR] ?: d.reminderHour,
+            reminderMinute = p[Keys.REMINDER_MINUTE] ?: d.reminderMinute,
+            japaneseFontScale = p[Keys.JP_SCALE] ?: d.japaneseFontScale,
+        )
+    }
+
+    override suspend fun setThemeMode(mode: ThemeMode) { dataStore.edit { it[Keys.THEME] = mode.name } }
+    override suspend fun setShowFurigana(enabled: Boolean) { dataStore.edit { it[Keys.FURIGANA] = enabled } }
+    override suspend fun setRomajiMode(mode: RomajiMode) { dataStore.edit { it[Keys.ROMAJI] = mode.name } }
+    override suspend fun setNewItemsPerDay(count: Int) {
+        dataStore.edit { it[Keys.NEW_PER_DAY] = count.coerceIn(1, 50) }
+    }
+    override suspend fun setGoal(type: GoalType, value: Int) {
+        dataStore.edit {
+            it[Keys.GOAL_TYPE] = type.name
+            it[Keys.GOAL_VALUE] = value.coerceIn(1, 500)
+        }
+    }
+    override suspend fun setReminder(enabled: Boolean, hour: Int, minute: Int) {
+        dataStore.edit {
+            it[Keys.REMINDER_ON] = enabled
+            it[Keys.REMINDER_HOUR] = hour.coerceIn(0, 23)
+            it[Keys.REMINDER_MINUTE] = minute.coerceIn(0, 59)
+        }
+    }
+    override suspend fun setJapaneseFontScale(scale: Float) {
+        dataStore.edit { it[Keys.JP_SCALE] = scale.coerceIn(0.8f, 2.0f) }
+    }
+
+    private inline fun <reified E : Enum<E>> enumOr(name: String?, default: E): E =
+        name?.let { n -> enumValues<E>().firstOrNull { it.name == n } } ?: default
+}

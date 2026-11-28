@@ -62,6 +62,7 @@ class StudyRepositoryImpl @Inject constructor(
         durationMs: Long,
         answered: Int,
         correct: Int,
+        xp: Int,
     ) = withContext(Dispatchers.IO) {
         val now = time.now()
         val lessonId = content.lesson.lesson.id
@@ -100,7 +101,7 @@ class StudyRepositoryImpl @Inject constructor(
                 }
             }
         }
-        activity.addStudy(seconds = durationMs / 1000, correct = correct, answered = answered)
+        activity.addStudy(seconds = durationMs / 1000, correct = correct, answered = answered, xp = xp)
     }
 
     override suspend fun loadExam(stage: Stage): ExamContent = withContext(Dispatchers.IO) {
@@ -134,7 +135,8 @@ class StudyRepositoryImpl @Inject constructor(
             val l = curriculum.getLesson(lessonId)
             if (l != null && l.state != LessonState.LOCKED) curriculum.markLessonCompleted(lessonId, result.total)
         }
-        activity.addStudy(seconds = durationMs / 1000, correct = correct, answered = answered)
+        val xp = com.nihongo.app.domain.game.Xp.EXAM_ATTEMPT + if (result.passed) com.nihongo.app.domain.game.Xp.EXAM_PASSED else 0
+        activity.addStudy(seconds = durationMs / 1000, correct = correct, answered = answered, xp = xp)
     }
 
     override fun observeExamResults(): Flow<List<ExamRecord>> = db.examDao().observeAll().map { list ->

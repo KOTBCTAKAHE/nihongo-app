@@ -7,6 +7,7 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.floatPreferencesKey
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.core.stringSetPreferencesKey
 import com.nihongo.app.domain.model.GoalType
 import com.nihongo.app.domain.model.RomajiMode
 import com.nihongo.app.domain.model.ThemeMode
@@ -33,6 +34,8 @@ class DataStoreSettingsRepository @Inject constructor(
         val REMINDER_HOUR = intPreferencesKey("reminder_hour")
         val REMINDER_MINUTE = intPreferencesKey("reminder_minute")
         val JP_SCALE = floatPreferencesKey("jp_font_scale")
+        val ONBOARDED = booleanPreferencesKey("onboarded")
+        val SEEN = stringSetPreferencesKey("seen_achievements")
     }
 
     override val settings: Flow<UserSettings> = dataStore.data.map { p ->
@@ -72,6 +75,13 @@ class DataStoreSettingsRepository @Inject constructor(
     }
     override suspend fun setJapaneseFontScale(scale: Float) {
         dataStore.edit { it[Keys.JP_SCALE] = scale.coerceIn(0.8f, 2.0f) }
+    }
+
+    override val onboarded: Flow<Boolean> = dataStore.data.map { it[Keys.ONBOARDED] ?: false }
+    override suspend fun setOnboarded() { dataStore.edit { it[Keys.ONBOARDED] = true } }
+    override val seenAchievements: Flow<Set<String>> = dataStore.data.map { it[Keys.SEEN] ?: emptySet() }
+    override suspend fun markAchievementsSeen(ids: Set<String>) {
+        dataStore.edit { it[Keys.SEEN] = (it[Keys.SEEN] ?: emptySet()) + ids }
     }
 
     override suspend fun replaceAll(settings: UserSettings) {

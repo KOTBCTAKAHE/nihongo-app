@@ -20,12 +20,12 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.isSpecified
-import com.nihongo.app.data.tts.TtsManager
+import com.nihongo.app.data.tts.Speaker
 import com.nihongo.app.domain.model.Furigana
 import com.nihongo.app.ui.theme.JpText
 
 val LocalShowFurigana = compositionLocalOf { true }
-val LocalTts = staticCompositionLocalOf<TtsManager?> { null }
+val LocalTts = staticCompositionLocalOf<Speaker?> { null }
 
 /**
  * Японский текст с фуриганой над кандзи. Разметка: «{漢字|かんじ}を書く».

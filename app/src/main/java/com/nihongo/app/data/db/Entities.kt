@@ -109,6 +109,7 @@ data class DailyActivityEntity(
     val newItems: Int,
     val correct: Int,
     val answered: Int,
+    @ColumnInfo(defaultValue = "0") val xp: Int = 0,
 )
 
 @Entity(tableName = "mock_exam_results", indices = [Index("level")])

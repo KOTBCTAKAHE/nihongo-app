@@ -28,6 +28,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.unit.dp
 import com.nihongo.app.domain.exercise.AnswerChecker
 import com.nihongo.app.domain.exercise.AssemblyExercise
@@ -58,6 +60,10 @@ fun ExerciseHost(
     var result by remember { mutableStateOf<Boolean?>(null) }
     var feedback by remember { mutableStateOf("") }
     val tts = LocalTts.current
+    val haptic = LocalHapticFeedback.current
+    LaunchedEffect(result) {
+        result?.let { haptic.performHapticFeedback(if (it) HapticFeedbackType.TextHandleMove else HapticFeedbackType.LongPress) }
+    }
 
     LaunchedEffect(Unit) {
         val audio = when (exercise) {
@@ -91,7 +97,7 @@ fun ExerciseHost(
                     val ok = mistakes <= maxOf(1, exercise.strokes.size / 3)
                     result = ok
                     feedback = if (ok) "Ошибок: $mistakes" else "Ошибок: $mistakes — повторим позже"
-                    tts?.speak(exercise.character)
+                    tts?.speak(exercise.audio ?: exercise.character)
                 }
                 is AssemblyExercise -> AssemblyBody(exercise, result) { order ->
                     val ok = AnswerChecker.checkAssembly(order, exercise.chunks)
@@ -239,9 +245,17 @@ fun FeedbackBar(correct: Boolean, text: String, onContinue: () -> Unit) {
     val fg: Color = if (correct) MaterialTheme.colorScheme.onTertiaryContainer else MaterialTheme.colorScheme.onErrorContainer
     Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = bg)) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(if (correct) "Верно! 👍" else "Ошибка", style = MaterialTheme.typography.titleMedium, color = fg)
+            val praise = remember { listOf("Верно! 👍", "Отлично! ✨", "すごい！ 🎉", "Так держать! 💪", "Правильно! ⭐").random() }
+            Text(
+                if (correct) praise else "Не совсем 🙈",
+                style = MaterialTheme.typography.titleLarge, color = fg,
+            )
             if (text.isNotBlank()) Text(text, style = JpText.body(), color = fg)
-            Button(onClick = onContinue, modifier = Modifier.fillMaxWidth()) { Text("Далее") }
+            Button(
+                onClick = onContinue,
+                modifier = Modifier.fillMaxWidth().height(52.dp),
+                colors = ButtonDefaults.buttonColors(containerColor = if (correct) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.error),
+            ) { Text(if (correct) "Дальше" else "Понятно, дальше", style = MaterialTheme.typography.titleMedium) }
         }
     }
 }

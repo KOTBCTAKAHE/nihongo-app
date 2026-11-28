@@ -1,6 +1,20 @@
 package com.nihongo.app.ui.screens.lesson
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
+import com.nihongo.app.domain.game.Xp
+import com.nihongo.app.ui.components.Confetti
+import com.nihongo.app.ui.components.Flame
+import com.nihongo.app.ui.components.Gold
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -65,6 +79,12 @@ data class LessonUiState(
     val score: Int = 0,
     val passed: Boolean = false,
     val mistakes: List<StudyItem> = emptyList(),
+    val combo: Int = 0,
+    val maxCombo: Int = 0,
+    val sessionXp: Int = 0,
+    val xpEarned: Int = 0,
+    val total: Int = 0,
+    val durationSec: Long = 0,
 )
 
 @HiltViewModel
@@ -117,6 +137,12 @@ class LessonViewModel @Inject constructor(
 
     fun answer(correct: Boolean) {
         val s = session ?: return
+        val combo = if (correct) _state.value.combo + 1 else 0
+        _state.value = _state.value.copy(
+            combo = combo,
+            maxCombo = maxOf(_state.value.maxCombo, combo),
+            sessionXp = _state.value.sessionXp + if (correct) Xp.CORRECT_ANSWER else 0,
+        )
         s.submit(correct)
         if (s.isFinished) finish(s) else publish(s)
     }
@@ -135,22 +161,28 @@ class LessonViewModel @Inject constructor(
         val content = _state.value.content ?: return
         val passed = s.score >= LessonSession.PASS_SCORE
         val mistakes = content.items.filter { it.id in s.mistakes }
-        _state.value = _state.value.copy(phase = LessonPhase.RESULT, current = null, score = s.score, passed = passed, mistakes = mistakes, progress = 1f)
+        val xp = Xp.forLesson(s.firstTryCorrect, passed, s.score == 100 && s.total > 0, _state.value.maxCombo)
+        val duration = (System.currentTimeMillis() - startedAt).coerceAtMost(60 * 60_000L)
+        _state.value = _state.value.copy(
+            phase = LessonPhase.RESULT, current = null, score = s.score, passed = passed, mistakes = mistakes,
+            progress = 1f, xpEarned = xp, total = s.total, durationSec = duration / 1000,
+        )
         viewModelScope.launch {
             study.finishLesson(
                 content = content,
                 mistakes = s.mistakes,
                 score = s.score,
                 passed = passed,
-                durationMs = (System.currentTimeMillis() - startedAt).coerceAtMost(60 * 60_000L),
+                durationMs = duration,
                 answered = s.answered,
                 correct = s.correctAnswers,
+                xp = xp,
             )
         }
     }
 
     fun retry() {
-        _state.value = _state.value.copy(phase = LessonPhase.INTRO, current = null, step = 0, progress = 0f)
+        _state.value = _state.value.copy(phase = LessonPhase.INTRO, current = null, step = 0, progress = 0f, combo = 0, maxCombo = 0, sessionXp = 0)
     }
 }
 
@@ -175,7 +207,7 @@ fun LessonScreen(
                 if (content.lesson.lesson.kind == LessonKind.EXAM) onOpenExam(content.lesson.lesson.id) else viewModel.start()
             })
             LessonPhase.EXERCISES -> Column(modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                LinearProgressIndicator(progress = { state.progress }, modifier = Modifier.fillMaxWidth())
+                LessonTopBar(state)
                 val ex = state.current
                 if (ex != null) {
                     key(state.step) {
@@ -200,6 +232,13 @@ private fun Intro(content: LessonContent, settings: UserSettings, modifier: Modi
         modifier.verticalScroll(rememberScrollState()).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
+        if (lesson.kind == LessonKind.LESSON) {
+            Text(
+                "Шаг 1 из 2 · Познакомьтесь с новым материалом. Нажмите ▶, чтобы послушать. Затем — упражнения.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
         if (lesson.explanation.isNotBlank()) {
             SectionCard {
                 Text("Объяснение", style = MaterialTheme.typography.titleMedium)
@@ -226,8 +265,8 @@ private fun Intro(content: LessonContent, settings: UserSettings, modifier: Modi
             )
             LessonKind.LESSON -> content.items.forEach { ItemCard(it, showRomaji) }
         }
-        Button(onClick = onStart, modifier = Modifier.fillMaxWidth()) {
-            Text(if (lesson.kind == LessonKind.EXAM) "Начать тест" else "К упражнениям")
+        Button(onClick = onStart, modifier = Modifier.fillMaxWidth().height(56.dp), shape = RoundedCornerShape(16.dp)) {
+            Text(if (lesson.kind == LessonKind.EXAM) "Начать тест" else "Всё понятно — к упражнениям →", style = MaterialTheme.typography.titleMedium)
         }
     }
 }
@@ -280,15 +319,45 @@ fun ItemCard(item: StudyItem, showRomaji: Boolean) {
 }
 
 @Composable
+private fun LessonTopBar(state: LessonUiState) {
+    val p by animateFloatAsState(state.progress, tween(400), label = "p")
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        LinearProgressIndicator(
+            progress = { p },
+            modifier = Modifier.weight(1f).height(14.dp).clip(RoundedCornerShape(7.dp)),
+            color = MaterialTheme.colorScheme.tertiary,
+            trackColor = MaterialTheme.colorScheme.surfaceVariant,
+        )
+        AnimatedVisibility(state.combo >= 2) {
+            Text("🔥×${state.combo}", style = MaterialTheme.typography.titleMedium, color = Flame, fontWeight = FontWeight.Bold)
+        }
+        Text("⭐ ${state.sessionXp}", style = MaterialTheme.typography.titleMedium, color = Gold, fontWeight = FontWeight.Bold)
+    }
+}
+
+@Composable
 private fun Result(state: LessonUiState, modifier: Modifier, onRetry: () -> Unit, onDone: () -> Unit) {
+    Box(modifier.fillMaxSize()) {
     Column(
-        modifier.verticalScroll(rememberScrollState()).padding(24.dp),
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        Text(if (state.passed) "🎉" else "💪", style = MaterialTheme.typography.displayMedium)
-        Text(if (state.passed) "Урок пройден!" else "Почти получилось", style = MaterialTheme.typography.headlineSmall)
-        Text("Верно с первой попытки: ${state.score}%", style = MaterialTheme.typography.titleMedium)
+        Text(if (state.score == 100) "🏆" else if (state.passed) "🎉" else "💪", fontSize = 64.sp)
+        Text(
+            when {
+                state.score == 100 -> "Идеально! Без единой ошибки"
+                state.passed -> "Урок пройден!"
+                else -> "Почти получилось"
+            },
+            style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold,
+        )
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            ResultTile("Опыт", "+${state.xpEarned}", Gold, Modifier.weight(1f))
+            ResultTile("Точность", "${state.score}%", MaterialTheme.colorScheme.tertiary, Modifier.weight(1f))
+            ResultTile("Комбо", "×${state.maxCombo}", Flame, Modifier.weight(1f))
+        }
+        Text("Время: ${state.durationSec / 60} мин ${state.durationSec % 60} с", style = MaterialTheme.typography.bodyMedium)
         if (!state.passed) {
             Text(
                 "Нужно не меньше ${LessonSession.PASS_SCORE}%, чтобы открыть следующий урок.",
@@ -306,7 +375,20 @@ private fun Result(state: LessonUiState, modifier: Modifier, onRetry: () -> Unit
                 }
             }
         }
-        Button(onClick = onDone, modifier = Modifier.fillMaxWidth()) { Text("К учебному пути") }
+        Button(onClick = onDone, modifier = Modifier.fillMaxWidth().height(52.dp)) { Text(if (state.passed) "Продолжить" else "К учебному пути") }
         OutlinedButton(onClick = onRetry, modifier = Modifier.fillMaxWidth()) { Text("Пройти ещё раз") }
+    }
+    if (state.passed) Confetti()
+    }
+}
+
+@Composable
+private fun ResultTile(label: String, value: String, color: androidx.compose.ui.graphics.Color, modifier: Modifier) {
+    Column(
+        modifier.clip(RoundedCornerShape(16.dp)).border(2.dp, color, RoundedCornerShape(16.dp)).padding(vertical = 12.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Text(label, style = MaterialTheme.typography.labelMedium, color = color)
+        Text(value, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
     }
 }

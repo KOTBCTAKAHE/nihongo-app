@@ -58,6 +58,7 @@ data class StatsUiState(
     val forecast: IntArray = IntArray(7),
     val stages: List<StageProgress> = emptyList(),
     val exams: List<ExamRecord> = emptyList(),
+    val totalXp: Int = 0,
 )
 
 @HiltViewModel
@@ -81,14 +82,15 @@ class StatsViewModel @Inject constructor(
     }
 
     val state: StateFlow<StatsUiState> = combine(
-        counters, activityStats, reviews.observeForecast(), curriculum.observeStageProgress(), study.observeExamResults(),
-    ) { c, a, f, p, e ->
-        StatsUiState(c, a.first, a.second.first, a.second.second, a.third, f, p, e)
+        combine(counters, activity.observeTotalXp()) { c, xp -> c to xp },
+        activityStats, reviews.observeForecast(), curriculum.observeStageProgress(), study.observeExamResults(),
+    ) { cx, a, f, p, e ->
+        StatsUiState(cx.first, a.first, a.second.first, a.second.second, a.third, f, p, e, cx.second)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), StatsUiState())
 }
 
 @Composable
-fun StatsScreen(viewModel: StatsViewModel = hiltViewModel()) {
+fun StatsScreen(onOpenAchievements: () -> Unit, viewModel: StatsViewModel = hiltViewModel()) {
     val state by viewModel.state.collectAsStateWithLifecycle()
 
     NihongoScaffold(title = "Прогресс") { modifier ->
@@ -96,6 +98,12 @@ fun StatsScreen(viewModel: StatsViewModel = hiltViewModel()) {
             modifier.verticalScroll(rememberScrollState()).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
+            SectionCard {
+                val level = com.nihongo.app.domain.game.Xp.levelOf(state.totalXp)
+                com.nihongo.app.ui.components.LevelBadge(level)
+                com.nihongo.app.ui.components.XpBar(level, Modifier.fillMaxWidth())
+                androidx.compose.material3.TextButton(onClick = onOpenAchievements) { Text("🏅 Достижения и звания →") }
+            }
             SectionCard {
                 Row {
                     Metric("Серия", "🔥 ${state.streak}", Modifier.weight(1f))

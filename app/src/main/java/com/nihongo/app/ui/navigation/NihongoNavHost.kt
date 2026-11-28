@@ -25,6 +25,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.nihongo.app.ui.screens.about.AboutScreen
+import com.nihongo.app.ui.screens.achievements.AchievementsScreen
 import com.nihongo.app.ui.screens.dictionary.DictionaryScreen
 import com.nihongo.app.ui.screens.exam.ExamScreen
 import com.nihongo.app.ui.screens.home.HomeScreen
@@ -42,6 +43,7 @@ object Routes {
     const val SETTINGS = "settings"
     const val REVIEW = "review"
     const val ABOUT = "about"
+    const val ACHIEVEMENTS = "achievements"
     const val LESSON = "lesson/{lessonId}"
     const val EXAM = "exam/{lessonId}"
     fun lesson(id: String) = "lesson/$id"
@@ -90,13 +92,15 @@ fun NihongoNavHost(navController: NavHostController = rememberNavController()) {
                     onOpenLesson = { navController.navigate(Routes.lesson(it)) },
                     onOpenReview = { navController.navigate(Routes.REVIEW) },
                     onOpenPath = { navController.navigateTopLevel(Routes.PATH) },
+                    onOpenAchievements = { navController.navigate(Routes.ACHIEVEMENTS) },
                 )
             }
             composable(Routes.PATH) {
                 PathScreen(onOpenLesson = { navController.navigate(Routes.lesson(it)) })
             }
             composable(Routes.DICTIONARY) { DictionaryScreen() }
-            composable(Routes.STATS) { StatsScreen() }
+            composable(Routes.STATS) { StatsScreen(onOpenAchievements = { navController.navigate(Routes.ACHIEVEMENTS) }) }
+            composable(Routes.ACHIEVEMENTS) { AchievementsScreen(onBack = { navController.popBackStack() }) }
             composable(Routes.SETTINGS) {
                 SettingsScreen(onOpenAbout = { navController.navigate(Routes.ABOUT) })
             }

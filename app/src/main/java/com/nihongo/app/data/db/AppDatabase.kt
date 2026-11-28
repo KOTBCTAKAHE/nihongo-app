@@ -18,7 +18,7 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         DailyActivityEntity::class,
         MockExamResultEntity::class,
     ],
-    version = 2,
+    version = 3,
     exportSchema = true,
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -37,6 +37,13 @@ abstract class AppDatabase : RoomDatabase() {
         val MIGRATION_1_2 = object : Migration(1, 2) {
             override fun migrate(db: SupportSQLiteDatabase) {
                 db.execSQL("ALTER TABLE lessons ADD COLUMN payloadJson TEXT")
+            }
+        }
+
+        /** v3: очки опыта по дням. */
+        val MIGRATION_2_3 = object : Migration(2, 3) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE daily_activity ADD COLUMN xp INTEGER NOT NULL DEFAULT 0")
             }
         }
     }

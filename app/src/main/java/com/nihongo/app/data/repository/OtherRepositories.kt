@@ -116,6 +116,7 @@ class ReviewRepositoryImpl @Inject constructor(
             newItems = if (entry.card.state == CardState.NEW) 1 else 0,
             correct = if (rating != Rating.AGAIN) 1 else 0,
             answered = 1,
+            xp = if (rating == Rating.AGAIN) com.nihongo.app.domain.game.Xp.REVIEW_AGAIN else com.nihongo.app.domain.game.Xp.REVIEW_CARD,
         )
         outcome.card
     }
@@ -163,7 +164,14 @@ class ActivityRepositoryImpl @Inject constructor(
             list.firstOrNull { it.date == today }?.toDomain() ?: DayActivity(today, 0, 0, 0, 0, 0)
         }
 
-    override suspend fun addStudy(seconds: Long, reviews: Int, newItems: Int, correct: Int, answered: Int) {
+    override fun observeTotalXp(): Flow<Int> = db.activityDao().observeTotalXp()
+
+    override fun observeWeekXp(): Flow<IntArray> = db.activityDao().observeAll().map { days ->
+        val today = time.today()
+        IntArray(7) { i -> days.firstOrNull { it.date == today.minusDays((6 - i).toLong()).toString() }?.xp ?: 0 }
+    }
+
+    override suspend fun addStudy(seconds: Long, reviews: Int, newItems: Int, correct: Int, answered: Int, xp: Int) {
         mutex.withLock {
             withContext(Dispatchers.IO) {
                 val date = time.today().toString()
@@ -175,6 +183,7 @@ class ActivityRepositoryImpl @Inject constructor(
                         newItems = cur.newItems + newItems,
                         correct = cur.correct + correct,
                         answered = cur.answered + answered,
+                        xp = cur.xp + xp,
                     )
                 )
             }
@@ -193,7 +202,7 @@ class ActivityRepositoryImpl @Inject constructor(
     }
 
     private fun DailyActivityEntity.toDomain() =
-        DayActivity(date, studySeconds, reviews, newItems, correct, answered)
+        DayActivity(date, studySeconds, reviews, newItems, correct, answered, xp)
 }
 
 /** Порядок черт из assets/content/strokes.json (KanjiVG), загружается лениво один раз. */

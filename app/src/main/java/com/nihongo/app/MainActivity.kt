@@ -25,7 +25,9 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
-import com.nihongo.app.data.tts.TtsManager
+import com.nihongo.app.data.tts.Speaker
+import com.nihongo.app.domain.model.GoalType
+import com.nihongo.app.ui.screens.onboarding.OnboardingScreen
 import com.nihongo.app.domain.model.UserSettings
 import com.nihongo.app.domain.repository.ReminderScheduler
 import com.nihongo.app.ui.components.LocalShowFurigana
@@ -65,6 +67,18 @@ class MainViewModel @Inject constructor(
     val settings: StateFlow<UserSettings?> =
         settingsRepository.settings.stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
+    val onboarded: StateFlow<Boolean?> =
+        settingsRepository.onboarded.stateIn(viewModelScope, SharingStarted.Eagerly, null)
+
+    private val repo = settingsRepository
+
+    fun finishOnboarding(goalMinutes: Int) {
+        viewModelScope.launch {
+            repo.setGoal(GoalType.MINUTES, goalMinutes)
+            repo.setOnboarded()
+        }
+    }
+
     init {
         importContent()
         // Пересоздаём расписание напоминаний при запуске (на случай обновления приложения).
@@ -90,23 +104,28 @@ class MainActivity : ComponentActivity() {
 
     private val viewModel: MainViewModel by viewModels()
 
-    @Inject lateinit var tts: TtsManager
+    @Inject lateinit var speaker: Speaker
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        tts.init()
+        speaker.warmUp()
         setContent {
             val settings by viewModel.settings.collectAsStateWithLifecycle()
             val startup by viewModel.startup.collectAsStateWithLifecycle()
+            val onboarded by viewModel.onboarded.collectAsStateWithLifecycle()
             val s = settings ?: UserSettings()
             NihongoTheme(themeMode = s.themeMode, japaneseScale = s.japaneseFontScale) {
-              CompositionLocalProvider(LocalTts provides tts, LocalShowFurigana provides s.showFurigana) {
+              CompositionLocalProvider(LocalTts provides speaker, LocalShowFurigana provides s.showFurigana) {
                 Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
                     when (val st = startup) {
                         StartupState.Loading -> Splash(null, onRetry = {})
                         is StartupState.Failed -> Splash(st.message, onRetry = viewModel::importContent)
-                        StartupState.Ready -> if (settings != null) NihongoNavHost() else Splash(null, onRetry = {})
+                        StartupState.Ready -> when {
+                            settings == null || onboarded == null -> Splash(null, onRetry = {})
+                            onboarded == false -> OnboardingScreen(onFinish = viewModel::finishOnboarding)
+                            else -> NihongoNavHost()
+                        }
                     }
                 }
               }

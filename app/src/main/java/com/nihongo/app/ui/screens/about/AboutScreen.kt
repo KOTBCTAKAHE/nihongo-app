@@ -53,6 +53,13 @@ private val sources = listOf(
         usage = "Распределение кандзи по уровням JLPT, чтения и число черт.",
     ),
     Source(
+        name = "Голос HTS «Mei» и Open JTalk",
+        author = "Nagoya Institute of Technology, MMDAgent Project Team",
+        license = "Голос — CC BY 3.0; Open JTalk — Modified BSD",
+        url = "https://open-jtalk.sourceforge.net",
+        usage = "Офлайн-озвучка всех слов, знаков, примеров и текстов (записи сгенерированы заранее).",
+    ),
+    Source(
         name = "Noto Sans JP",
         author = "Google, Adobe",
         license = "SIL Open Font License 1.1",

@@ -144,6 +144,28 @@ fun SettingsScreen(onOpenAbout: () -> Unit, viewModel: SettingsViewModel = hiltV
             }
 
             SectionCard {
+                Text("Озвучка", style = MaterialTheme.typography.titleMedium)
+                Text(
+                    "Встроенный японский голос работает офлайн и не требует Google: все слова, знаки, примеры и тексты уже записаны в приложении. " +
+                        "Системный синтезатор используется, только если записи нет.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    com.nihongo.app.ui.components.SpeakButton("こんにちは")
+                    Text("Проверить: «こんにちは»", style = JpText.body())
+                }
+                TextButton(onClick = {
+                    runCatching {
+                        context.startActivity(
+                            android.content.Intent(android.speech.tts.TextToSpeech.Engine.ACTION_INSTALL_TTS_DATA)
+                                .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+                        )
+                    }
+                }) { Text("Установить системный японский голос (необязательно)") }
+            }
+
+            SectionCard {
                 Text("Подсказки", style = MaterialTheme.typography.titleMedium)
                 SwitchRow("Фуригана над кандзи", s.showFurigana, viewModel::setFurigana)
                 Text("Ромадзи", style = MaterialTheme.typography.bodyMedium)

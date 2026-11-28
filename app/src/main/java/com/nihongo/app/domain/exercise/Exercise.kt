@@ -58,6 +58,7 @@ data class WritingExercise(
     val character: String,
     val strokes: List<String>,
     val hint: String,
+    val audio: String? = null,
 ) : Exercise
 
 /** Сборка предложения из перемешанных блоков. [chunks] — правильный порядок. */

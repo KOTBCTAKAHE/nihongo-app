@@ -13,6 +13,8 @@ import com.nihongo.app.data.reminder.WorkManagerReminderScheduler
 import com.nihongo.app.data.repository.ActivityRepositoryImpl
 import com.nihongo.app.data.repository.AssetStrokeRepository
 import com.nihongo.app.data.repository.BackupRepositoryImpl
+import com.nihongo.app.data.repository.GameRepositoryImpl
+import com.nihongo.app.domain.repository.GameRepository
 import com.nihongo.app.data.repository.StudyRepositoryImpl
 import com.nihongo.app.data.repository.CurriculumRepositoryImpl
 import com.nihongo.app.data.repository.DictionaryRepositoryImpl
@@ -46,7 +48,7 @@ object DataModule {
     @Singleton
     fun provideDatabase(@ApplicationContext context: Context): AppDatabase =
         Room.databaseBuilder(context, AppDatabase::class.java, AppDatabase.NAME)
-            .addMigrations(AppDatabase.MIGRATION_1_2)
+            .addMigrations(AppDatabase.MIGRATION_1_2, AppDatabase.MIGRATION_2_3)
             .build()
 
     @Provides
@@ -72,5 +74,6 @@ abstract class BindingsModule {
     @Binds abstract fun bindStudy(impl: StudyRepositoryImpl): StudyRepository
     @Binds abstract fun bindBackup(impl: BackupRepositoryImpl): BackupRepository
     @Binds abstract fun bindStrokes(impl: AssetStrokeRepository): StrokeRepository
+    @Binds abstract fun bindGame(impl: GameRepositoryImpl): GameRepository
     @Binds abstract fun bindReminder(impl: WorkManagerReminderScheduler): ReminderScheduler
 }

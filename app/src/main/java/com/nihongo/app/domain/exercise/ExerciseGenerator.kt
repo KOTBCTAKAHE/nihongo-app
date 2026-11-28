@@ -91,7 +91,7 @@ class ExerciseGenerator(
         val s = strokes(item.japanese) ?: return null
         if (s.isEmpty()) return null
         val hint = if (item.type == ItemType.KANA) item.romaji else item.meaning
-        return WritingExercise(item.id, ExerciseKind.WRITING, item.japanese, s, hint)
+        return WritingExercise(item.id, ExerciseKind.WRITING, item.japanese, s, hint, audio = item.speech)
     }
 
     // ---------- Слова ----------

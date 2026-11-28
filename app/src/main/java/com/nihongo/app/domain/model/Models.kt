@@ -162,4 +162,5 @@ data class DayActivity(
     val newItems: Int,
     val correct: Int,
     val answered: Int,
+    val xp: Int = 0,
 )

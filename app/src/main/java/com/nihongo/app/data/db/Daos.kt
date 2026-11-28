@@ -136,6 +136,9 @@ interface ReviewDao {
     @Query("SELECT due FROM review_cards WHERE state != 0 AND due < :until")
     fun observeDueBefore(until: Long): Flow<List<Long>>
 
+    @Query("SELECT COUNT(*) FROM review_logs")
+    fun observeLogCount(): Flow<Int>
+
     @Query("SELECT * FROM review_cards") suspend fun allCards(): List<ReviewCardEntity>
     @Query("SELECT * FROM review_logs") suspend fun allLogs(): List<ReviewLogEntity>
     @Query("DELETE FROM review_cards") suspend fun clearCards()
@@ -153,6 +156,9 @@ interface ActivityDao {
 
     @Query("SELECT * FROM daily_activity ORDER BY date DESC")
     fun observeAll(): Flow<List<DailyActivityEntity>>
+
+    @Query("SELECT COALESCE(SUM(xp), 0) FROM daily_activity")
+    fun observeTotalXp(): Flow<Int>
 
     @Query("SELECT * FROM daily_activity") suspend fun getAll(): List<DailyActivityEntity>
     @Query("DELETE FROM daily_activity") suspend fun clear()

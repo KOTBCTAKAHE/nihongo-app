@@ -64,6 +64,7 @@ interface StudyRepository {
         durationMs: Long,
         answered: Int,
         correct: Int,
+        xp: Int,
     )
 
     suspend fun loadExam(stage: Stage): ExamContent
@@ -95,7 +96,10 @@ interface ActivityRepository {
     fun observeStreak(): Flow<Int>
     fun observeLongestStreak(): Flow<Int>
     fun observeToday(): Flow<DayActivity>
-    suspend fun addStudy(seconds: Long, reviews: Int = 0, newItems: Int = 0, correct: Int = 0, answered: Int = 0)
+    suspend fun addStudy(seconds: Long, reviews: Int = 0, newItems: Int = 0, correct: Int = 0, answered: Int = 0, xp: Int = 0)
+    fun observeTotalXp(): Flow<Int>
+    /** XP за последние 7 дней (индекс 6 — сегодня). */
+    fun observeWeekXp(): Flow<IntArray>
     suspend fun isGoalMetToday(): Boolean
 }
 
@@ -118,6 +122,14 @@ interface SettingsRepository {
     suspend fun setReminder(enabled: Boolean, hour: Int, minute: Int)
     suspend fun setJapaneseFontScale(scale: Float)
     suspend fun replaceAll(settings: UserSettings)
+    val onboarded: Flow<Boolean>
+    suspend fun setOnboarded()
+    val seenAchievements: Flow<Set<String>>
+    suspend fun markAchievementsSeen(ids: Set<String>)
+}
+
+interface GameRepository {
+    fun observeStats(): Flow<com.nihongo.app.domain.game.PlayerStats>
 }
 
 interface ReminderScheduler {

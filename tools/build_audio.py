@@ -1,8 +1,12 @@
 #!/usr/bin/env python3
-"""Офлайн-озвучка всего учебного контента голосом HTS «Mei» (Open JTalk, CC BY 3.0).
+"""Офлайн-озвучка всего учебного контента.
 
-  pip install pyopenjtalk-plus     # + ffmpeg в PATH
-  python3 tools/build_audio.py
+Основной движок — нейросеть Kokoro-82M (Apache 2.0), голос jf_alpha; G2P — misaki[ja].
+Запасной — Open JTalk с голосом HTS «Mei» (CC BY 3.0).
+
+  pip install kokoro-onnx "misaki[ja]" soundfile pyopenjtalk-plus   # + ffmpeg в PATH
+  # модель: github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0
+  KOKORO_DIR=/путь/к/модели python3 tools/build_audio.py [--force]
 
 Для каждого произносимого текста создаётся app/src/main/assets/audio/<key>.ogg,
 где key = первые 16 hex-символов SHA-1 от чтения каной (как в Kotlin: AudioKey.of()).
@@ -87,21 +91,63 @@ def synth_text(text: str) -> str:
     return r
 
 
-def render(text: str):
+_KOKORO = None
+
+
+def kokoro():
+    global _KOKORO
+    if _KOKORO is None:
+        d = os.environ.get("KOKORO_DIR", "")
+        model, voices = os.path.join(d, "kokoro-v1.0.onnx"), os.path.join(d, "voices-v1.0.bin")
+        if d and os.path.exists(model):
+            from kokoro_onnx import Kokoro
+            from misaki import ja
+            _KOKORO = (Kokoro(model, voices), ja.JAG2P())
+        else:
+            _KOKORO = False
+    return _KOKORO
+
+
+VOICE = os.environ.get("KOKORO_VOICE", "jf_alpha")
+
+
+def synth_kokoro(s: str, plain_len: int):
+    engine = kokoro()
+    if not engine:
+        return None
+    k, g2p = engine
+    r = g2p(s)
+    ph = r[0] if isinstance(r, tuple) else r
+    if not ph or not ph.strip():
+        return None
+    speed = 0.75 if plain_len <= 3 else 0.85
+    audio, sr = k.create(ph, voice=VOICE, speed=speed, lang="ja", is_phonemes=True)
+    return np.asarray(audio, dtype=np.float64) * 32767.0, sr
+
+
+def render(text: str, force: bool = False):
     key = key_of(text)
     dst = os.path.join(OUT, key + ".ogg")
-    if os.path.exists(dst):
+    if os.path.exists(dst) and not force:
         return key, "cached"
     s = synth_text(text)
     if not s or set(s) <= set("ッっーン。、"):
         return key, "skip"
     plain_len = len(re.sub(r"[。、！？\s]", "", s))
-    # Медленнее, чем по умолчанию: для новичков. Короткие — ещё медленнее.
-    speed = 0.65 if plain_len <= 3 else 0.75 if plain_len <= 12 else 0.8
     try:
-        x, sr = pyopenjtalk.tts(s, speed=speed)
-    except Exception as e:  # noqa: BLE001
-        return key, f"error {e}"
+        res = synth_kokoro(s, plain_len)
+    except Exception:  # noqa: BLE001
+        res = None
+    engine = "ok"
+    if res is None:
+        # Open JTalk: медленнее, чем по умолчанию; короткие — ещё медленнее.
+        speed = 0.65 if plain_len <= 3 else 0.75 if plain_len <= 12 else 0.8
+        try:
+            res = pyopenjtalk.tts(s, speed=speed)
+            engine = "openjtalk"
+        except Exception as e:  # noqa: BLE001
+            return key, f"error {e}"
+    x, sr = res
     if len(x) < sr * 0.05:
         return key, "skip"
     # Паузы: 0.15 с в начале (чтобы плеер не «съедал» начало) и 0.3 с в конце.
@@ -118,18 +164,24 @@ def render(text: str):
             check=True,
         )
         os.unlink(tmp.name)
-    return key, "ok"
+    return key, engine
 
 
 def main():
     os.makedirs(OUT, exist_ok=True)
+    force = "--force" in sys.argv
     texts = sorted(collect())
-    print("текстов:", len(texts))
+    unique = {}
+    for t in texts:
+        unique.setdefault(key_of(t), t)
+    print("текстов:", len(texts), "уникальных:", len(unique), "kokoro:", bool(kokoro()))
     stats = {}
-    with cf.ProcessPoolExecutor(max_workers=int(sys.argv[1]) if len(sys.argv) > 1 else 4) as pool:
-        for key, status in pool.map(render, texts):
-            st = status.split()[0]
-            stats[st] = stats.get(st, 0) + 1
+    for i, t in enumerate(unique.values()):
+        _, status = render(t, force)
+        st = status.split()[0]
+        stats[st] = stats.get(st, 0) + 1
+        if i % 100 == 0:
+            print(i, stats, flush=True)
     print(stats)
     keys = {key_of(t) for t in texts}
     for f in os.listdir(OUT):

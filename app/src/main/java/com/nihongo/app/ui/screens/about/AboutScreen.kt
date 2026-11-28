@@ -53,11 +53,18 @@ private val sources = listOf(
         usage = "Распределение кандзи по уровням JLPT, чтения и число черт.",
     ),
     Source(
+        name = "Kokoro-82M (голос jf_alpha)",
+        author = "hexgrad; ONNX-версия — thewh1teagle/kokoro-onnx; G2P — misaki",
+        license = "Apache License 2.0",
+        url = "https://github.com/hexgrad/kokoro",
+        usage = "Нейросетевая озвучка всех слов, знаков, примеров и текстов (записи сгенерированы заранее, работает офлайн).",
+    ),
+    Source(
         name = "Голос HTS «Mei» и Open JTalk",
         author = "Nagoya Institute of Technology, MMDAgent Project Team",
         license = "Голос — CC BY 3.0; Open JTalk — Modified BSD",
         url = "https://open-jtalk.sourceforge.net",
-        usage = "Офлайн-озвучка всех слов, знаков, примеров и текстов (записи сгенерированы заранее).",
+        usage = "Запасной синтез и разбор японского текста для озвучки.",
     ),
     Source(
         name = "Noto Sans JP",

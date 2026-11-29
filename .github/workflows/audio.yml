@@ -11,6 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 120
     strategy:
+      fail-fast: false
       matrix:
         shard: [0, 1, 2, 3, 4, 5, 6, 7]
     steps:
@@ -22,8 +23,8 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           pip install -q numpy pyopenjtalk-plus
-          curl -sL -o vv.whl https://github.com/VOICEVOX/voicevox_core/releases/download/0.16.2/voicevox_core-0.16.2-cp310-abi3-manylinux_2_34_x86_64.whl
-          pip install -q vv.whl
+          curl -sL -O https://github.com/VOICEVOX/voicevox_core/releases/download/0.16.2/voicevox_core-0.16.2-cp310-abi3-manylinux_2_34_x86_64.whl
+          pip install -q voicevox_core-0.16.2-cp310-abi3-manylinux_2_34_x86_64.whl
           mkdir -p $HOME/vv && cd $HOME/vv
           curl -sL -o 0.vvm https://github.com/VOICEVOX/voicevox_vvm/releases/download/0.16.2/0.vvm
           curl -sL https://github.com/VOICEVOX/onnxruntime-builder/releases/download/voicevox_onnxruntime-1.17.3/voicevox_onnxruntime-linux-x64-1.17.3.tgz | tar xz

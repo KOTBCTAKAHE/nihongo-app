@@ -96,6 +96,11 @@ data class HomeUiState(
     val today: com.nihongo.app.domain.model.DayActivity = com.nihongo.app.domain.model.DayActivity("", 0, 0, 0, 0, 0),
     val quests: List<com.nihongo.app.domain.game.Quest> = emptyList(),
     val game: com.nihongo.app.domain.repository.GameState = com.nihongo.app.domain.repository.GameState(),
+    val lessonsToday: Int = 0,
+    val lessonsPerDay: Int = 2,
+    val guided: Boolean = true,
+    /** Сколько уроков с новым материалом осталось в текущем блоке. */
+    val stageLessonsLeft: Int = 0,
 )
 
 @HiltViewModel
@@ -124,7 +129,10 @@ class HomeViewModel @Inject constructor(
     fun dismissReward() { lastReward.value = null }
 
     private val lessonPart = combine(curriculum.observeNextLesson(), curriculum.observeUnits()) { next, units ->
-        next to units.firstOrNull { u -> u.lessons.any { it.lesson.id == next?.lesson?.id } }
+        val unit = units.firstOrNull { u -> u.lessons.any { it.lesson.id == next?.lesson?.id } }
+        val left = units.filter { it.stage == next?.lesson?.stage }.flatMap { it.lessons }
+            .count { it.lesson.kind == LessonKind.LESSON && it.state != com.nihongo.app.domain.model.LessonState.COMPLETED }
+        Triple(next, unit, left)
     }
     private val reviewPart = combine(reviews.observeDueCount(), reviews.observeNewToday(), settings.settings) { due, n, s -> Triple(due, n, s) }
     private val dayPart = combine(activity.observeToday(), activity.observeStreak(), activity.observeWeekXp()) { d, st, w -> Triple(d, st, w) }
@@ -145,7 +153,8 @@ class HomeViewModel @Inject constructor(
         }
         HomeUiState(
             loaded = true,
-            next = l.first, nextUnit = l.second,
+            next = l.first, nextUnit = l.second, stageLessonsLeft = l.third,
+            lessonsToday = today.lessons, lessonsPerDay = s.lessonsPerDay, guided = s.guidedPacing,
             dueCount = r.first, newToday = r.second, newLimit = s.newItemsPerDay,
             streak = d.second, goalFraction = fraction, goalLabel = label,
             weekXp = d.third, todayXp = today.xp,
@@ -212,7 +221,8 @@ fun HomeScreen(
         )
         HeroCard(state)
         GoalCard(state)
-        ContinueCard(state, onOpenLesson, onOpenPath)
+        PlanCard(state)
+        ContinueCard(state, onOpenLesson, onOpenPath, onOpenReview)
         QuestsCard(state, viewModel::claimQuest)
         ReviewCard(state, onOpenReview)
         if (state.stats.lessonsCompleted < 3) HowItWorks()
@@ -271,7 +281,7 @@ private fun GoalCard(state: HomeUiState) {
 }
 
 @Composable
-private fun ContinueCard(state: HomeUiState, onOpenLesson: (String) -> Unit, onOpenPath: () -> Unit) {
+private fun ContinueCard(state: HomeUiState, onOpenLesson: (String) -> Unit, onOpenPath: () -> Unit, onOpenReview: () -> Unit) {
     val next = state.next
     val onP = MaterialTheme.colorScheme.onPrimary
     Card(
@@ -298,12 +308,30 @@ private fun ContinueCard(state: HomeUiState, onOpenLesson: (String) -> Unit, onO
                     style = MaterialTheme.typography.bodyMedium,
                     color = onP.copy(alpha = 0.9f),
                 )
-                com.nihongo.app.ui.components.GameButton(
-                    "Начать ▶",
-                    onClick = { onOpenLesson(next.lesson.id) },
-                    modifier = Modifier.fillMaxWidth(),
-                    colors = com.nihongo.app.ui.components.GameColorSets.Orange,
-                )
+                when (next.state) {
+                    com.nihongo.app.domain.model.LessonState.NEEDS_REVIEW -> {
+                        Text(
+                            "🧠 Сначала закрепите прошлый урок: повторите его карточки. Так знаки не забудутся — и урок сразу откроется.",
+                            style = MaterialTheme.typography.bodyMedium, color = onP,
+                        )
+                        com.nihongo.app.ui.components.GameButton("Повторить карточки", onClick = onOpenReview,
+                            modifier = Modifier.fillMaxWidth(), colors = com.nihongo.app.ui.components.GameColorSets.Sky)
+                    }
+                    com.nihongo.app.domain.model.LessonState.TOMORROW -> {
+                        Text(
+                            "🌙 На сегодня новых уроков достаточно — мозгу нужно время, чтобы запомнить. Повторяйте карточки и играйте, а завтра продолжим!",
+                            style = MaterialTheme.typography.bodyMedium, color = onP,
+                        )
+                        com.nihongo.app.ui.components.GameButton("Повторение", onClick = onOpenReview,
+                            modifier = Modifier.fillMaxWidth(), colors = com.nihongo.app.ui.components.GameColorSets.Sky)
+                    }
+                    else -> com.nihongo.app.ui.components.GameButton(
+                        "Начать ▶",
+                        onClick = { onOpenLesson(next.lesson.id) },
+                        modifier = Modifier.fillMaxWidth(),
+                        colors = com.nihongo.app.ui.components.GameColorSets.Orange,
+                    )
+                }
             } else {
                 Text("Все доступные уроки пройдены! 🎉", style = MaterialTheme.typography.titleMedium, color = onP)
             }
@@ -339,6 +367,39 @@ private fun ReviewCard(state: HomeUiState, onOpenReview: () -> Unit) {
             modifier = Modifier.fillMaxWidth(),
             colors = com.nihongo.app.ui.components.GameColorSets.Sky,
         )
+    }
+}
+
+@Composable
+private fun PlanCard(state: HomeUiState) {
+    SectionCard {
+        Text("📅 План на сегодня", style = MaterialTheme.typography.titleMedium)
+        val reviewDone = state.dueCount == 0
+        val lessonsDone = state.guided && state.lessonsToday >= state.lessonsPerDay
+        PlanStep(reviewDone, if (reviewDone) "Повторение — готово" else "Повторить карточки: ${state.dueCount}")
+        PlanStep(lessonsDone,
+            if (state.guided) "Новые уроки: ${state.lessonsToday.coerceAtMost(state.lessonsPerDay)} из ${state.lessonsPerDay}"
+            else "Новые уроки: ${state.lessonsToday} сегодня")
+        PlanStep(state.goalFraction >= 1f, "Дневная цель: ${state.goalLabel}")
+        val next = state.next
+        if (state.guided && next != null && state.stageLessonsLeft > 0) {
+            val days = (state.stageLessonsLeft + state.lessonsPerDay - 1) / state.lessonsPerDay
+            Text(
+                "При таком темпе «${next.lesson.stage.titleRu}» будет пройден примерно за $days дн. " +
+                    "Не спешите: регулярные повторения важнее скорости.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+    }
+}
+
+@Composable
+private fun PlanStep(done: Boolean, text: String) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        Text(if (done) "✅" else "⬜", fontSize = 20.sp)
+        Text(text, style = MaterialTheme.typography.bodyMedium,
+            color = if (done) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface)
     }
 }
 

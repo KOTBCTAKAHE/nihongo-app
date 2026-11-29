@@ -6,6 +6,7 @@ import kotlinx.serialization.Serializable
 enum class Stage(val titleRu: String, val shortRu: String) {
     HIRAGANA("Хирагана", "ひらがな"),
     KATAKANA("Катакана", "カタカナ"),
+    TRAVEL("В поездку", "旅"),
     N5("JLPT N5", "N5"),
     N4("JLPT N4", "N4");
 
@@ -21,7 +22,15 @@ enum class ItemType { KANA, WORD, KANJI, GRAMMAR }
 
 enum class LessonKind { LESSON, REVIEW, READING, EXAM }
 
-enum class LessonState { LOCKED, AVAILABLE, COMPLETED }
+enum class LessonState {
+    LOCKED,
+    AVAILABLE,
+    COMPLETED,
+    /** Предыдущий урок ещё не закреплён повторением. */
+    NEEDS_REVIEW,
+    /** Лимит новых уроков на сегодня исчерпан. */
+    TOMORROW,
+}
 
 data class Lesson(
     val id: String,
@@ -140,7 +149,10 @@ data class UserSettings(
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
     val showFurigana: Boolean = true,
     val romajiMode: RomajiMode = RomajiMode.KANA_STAGES,
-    val newItemsPerDay: Int = 10,
+    val newItemsPerDay: Int = 15,
+    /** Рекомендуемый темп: лимит уроков в день и закрепление перед новым уроком. */
+    val guidedPacing: Boolean = true,
+    val lessonsPerDay: Int = 2,
     val goalType: GoalType = GoalType.MINUTES,
     val goalValue: Int = 10,
     val reminderEnabled: Boolean = false,

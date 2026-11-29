@@ -110,6 +110,7 @@ class SettingsViewModel @Inject constructor(
     fun setAudioSpeed(s: Float) = io { repo.setAudioSpeed(s) }
     fun setSystemVoice(v: Boolean) = io { repo.setSystemVoiceFallback(v) }
     fun setSfx(v: Boolean) = io { repo.setSoundEffects(v) }
+    fun setPacing(g: Boolean, n: Int) = io { repo.setPacing(g, n) }
     fun setHearts(v: Boolean) = io { repo.setHeartsEnabled(v) }
 
     private fun io(block: suspend () -> Unit) {
@@ -191,6 +192,27 @@ fun SettingsScreen(onOpenAbout: () -> Unit, onBack: (() -> Unit)? = null, viewMo
                 SwitchRow("Фуригана над кандзи", s.showFurigana, viewModel::setFurigana)
                 Text("Ромадзи", style = MaterialTheme.typography.bodyMedium)
                 ChipRow(RomajiMode.entries, s.romajiMode, { it.titleRu }, viewModel::setRomaji)
+            }
+
+            SectionCard {
+                Text("Темп обучения", style = MaterialTheme.typography.titleMedium)
+                SwitchRow("Рекомендуемый темп (с закреплением)", s.guidedPacing) { viewModel.setPacing(it, s.lessonsPerDay) }
+                Text(
+                    if (s.guidedPacing) "Новый урок откроется, когда предыдущий закреплён повторением, и не больше ${s.lessonsPerDay} новых уроков в день. " +
+                        "Так знаки и слова не забываются: память укрепляется именно между занятиями."
+                    else "Свободный режим: уроки открываются сразу. Легко «проскочить» материал и забыть — используйте осторожно.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                if (s.guidedPacing) {
+                    Text("Новых уроков в день: ${s.lessonsPerDay}", style = MaterialTheme.typography.bodyMedium)
+                    Slider(
+                        value = s.lessonsPerDay.toFloat(),
+                        onValueChange = { viewModel.setPacing(true, it.roundToInt()) },
+                        valueRange = 1f..6f,
+                        steps = 4,
+                    )
+                }
             }
 
             SectionCard {

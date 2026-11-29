@@ -333,10 +333,20 @@ private fun Intro(content: LessonContent, settings: UserSettings, modifier: Modi
             )
             LessonKind.LESSON -> content.items.forEach { ItemCard(it, showRomaji) }
         }
+        val st = content.lesson.state
+        if (st == com.nihongo.app.domain.model.LessonState.NEEDS_REVIEW || st == com.nihongo.app.domain.model.LessonState.TOMORROW) {
+            MascotSays(
+                if (st == com.nihongo.app.domain.model.LessonState.NEEDS_REVIEW)
+                    "Сначала повтори карточки прошлого урока — тогда этот откроется. Так ничего не забудется!"
+                else "На сегодня новых уроков хватит 🌙 Завтра продолжим, а сейчас можно повторить карточки.",
+                Mood.THINK,
+            )
+        }
         GameButton(
             if (lesson.kind == LessonKind.EXAM) "Начать тест" else "К упражнениям",
             onClick = onStart,
             modifier = Modifier.fillMaxWidth(),
+            enabled = st == com.nihongo.app.domain.model.LessonState.AVAILABLE || st == com.nihongo.app.domain.model.LessonState.COMPLETED,
             colors = if (lesson.kind == LessonKind.EXAM) GameColorSets.Orange else GameColorSets.Green,
         )
     }
@@ -352,8 +362,12 @@ fun ItemCard(item: StudyItem, showRomaji: Boolean) {
             }
             Column(Modifier.weight(1f)) {
                 when (item.type) {
-                    ItemType.KANA -> Text(item.romaji, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.secondary)
+                    ItemType.KANA -> {
+                        Text(item.romaji, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.secondary)
+                        item.extra.note?.let { Text("💡 $it", style = MaterialTheme.typography.bodySmall) }
+                    }
                     ItemType.WORD -> {
+                        if (item.extra.topic == "travel") item.extra.note?.let { Text("🧳 $it", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
                         if (item.reading != item.japanese) Text(item.reading, style = JpText.small(), color = MaterialTheme.colorScheme.secondary)
                         if (showRomaji) Text(item.romaji, style = MaterialTheme.typography.labelMedium)
                         Text(item.meaning, style = MaterialTheme.typography.bodyLarge)

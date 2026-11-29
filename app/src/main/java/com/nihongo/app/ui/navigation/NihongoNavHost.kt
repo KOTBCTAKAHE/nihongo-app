@@ -112,7 +112,7 @@ fun NihongoNavHost(navController: NavHostController = rememberNavController()) {
                 )
             }
             composable(Routes.PATH) {
-                PathScreen(onOpenLesson = { navController.navigate(Routes.lesson(it)) })
+                PathScreen(onOpenLesson = { navController.navigate(Routes.lesson(it)) }, onOpenReview = { navController.navigate(Routes.REVIEW) })
             }
             composable(Routes.DICTIONARY) { DictionaryScreen(onBack = { navController.popBackStack() }) }
             composable(Routes.GAMES) { com.nihongo.app.ui.screens.games.GamesScreen(onOpen = { navController.navigate(it) }) }

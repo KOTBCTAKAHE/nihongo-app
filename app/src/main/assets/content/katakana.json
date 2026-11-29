@@ -18,6 +18,9 @@
        "reading": "ア",
        "romaji": "a",
        "meaning": "слог «a»",
+       "extra": {
+        "note": "«А» — Арка-бумеранг: как あ без петли."
+       },
        "examples": [
         {
          "ja": "アイス",
@@ -37,7 +40,10 @@
        "japanese": "イ",
        "reading": "イ",
        "romaji": "i",
-       "meaning": "слог «i»"
+       "meaning": "слог «i»",
+       "extra": {
+        "note": "«И» — Иголка, воткнутая наискосок: половинка от い."
+       }
       },
       {
        "id": "k_u",
@@ -45,7 +51,10 @@
        "japanese": "ウ",
        "reading": "ウ",
        "romaji": "u",
-       "meaning": "слог «u»"
+       "meaning": "слог «u»",
+       "extra": {
+        "note": "«У» — как う с крышей: Ухо в шапке."
+       }
       },
       {
        "id": "k_e",
@@ -53,7 +62,10 @@
        "japanese": "エ",
        "reading": "エ",
        "romaji": "e",
-       "meaning": "слог «e»"
+       "meaning": "слог «e»",
+       "extra": {
+        "note": "«Э» — двутавровая балка «I» — «Э-лемент»."
+       }
       },
       {
        "id": "k_o",
@@ -61,7 +73,10 @@
        "japanese": "オ",
        "reading": "オ",
        "romaji": "o",
-       "meaning": "слог «o»"
+       "meaning": "слог «o»",
+       "extra": {
+        "note": "«О» — «О»лимпийский факел: крест с наклонной палкой."
+       }
       }
      ]
     },
@@ -77,6 +92,9 @@
        "reading": "カ",
        "romaji": "ka",
        "meaning": "слог «ka»",
+       "extra": {
+        "note": "«КА» — как か без капли — КАрате без пота."
+       },
        "examples": [
         {
          "ja": "ケーキ",
@@ -96,7 +114,10 @@
        "japanese": "キ",
        "reading": "キ",
        "romaji": "ki",
-       "meaning": "слог «ki»"
+       "meaning": "слог «ki»",
+       "extra": {
+        "note": "«КИ» — КИй-ключ: как き без низа."
+       }
       },
       {
        "id": "k_ku",
@@ -104,7 +125,10 @@
        "japanese": "ク",
        "reading": "ク",
        "romaji": "ku",
-       "meaning": "слог «ku»"
+       "meaning": "слог «ku»",
+       "extra": {
+        "note": "«КУ» — КУхонный нож: острый угол."
+       }
       },
       {
        "id": "k_ke",
@@ -112,7 +136,10 @@
        "japanese": "ケ",
        "reading": "ケ",
        "romaji": "ke",
-       "meaning": "слог «ke»"
+       "meaning": "слог «ke»",
+       "extra": {
+        "note": "«КЭ» — «К» на боку: ケ похожа на «К»."
+       }
       },
       {
        "id": "k_ko",
@@ -120,7 +147,10 @@
        "japanese": "コ",
        "reading": "コ",
        "romaji": "ko",
-       "meaning": "слог «ko»"
+       "meaning": "слог «ko»",
+       "extra": {
+        "note": "«КО» — КОробка без одной стенки."
+       }
       }
      ]
     },
@@ -136,6 +166,9 @@
        "reading": "サ",
        "romaji": "sa",
        "meaning": "слог «sa»",
+       "extra": {
+        "note": "«СА» — САлфетка: две вертикальные и горизонтальная."
+       },
        "examples": [
         {
          "ja": "スキー",
@@ -159,7 +192,8 @@
        "extra": {
         "alt": [
          "si"
-        ]
+        ],
+        "note": "«СИ» — улыбка-СИяние: три капли снизу и черта снизу ВВЕРХ (не путать с ツ!)."
        }
       },
       {
@@ -168,7 +202,10 @@
        "japanese": "ス",
        "reading": "ス",
        "romaji": "su",
-       "meaning": "слог «su»"
+       "meaning": "слог «su»",
+       "extra": {
+        "note": "«СУ» — СУши на палочках: «ス» как ножки бегущего."
+       }
       },
       {
        "id": "k_se",
@@ -176,7 +213,10 @@
        "japanese": "セ",
        "reading": "セ",
        "romaji": "se",
-       "meaning": "слог «se»"
+       "meaning": "слог «se»",
+       "extra": {
+        "note": "«СЭ» — СЭмья: как せ без закругления."
+       }
       },
       {
        "id": "k_so",
@@ -184,8 +224,34 @@
        "japanese": "ソ",
        "reading": "ソ",
        "romaji": "so",
-       "meaning": "слог «so»"
+       "meaning": "слог «so»",
+       "extra": {
+        "note": "«СО» — СОсулька: две черты, вторая сверху ВНИЗ (не путать с ン)."
+       }
       }
+     ]
+    },
+    {
+     "id": "kata_rv1",
+     "title": "Повторение: 15 знаков",
+     "kind": "REVIEW",
+     "explanation": "Смешанное повторение пройденной катаканы. Новых знаков нет — только закрепление.",
+     "reviewOf": [
+      "k_a",
+      "k_i",
+      "k_u",
+      "k_e",
+      "k_o",
+      "k_ka",
+      "k_ki",
+      "k_ku",
+      "k_ke",
+      "k_ko",
+      "k_sa",
+      "k_shi",
+      "k_su",
+      "k_se",
+      "k_so"
      ]
     },
     {
@@ -200,6 +266,9 @@
        "reading": "タ",
        "romaji": "ta",
        "meaning": "слог «ta»",
+       "extra": {
+        "note": "«ТА» — ТАмагочи: как ク с черточкой внутри."
+       },
        "examples": [
         {
          "ja": "テスト",
@@ -223,7 +292,8 @@
        "extra": {
         "alt": [
          "ti"
-        ]
+        ],
+        "note": "«ТИ (ЧИ)» — ЧИт-крест: «千» без верха."
        }
       },
       {
@@ -236,7 +306,8 @@
        "extra": {
         "alt": [
          "tu"
-        ]
+        ],
+        "note": "«ЦУ» — ЦУнами брызги: капли сверху, черта сверху ВНИЗ (не путать с シ!)."
        }
       },
       {
@@ -245,7 +316,10 @@
        "japanese": "テ",
        "reading": "テ",
        "romaji": "te",
-       "meaning": "слог «te»"
+       "meaning": "слог «te»",
+       "extra": {
+        "note": "«ТЭ» — ТЭлевышка: две горизонтальные и ножка."
+       }
       },
       {
        "id": "k_to",
@@ -253,7 +327,10 @@
        "japanese": "ト",
        "reading": "ト",
        "romaji": "to",
-       "meaning": "слог «to»"
+       "meaning": "слог «to»",
+       "extra": {
+        "note": "«ТО» — ТОтем: палка с выступом."
+       }
       }
      ]
     },
@@ -269,6 +346,9 @@
        "reading": "ナ",
        "romaji": "na",
        "meaning": "слог «na»",
+       "extra": {
+        "note": "«НА» — НАкрест: крест с наклоном."
+       },
        "examples": [
         {
          "ja": "ノート",
@@ -288,7 +368,10 @@
        "japanese": "ニ",
        "reading": "ニ",
        "romaji": "ni",
-       "meaning": "слог «ni»"
+       "meaning": "слог «ni»",
+       "extra": {
+        "note": "«НИ» — НИ = «2» по-японски (二)."
+       }
       },
       {
        "id": "k_nu",
@@ -296,7 +379,10 @@
        "japanese": "ヌ",
        "reading": "ヌ",
        "romaji": "nu",
-       "meaning": "слог «nu»"
+       "meaning": "слог «nu»",
+       "extra": {
+        "note": "«НУ» — НУнчаки: «ス» с дополнительной чертой."
+       }
       },
       {
        "id": "k_ne",
@@ -304,7 +390,10 @@
        "japanese": "ネ",
        "reading": "ネ",
        "romaji": "ne",
-       "meaning": "слог «ne»"
+       "meaning": "слог «ne»",
+       "extra": {
+        "note": "«НЭ» — НЭбо и крест: шапка и крест."
+       }
       },
       {
        "id": "k_no",
@@ -312,7 +401,10 @@
        "japanese": "ノ",
        "reading": "ノ",
        "romaji": "no",
-       "meaning": "слог «no»"
+       "meaning": "слог «no»",
+       "extra": {
+        "note": "«НО» — НО-ж одним махом: одна черта."
+       }
       }
      ]
     },
@@ -328,6 +420,9 @@
        "reading": "ハ",
        "romaji": "ha",
        "meaning": "слог «ha»",
+       "extra": {
+        "note": "«ХА» — ХАта: крыша без верха, «八»."
+       },
        "examples": [
         {
          "ja": "ホテル",
@@ -347,7 +442,10 @@
        "japanese": "ヒ",
        "reading": "ヒ",
        "romaji": "hi",
-       "meaning": "слог «hi»"
+       "meaning": "слог «hi»",
+       "extra": {
+        "note": "«ХИ» — ХИлый стул: короткая черта и крючок."
+       }
       },
       {
        "id": "k_fu",
@@ -359,7 +457,8 @@
        "extra": {
         "alt": [
          "hu"
-        ]
+        ],
+        "note": "«ФУ» — ФУтбольные ворота с наклоном."
        }
       },
       {
@@ -368,7 +467,10 @@
        "japanese": "ヘ",
        "reading": "ヘ",
        "romaji": "he",
-       "meaning": "слог «he»"
+       "meaning": "слог «he»",
+       "extra": {
+        "note": "«ХЭ» — та же горка, что и へ."
+       }
       },
       {
        "id": "k_ho",
@@ -376,8 +478,49 @@
        "japanese": "ホ",
        "reading": "ホ",
        "romaji": "ho",
-       "meaning": "слог «ho»"
+       "meaning": "слог «ho»",
+       "extra": {
+        "note": "«ХО» — ХОлм с деревом: крест с ножками «木»."
+       }
       }
+     ]
+    },
+    {
+     "id": "kata_rv2",
+     "title": "Повторение: 30 знаков",
+     "kind": "REVIEW",
+     "explanation": "Смешанное повторение пройденной катаканы. Новых знаков нет — только закрепление.",
+     "reviewOf": [
+      "k_a",
+      "k_i",
+      "k_u",
+      "k_e",
+      "k_o",
+      "k_ka",
+      "k_ki",
+      "k_ku",
+      "k_ke",
+      "k_ko",
+      "k_sa",
+      "k_shi",
+      "k_su",
+      "k_se",
+      "k_so",
+      "k_ta",
+      "k_chi",
+      "k_tsu",
+      "k_te",
+      "k_to",
+      "k_na",
+      "k_ni",
+      "k_nu",
+      "k_ne",
+      "k_no",
+      "k_ha",
+      "k_hi",
+      "k_fu",
+      "k_he",
+      "k_ho"
      ]
     },
     {
@@ -392,6 +535,9 @@
        "reading": "マ",
        "romaji": "ma",
        "meaning": "слог «ma»",
+       "extra": {
+        "note": "«МА» — МАчта: треугольник с точкой."
+       },
        "examples": [
         {
          "ja": "メモ",
@@ -411,7 +557,10 @@
        "japanese": "ミ",
        "reading": "ミ",
        "romaji": "mi",
-       "meaning": "слог «mi»"
+       "meaning": "слог «mi»",
+       "extra": {
+        "note": "«МИ» — МИ = три чёрточки (как «三»)."
+       }
       },
       {
        "id": "k_mu",
@@ -419,7 +568,10 @@
        "japanese": "ム",
        "reading": "ム",
        "romaji": "mu",
-       "meaning": "слог «mu»"
+       "meaning": "слог «mu»",
+       "extra": {
+        "note": "«МУ» — МУскулы: согнутая рука."
+       }
       },
       {
        "id": "k_me",
@@ -427,7 +579,10 @@
        "japanese": "メ",
        "reading": "メ",
        "romaji": "me",
-       "meaning": "слог «me»"
+       "meaning": "слог «me»",
+       "extra": {
+        "note": "«МЭ» — МЭтка «X»: крестик."
+       }
       },
       {
        "id": "k_mo",
@@ -435,7 +590,10 @@
        "japanese": "モ",
        "reading": "モ",
        "romaji": "mo",
-       "meaning": "слог «mo»"
+       "meaning": "слог «mo»",
+       "extra": {
+        "note": "«МО» — МОст: две перекладины и крючок."
+       }
       }
      ]
     },
@@ -451,6 +609,9 @@
        "reading": "ヤ",
        "romaji": "ya",
        "meaning": "слог «ya»",
+       "extra": {
+        "note": "«Я» — Як-рог: как や без точки."
+       },
        "examples": [
         {
          "ja": "タオル",
@@ -470,7 +631,10 @@
        "japanese": "ユ",
        "reading": "ユ",
        "romaji": "yu",
-       "meaning": "слог «yu»"
+       "meaning": "слог «yu»",
+       "extra": {
+        "note": "«Ю» — ЮБка-квадрат без стенки."
+       }
       },
       {
        "id": "k_yo",
@@ -478,7 +642,10 @@
        "japanese": "ヨ",
        "reading": "ヨ",
        "romaji": "yo",
-       "meaning": "слог «yo»"
+       "meaning": "слог «yo»",
+       "extra": {
+        "note": "«Ё» — Ёжик-гребешок: «E» наоборот."
+       }
       },
       {
        "id": "k_wa",
@@ -486,7 +653,10 @@
        "japanese": "ワ",
        "reading": "ワ",
        "romaji": "wa",
-       "meaning": "слог «wa»"
+       "meaning": "слог «wa»",
+       "extra": {
+        "note": "«ВА» — ВАза: крышка и изгиб вниз."
+       }
       },
       {
        "id": "k_wo",
@@ -498,7 +668,8 @@
        "extra": {
         "alt": [
          "o"
-        ]
+        ],
+        "note": "«О (ВО)» — почти не используется: как ワ с чертой."
        }
       },
       {
@@ -511,7 +682,8 @@
        "extra": {
         "alt": [
          "nn"
-        ]
+        ],
+        "note": "«Н» — «Н» как шрам: черта снизу ВВЕРХ (не путать с ソ)."
        }
       }
      ]
@@ -528,6 +700,9 @@
        "reading": "ラ",
        "romaji": "ra",
        "meaning": "слог «ra»",
+       "extra": {
+        "note": "«РА» — РАковина: крышка и изгиб."
+       },
        "examples": [
         {
          "ja": "ラーメン",
@@ -547,7 +722,10 @@
        "japanese": "リ",
        "reading": "リ",
        "romaji": "ri",
-       "meaning": "слог «ri»"
+       "meaning": "слог «ri»",
+       "extra": {
+        "note": "«РИ» — как り, но угловатая."
+       }
       },
       {
        "id": "k_ru",
@@ -555,7 +733,10 @@
        "japanese": "ル",
        "reading": "ル",
        "romaji": "ru",
-       "meaning": "слог «ru»"
+       "meaning": "слог «ru»",
+       "extra": {
+        "note": "«РУ» — РУчьи: две линии, правая с хвостиком."
+       }
       },
       {
        "id": "k_re",
@@ -563,7 +744,10 @@
        "japanese": "レ",
        "reading": "レ",
        "romaji": "re",
-       "meaning": "слог «re»"
+       "meaning": "слог «re»",
+       "extra": {
+        "note": "«РЭ» — РЭзко вверх: галочка."
+       }
       },
       {
        "id": "k_ro",
@@ -571,7 +755,10 @@
        "japanese": "ロ",
        "reading": "ロ",
        "romaji": "ro",
-       "meaning": "слог «ro»"
+       "meaning": "слог «ro»",
+       "extra": {
+        "note": "«РО» — РОт: квадрат (как 口 «рот»)."
+       }
       }
      ]
     },

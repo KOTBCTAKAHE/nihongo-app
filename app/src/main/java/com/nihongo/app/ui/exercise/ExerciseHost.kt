@@ -182,7 +182,8 @@ private fun ChoiceBody(ex: ChoiceExercise, showRomaji: Boolean, result: Boolean?
             } else {
                 Text(ex.prompt, style = MaterialTheme.typography.headlineSmall)
             }
-            val showHint = ex.hint != null && (ex.kind == ExerciseKind.FILL_BLANK || showRomaji || result != null)
+            val showHint = ex.hint != null && (ex.kind == ExerciseKind.FILL_BLANK || result != null ||
+                (showRomaji && ex.kind != ExerciseKind.KANA_READING))
             if (showHint) {
                 Text(ex.hint!!, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }

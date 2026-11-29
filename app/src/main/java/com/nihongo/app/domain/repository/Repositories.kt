@@ -138,6 +138,7 @@ interface SettingsRepository {
     suspend fun setAudioSpeed(speed: Float)
     suspend fun setSystemVoiceFallback(enabled: Boolean)
     suspend fun setSoundEffects(enabled: Boolean)
+    suspend fun setPacing(guided: Boolean, lessonsPerDay: Int)
     suspend fun setHeartsEnabled(enabled: Boolean)
     suspend fun replaceAll(settings: UserSettings)
     val onboarded: Flow<Boolean>

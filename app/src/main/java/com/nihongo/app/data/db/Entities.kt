@@ -130,6 +130,13 @@ data class MockExamResultEntity(
 
 // ---------- Проекции ----------
 
+/** Сколько элементов урока уже прошли повторение (карточка в состоянии REVIEW/RELEARNING). */
+data class LessonConsolidation(
+    val lessonId: String,
+    val total: Int,
+    val reviewed: Int,
+)
+
 data class ItemWithCard(
     @Embedded val item: ItemEntity,
     @ColumnInfo(name = "learned") val learned: Boolean,

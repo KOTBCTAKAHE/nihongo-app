@@ -163,6 +163,7 @@ fun ReviewScreen(onBack: () -> Unit, viewModel: ReviewViewModel = hiltViewModel(
                                 if (item.romaji.isNotBlank()) Text(item.romaji, style = MaterialTheme.typography.titleMedium)
                             }
                             Text(item.meaning, style = MaterialTheme.typography.titleLarge)
+                            if (item.type == ItemType.KANA) item.extra.note?.let { Text("💡 $it", style = MaterialTheme.typography.bodyMedium) }
                             item.extra.sentences.firstOrNull()?.let { s ->
                                 FuriganaText(s.segments.joinToString(""), style = JpText.body())
                                 Text(s.ru, style = MaterialTheme.typography.bodySmall)

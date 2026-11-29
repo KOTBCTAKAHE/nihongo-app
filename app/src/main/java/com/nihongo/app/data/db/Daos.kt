@@ -77,6 +77,17 @@ interface ItemDao {
 
     @Query("SELECT COUNT(*) FROM items WHERE type = :type")
     fun observeCount(type: String): Flow<Int>
+
+    @Query(
+        """
+        SELECT items.lessonId AS lessonId, COUNT(*) AS total,
+               SUM(CASE WHEN review_cards.state >= 2 THEN 1 ELSE 0 END) AS reviewed
+        FROM items LEFT JOIN review_cards ON review_cards.itemId = items.id
+        WHERE items.lessonId IS NOT NULL
+        GROUP BY items.lessonId
+        """
+    )
+    fun observeConsolidation(): Flow<List<LessonConsolidation>>
 }
 
 @Dao

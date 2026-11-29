@@ -39,6 +39,8 @@ class DataStoreSettingsRepository @Inject constructor(
         val SYS_VOICE = booleanPreferencesKey("system_voice_fallback")
         val SFX = booleanPreferencesKey("sound_effects")
         val HEARTS = booleanPreferencesKey("hearts_enabled")
+        val GUIDED = booleanPreferencesKey("guided_pacing")
+        val LESSONS_PER_DAY = intPreferencesKey("lessons_per_day")
         val SEEN = stringSetPreferencesKey("seen_achievements")
     }
 
@@ -59,6 +61,8 @@ class DataStoreSettingsRepository @Inject constructor(
             systemVoiceFallback = p[Keys.SYS_VOICE] ?: d.systemVoiceFallback,
             soundEffects = p[Keys.SFX] ?: d.soundEffects,
             heartsEnabled = p[Keys.HEARTS] ?: d.heartsEnabled,
+            guidedPacing = p[Keys.GUIDED] ?: d.guidedPacing,
+            lessonsPerDay = p[Keys.LESSONS_PER_DAY] ?: d.lessonsPerDay,
         )
     }
 
@@ -94,6 +98,12 @@ class DataStoreSettingsRepository @Inject constructor(
     }
 
     override suspend fun setSoundEffects(enabled: Boolean) { dataStore.edit { it[Keys.SFX] = enabled } }
+    override suspend fun setPacing(guided: Boolean, lessonsPerDay: Int) {
+        dataStore.edit {
+            it[Keys.GUIDED] = guided
+            it[Keys.LESSONS_PER_DAY] = lessonsPerDay.coerceIn(1, 10)
+        }
+    }
     override suspend fun setHeartsEnabled(enabled: Boolean) { dataStore.edit { it[Keys.HEARTS] = enabled } }
 
     override val onboarded: Flow<Boolean> = dataStore.data.map { it[Keys.ONBOARDED] ?: false }

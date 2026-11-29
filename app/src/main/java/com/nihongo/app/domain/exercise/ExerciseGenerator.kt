@@ -65,7 +65,8 @@ class ExerciseGenerator(
     fun kanaReading(item: StudyItem, pool: List<StudyItem>): ChoiceExercise? {
         val distractors = pool.filter { it.type == ItemType.KANA && it.id != item.id && it.romaji != item.romaji }
             .map { it.romaji }
-        return choice(item.id, ExerciseKind.KANA_READING, item.japanese, item.romaji, distractors, audio = null)
+        // Подсказка-ассоциация показывается после ответа — помогает запомнить знак.
+        return choice(item.id, ExerciseKind.KANA_READING, item.japanese, item.romaji, distractors, audio = item.japanese, hint = item.extra.note)
     }
 
     fun kanaListening(item: StudyItem, pool: List<StudyItem>): ChoiceExercise? {
@@ -101,7 +102,8 @@ class ExerciseGenerator(
         items.mapNotNullTo(out) { wordRecognition(it, pool) }
         items.shuffled(random).take(4).mapNotNullTo(out) { wordListening(it, pool) }
         items.shuffled(random).take(3).mapNotNullTo(out) { wordReverse(it, pool) }
-        items.shuffled(random).take(4).mapNotNullTo(out) { wordInput(it) }
+        // Ввод — только для коротких слов; длинные фразы тренируем выбором и на слух.
+        items.filter { it.reading.replace(" ", "").length <= 8 }.shuffled(random).take(4).mapNotNullTo(out) { wordInput(it) }
         return out
     }
 

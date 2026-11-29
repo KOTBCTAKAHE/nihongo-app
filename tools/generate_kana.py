@@ -74,6 +74,14 @@ def ex(ja, ru, furigana=""):
     return {"ja": ja, "furigana": furigana or ja, "ru": ru}
 
 
+MNEMONICS = {}
+for _line in open(os.path.join(os.path.dirname(__file__), "data", "kana_mnemonics.txt"), encoding="utf-8"):
+    _line = _line.strip()
+    if _line and not _line.startswith("#"):
+        _k, _v = _line.split("|", 1)
+        MNEMONICS[_k] = _v
+
+
 def make_items(prefix, rows, katakana=False):
     out = []
     for t in rows:
@@ -81,7 +89,10 @@ def make_items(prefix, rows, katakana=False):
         alt = t[2] if len(t) > 2 else None
         if katakana and not any("゠" <= c <= "ヿ" for c in kana):
             kana = to_kata(kana)
-        out.append(item(prefix, kana, romaji, alt))
+        it = item(prefix, kana, romaji, alt)
+        if kana in MNEMONICS:
+            it.setdefault("extra", {})["note"] = MNEMONICS[kana]
+        out.append(it)
     return out
 
 
@@ -161,11 +172,20 @@ def hiragana_stage():
     units = []
     lessons = []
     all_basic = []
+    chunk_ids = []
     for i, (row, title, expl, exs) in enumerate(HIRA_LESSONS, start=1):
         items = make_items("h", GOJUON[row])
         items[0]["examples"] = exs
         all_basic += [it["id"] for it in items]
+        chunk_ids += [it["id"] for it in items]
         lessons.append({"id": f"hira_{i:02d}", "title": title, "explanation": expl, "items": items})
+        # Промежуточное повторение после каждых трёх рядов — чтобы старые знаки не забывались
+        if i % 3 == 0 and i < len(HIRA_LESSONS):
+            lessons.append({
+                "id": f"hira_rv{i // 3}", "title": f"Повторение: {len(all_basic)} знаков", "kind": "REVIEW",
+                "explanation": "Смешанное повторение всего, что вы уже прошли. Новых знаков нет — только закрепление.",
+                "reviewOf": list(all_basic),
+            })
     lessons.append({
         "id": "hira_10", "title": "Повторение: базовая хирагана", "kind": "REVIEW",
         "explanation": "Закрепим все 46 знаков: узнавание, ввод и аудирование вперемешку.",
@@ -288,6 +308,12 @@ def katakana_stage():
         items[0]["examples"] = KATA_EXAMPLES[row]
         basic += [it["id"] for it in items]
         lessons.append({"id": f"kata_{n:02d}", "title": KATA_TITLES[row], "explanation": KATA_EXPL[row], "items": items})
+        if n % 3 == 0 and n < 9:
+            lessons.append({
+                "id": f"kata_rv{n // 3}", "title": f"Повторение: {len(basic)} знаков", "kind": "REVIEW",
+                "explanation": "Смешанное повторение пройденной катаканы. Новых знаков нет — только закрепление.",
+                "reviewOf": list(basic),
+            })
         n += 1
     lessons.append({"id": f"kata_{n:02d}", "title": "Повторение: базовая катакана", "kind": "REVIEW",
                     "explanation": "Все 46 знаков катаканы вперемешку.", "reviewOf": basic})
@@ -382,14 +408,12 @@ def main():
     files = {
         "hiragana.json": hiragana_stage(),
         "katakana.json": katakana_stage(),
-        "n5.json": skeleton("N5", "n5", N5_PLAN, "Пробный тест JLPT N5"),
-        "n4.json": skeleton("N4", "n4", N4_PLAN, "Пробный тест JLPT N4"),
     }
     for name, data in files.items():
         with open(os.path.join(OUT, name), "w", encoding="utf-8") as f:
             json.dump(data, f, ensure_ascii=False, indent=1)
     with open(os.path.join(OUT, "index.json"), "w", encoding="utf-8") as f:
-        json.dump({"version": 1, "stages": list(files.keys())}, f, ensure_ascii=False, indent=1)
+        json.dump({"version": 3, "stages": ["hiragana.json", "katakana.json", "travel.json", "n5.json", "n4.json"]}, f, ensure_ascii=False, indent=1)
 
     # Самопроверка уникальности id
     ids = []

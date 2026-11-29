@@ -1,8 +1,9 @@
 {
- "version": 2,
+ "version": 3,
  "stages": [
   "hiragana.json",
   "katakana.json",
+  "travel.json",
   "n5.json",
   "n4.json"
  ]

@@ -85,7 +85,7 @@ private sealed interface PathRow {
 }
 
 @Composable
-fun PathScreen(onOpenLesson: (String) -> Unit, viewModel: PathViewModel = hiltViewModel()) {
+fun PathScreen(onOpenLesson: (String) -> Unit, onOpenReview: () -> Unit = {}, viewModel: PathViewModel = hiltViewModel()) {
     val units by viewModel.units.collectAsStateWithLifecycle()
     val rows = remember(units) { buildRows(units.orEmpty()) }
     val listState = rememberLazyListState()
@@ -93,7 +93,7 @@ fun PathScreen(onOpenLesson: (String) -> Unit, viewModel: PathViewModel = hiltVi
 
     LaunchedEffect(rows) {
         if (!scrolled && rows.isNotEmpty()) {
-            val idx = rows.indexOfFirst { it is PathRow.Node && it.lesson.state == LessonState.AVAILABLE }
+            val idx = rows.indexOfFirst { it is PathRow.Node && it.lesson.state in setOf(LessonState.AVAILABLE, LessonState.NEEDS_REVIEW, LessonState.TOMORROW) }
             if (idx > 2) listState.scrollToItem(idx - 2)
             scrolled = true
         }
@@ -105,7 +105,7 @@ fun PathScreen(onOpenLesson: (String) -> Unit, viewModel: PathViewModel = hiltVi
                 when (row) {
                     is PathRow.StageHeader -> StageHeader(row)
                     is PathRow.UnitBanner -> UnitBanner(row)
-                    is PathRow.Node -> LessonNode(row, onOpenLesson)
+                    is PathRow.Node -> LessonNode(row, onOpenLesson, onOpenReview)
                 }
             }
         }
@@ -131,6 +131,7 @@ private fun stageColor(stage: Stage): Color = when (stage) {
     Stage.KATAKANA -> com.nihongo.app.ui.theme.Palette.Purple
     Stage.N5 -> com.nihongo.app.ui.theme.Palette.Green
     Stage.N4 -> com.nihongo.app.ui.theme.Palette.Sky
+    Stage.TRAVEL -> com.nihongo.app.ui.theme.Palette.Pink
 }
 
 private data class Region(val emoji: String, val place: String, val jp: String, val scenery: String)
@@ -139,6 +140,7 @@ private fun regionOf(stage: Stage) = when (stage) {
     Stage.HIRAGANA -> Region("🏡", "Деревня Хирагана", "ひらがな村", "🌾 🐓 🌸 🏡 🌳")
     Stage.KATAKANA -> Region("⛵", "Порт Катакана", "カタカナ港", "⚓ 🐟 ⛵ 🌊 🦀")
     Stage.N5 -> Region("⛩️", "Киото · JLPT N5", "京都", "⛩️ 🍵 🦌 🏯 🍁")
+    Stage.TRAVEL -> Region("🧳", "В поездку", "旅行", "✈️ 🏨 🚃 🍜 🛍️")
     Stage.N4 -> Region("🗼", "Токио · JLPT N4", "東京", "🗼 🚅 🍣 🌃 🎌")
 }
 
@@ -210,7 +212,7 @@ private fun nodeGlyph(l: LessonWithState): String {
 }
 
 @Composable
-private fun LessonNode(row: PathRow.Node, onOpen: (String) -> Unit) {
+private fun LessonNode(row: PathRow.Node, onOpen: (String) -> Unit, onOpenReview: () -> Unit) {
     val l = row.lesson
     val c = stageColor(row.stage)
     val state = l.state
@@ -225,17 +227,27 @@ private fun LessonNode(row: PathRow.Node, onOpen: (String) -> Unit) {
         LessonState.COMPLETED -> com.nihongo.app.ui.theme.Palette.GoldDark
         LessonState.AVAILABLE -> androidx.compose.ui.graphics.lerp(c, Color.Black, 0.25f)
         LessonState.LOCKED -> MaterialTheme.colorScheme.outlineVariant
+        LessonState.NEEDS_REVIEW -> com.nihongo.app.ui.theme.Palette.SkyDark
+        LessonState.TOMORROW -> com.nihongo.app.ui.theme.Palette.PurpleDark
     }
     val bg = when (state) {
         LessonState.COMPLETED -> Brush.linearGradient(listOf(com.nihongo.app.ui.theme.Palette.Gold, com.nihongo.app.ui.theme.Palette.Gold))
         LessonState.AVAILABLE -> Brush.linearGradient(listOf(c, c.copy(alpha = 0.8f)))
         LessonState.LOCKED -> Brush.linearGradient(listOf(locked, locked))
+        LessonState.NEEDS_REVIEW -> Brush.linearGradient(listOf(com.nihongo.app.ui.theme.Palette.Sky, com.nihongo.app.ui.theme.Palette.Sky))
+        LessonState.TOMORROW -> Brush.linearGradient(listOf(com.nihongo.app.ui.theme.Palette.Purple.copy(alpha = 0.6f), com.nihongo.app.ui.theme.Palette.Purple.copy(alpha = 0.6f)))
     }
     Column(Modifier.fillMaxWidth().padding(vertical = 6.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         Column(Modifier.offset(x = shift), horizontalAlignment = Alignment.CenterHorizontally) {
-            if (state == LessonState.AVAILABLE) {
-                Box(Modifier.clip(RoundedCornerShape(10.dp)).background(c).padding(horizontal = 10.dp, vertical = 4.dp)) {
-                    Text("НАЧАТЬ", color = Color.White, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold)
+            val badge = when (state) {
+                LessonState.AVAILABLE -> "НАЧАТЬ" to c
+                LessonState.NEEDS_REVIEW -> "СНАЧАЛА ПОВТОРИТЬ 🧠" to com.nihongo.app.ui.theme.Palette.Sky
+                LessonState.TOMORROW -> "ЗАВТРА 🌙" to com.nihongo.app.ui.theme.Palette.Purple
+                else -> null
+            }
+            badge?.let { (t, bc) ->
+                Box(Modifier.clip(RoundedCornerShape(10.dp)).background(bc).padding(horizontal = 10.dp, vertical = 4.dp)) {
+                    Text(t, color = Color.White, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold)
                 }
             }
             Box(
@@ -249,11 +261,18 @@ private fun LessonNode(row: PathRow.Node, onOpen: (String) -> Unit) {
                     .clip(CircleShape)
                     .background(bg)
                     .border(3.dp, Color.White.copy(alpha = 0.35f), CircleShape)
-                    .clickable(enabled = state != LessonState.LOCKED) { onOpen(l.lesson.id) },
+                    .clickable(enabled = state != LessonState.LOCKED && state != LessonState.TOMORROW) {
+                        if (state == LessonState.NEEDS_REVIEW) onOpenReview() else onOpen(l.lesson.id)
+                    },
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
-                    if (state == LessonState.LOCKED) "🔒" else nodeGlyph(l),
+                    when (state) {
+                        LessonState.LOCKED -> "🔒"
+                        LessonState.TOMORROW -> "🌙"
+                        LessonState.NEEDS_REVIEW -> "🧠"
+                        else -> nodeGlyph(l)
+                    },
                     fontFamily = NotoSansJp,
                     fontSize = 28.sp,
                     color = if (state == LessonState.LOCKED) MaterialTheme.colorScheme.outline else Color.White,

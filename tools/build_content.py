@@ -21,7 +21,7 @@ import sys
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 DATA = os.path.join(ROOT, "tools", "data")
 OUT = os.path.join(ROOT, "app", "src", "main", "assets", "content")
-CONTENT_VERSION = 2
+CONTENT_VERSION = 3
 
 TOPICS = {
     "ex": "выражения", "ppl": "люди и семья", "q": "указательные и вопросы", "num": "числа и счёт",
@@ -424,8 +424,77 @@ def build_strokes(kvg_dir, chars):
     return out
 
 
+def build_travel():
+    """Блок «В поездку»: практические фразы и надписи, диалоги для чтения."""
+    text = open(os.path.join(DATA, "travel.txt"), encoding="utf-8").read()
+    body, _, reads = text.partition("\n===\n")
+    units, cur = [], None
+    for line in body.splitlines():
+        line = line.strip()
+        if not line or (line.startswith("#") and not line.startswith("# UNIT")):
+            continue
+        if line.startswith("# UNIT"):
+            t, _, d = line[6:].strip().partition("|")
+            cur = {"title": t.strip(), "description": d.strip(), "items": [], "reads": []}
+            units.append(cur)
+        elif line.startswith("READ "):
+            cur["reads"].append(line[5:].strip())
+        else:
+            ja, rd, ru = [x.strip() for x in line.split("|")]
+            cur["items"].append((ja, rd, ru))
+    texts = {}
+    tcur = None
+    for line in reads.splitlines():
+        if not line.strip():
+            continue
+        if line.startswith("## "):
+            rid, _lvl, title = [x.strip() for x in line[3:].split("|")]
+            tcur = {"id": rid, "title": title, "lines": [], "questions": []}
+            texts[rid] = tcur
+        elif line.startswith("? "):
+            parts = [x.strip() for x in line[2:].split("|")]
+            tcur["questions"].append({"q": parts[0], "options": parts[1:], "answer": 0})
+        else:
+            tcur["lines"].append(markup(line.strip()))
+    out_units = []
+    n = 0
+    for ui, u in enumerate(units, start=1):
+        lessons = []
+        sign_unit = "Надписи" in u["title"]
+        for li, part in enumerate(chunk(u["items"], 7), start=1):
+            items = []
+            for ja, rd, ru in part:
+                n += 1
+                items.append({
+                    "id": f"tr_{n:03d}", "type": "WORD", "japanese": ja.replace("～", "…"),
+                    "reading": rd, "romaji": to_romaji(rd.replace(" ", "")), "meaning": ru,
+                    "extra": {"topic": "travel", "note": "Надпись" if sign_unit else "Фраза для поездки"},
+                })
+            lessons.append({
+                "id": f"tr_u{ui:02d}_{li}",
+                "title": u["title"] + (f" ({li})" if len(u["items"]) > 7 else ""),
+                "explanation": (
+                    "Эти надписи вы увидите на вокзалах, в магазинах и кафе. Запомните их по форме — читать каждый кандзи не обязательно."
+                    if sign_unit else
+                    f"{u['description']}. Слушайте фразы целиком и повторяйте вслух — в поездке важно узнавать их на слух."
+                ),
+                "items": items,
+            })
+        for rid in u["reads"]:
+            r = texts[rid]
+            lessons.append({"id": f"tr_r_{rid}", "title": f"Диалог: {r['title']}", "kind": "READING",
+                            "explanation": "Прочитайте диалог и ответьте на вопросы. Нажмите 🔊, чтобы послушать.",
+                            "reading": {"title": r["title"], "text": "\n".join(r["lines"]), "questions": r["questions"]}})
+        out_units.append({"id": f"tr_u{ui:02d}", "title": u["title"], "description": u["description"], "lessons": lessons})
+    return {"stage": "TRAVEL", "units": out_units}, n
+
+
 def main():
     kvg_dir = sys.argv[1] if len(sys.argv) > 1 else None
+    travel, tn = build_travel()
+    with open(os.path.join(OUT, "travel.json"), "w", encoding="utf-8") as f:
+        json.dump(travel, f, ensure_ascii=False, separators=(",", ":"))
+    print("TRAVEL:", tn, "фраз,", sum(len(u["lessons"]) for u in travel["units"]), "уроков")
     kanji = load_kanji()
     n5, w5, s5 = build_level("n5", kanji["N5"], [])
     n4, w4, s4 = build_level("n4", kanji["N4"], w5)
@@ -435,6 +504,7 @@ def main():
     idx_path = os.path.join(OUT, "index.json")
     idx = json.load(open(idx_path, encoding="utf-8"))
     idx["version"] = CONTENT_VERSION
+    idx["stages"] = ["hiragana.json", "katakana.json", "travel.json", "n5.json", "n4.json"]
     json.dump(idx, open(idx_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print("N5:", s5)
     print("N4:", s4)

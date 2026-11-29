@@ -120,7 +120,7 @@ fun ReviewScreen(onBack: () -> Unit, viewModel: ReviewViewModel = hiltViewModel(
         when {
             state.loading -> CircularProgressIndicator(modifier.padding(32.dp))
             entry == null -> ComingSoon(
-                kanji = "完了",
+                kanji = if (state.done > 0) "🎉" else "😴",
                 title = if (state.done > 0) "Повторение завершено!" else "Сейчас повторять нечего",
                 text = if (state.done > 0) "Карточек: ${state.done}, из них «Не помню»: ${state.again}. Возвращайтесь завтра!"
                 else "Пройдите новый урок — его слова появятся здесь.",
@@ -154,7 +154,8 @@ fun ReviewScreen(onBack: () -> Unit, viewModel: ReviewViewModel = hiltViewModel(
                         }
                     }
                     if (!state.revealed) {
-                        Button(onClick = viewModel::reveal, modifier = Modifier.fillMaxWidth()) { Text("Показать ответ") }
+                        com.nihongo.app.ui.components.MascotSays("Вспомни ответ, а потом открой карточку!", com.nihongo.app.ui.components.Mood.THINK, mascotSize = 56.dp)
+                        com.nihongo.app.ui.components.GameButton("Показать ответ", onClick = viewModel::reveal, modifier = Modifier.fillMaxWidth(), colors = com.nihongo.app.ui.components.GameColorSets.Sky)
                     } else {
                         SectionCard {
                             if (item.reading.isNotBlank() && item.reading != item.japanese) Text(item.reading, style = JpText.title(), color = MaterialTheme.colorScheme.secondary)
@@ -182,22 +183,21 @@ fun ReviewScreen(onBack: () -> Unit, viewModel: ReviewViewModel = hiltViewModel(
 private fun RatingButtons(intervals: Map<Rating, Long>, onRate: (Rating) -> Unit) {
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         Rating.entries.forEach { r ->
-            val color: Color = when (r) {
-                Rating.AGAIN -> MaterialTheme.colorScheme.error
-                Rating.HARD -> MaterialTheme.colorScheme.secondary
-                Rating.GOOD -> MaterialTheme.colorScheme.primary
-                Rating.EASY -> MaterialTheme.colorScheme.tertiary
+            val colors = when (r) {
+                Rating.AGAIN -> com.nihongo.app.ui.components.GameColorSets.Red
+                Rating.HARD -> com.nihongo.app.ui.components.GameColorSets.Orange
+                Rating.GOOD -> com.nihongo.app.ui.components.GameColorSets.Green
+                Rating.EASY -> com.nihongo.app.ui.components.GameColorSets.Sky
             }
-            Button(
-                onClick = { onRate(r) },
-                modifier = Modifier.weight(1f),
-                colors = ButtonDefaults.buttonColors(containerColor = color),
-                contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 4.dp, vertical = 8.dp),
-            ) {
-                Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text(r.titleRu, style = MaterialTheme.typography.labelMedium, maxLines = 1)
-                    intervals[r]?.let { Text(formatInterval(it), style = MaterialTheme.typography.labelSmall) }
-                }
+            Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
+                com.nihongo.app.ui.components.GameButton(
+                    when (r) { Rating.AGAIN -> "😵"; Rating.HARD -> "😬"; Rating.GOOD -> "🙂"; Rating.EASY -> "😎" },
+                    onClick = { onRate(r) },
+                    modifier = Modifier.fillMaxWidth(),
+                    colors = colors,
+                )
+                Text(r.titleRu, style = MaterialTheme.typography.labelMedium, maxLines = 1)
+                intervals[r]?.let { Text(formatInterval(it), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
             }
         }
     }

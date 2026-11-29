@@ -63,11 +63,16 @@ fun OnboardingScreen(onFinish: (goalMinutes: Int) -> Unit) {
                 if (p < pages.size) {
                     val pg = pages[p]
                     Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(20.dp)) {
-                        Box(
-                            Modifier.size(160.dp).clip(CircleShape)
-                                .background(Brush.linearGradient(listOf(MaterialTheme.colorScheme.primaryContainer, MaterialTheme.colorScheme.secondaryContainer))),
-                            contentAlignment = Alignment.Center,
-                        ) { Text(pg.big, style = JpText.headline(), fontSize = if (pg.big.length > 2) 40.sp else 64.sp) }
+                        if (p == 0) {
+                            com.nihongo.app.ui.components.Mascot(com.nihongo.app.ui.components.Mood.CHEER, size = 150.dp)
+                            Text("Привет! Я Онигири-кун 🍙", style = MaterialTheme.typography.titleMedium)
+                        } else {
+                            Box(
+                                Modifier.size(160.dp).clip(CircleShape)
+                                    .background(Brush.linearGradient(listOf(MaterialTheme.colorScheme.primaryContainer, MaterialTheme.colorScheme.tertiaryContainer))),
+                                contentAlignment = Alignment.Center,
+                            ) { Text(pg.big, style = JpText.headline(), fontSize = if (pg.big.length > 2) 40.sp else 64.sp) }
+                        }
                         Text(pg.title, style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
                         Text(pg.text, style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center)
                         if (p == 0) TextButton(onClick = { tts?.speak("にほんご") }) { Text("▶ Послушать: «нихонго»") }
@@ -97,12 +102,10 @@ fun OnboardingScreen(onFinish: (goalMinutes: Int) -> Unit) {
                 )
             }
         }
-        Button(
-            onClick = {
-                if (!last) page++ else onFinish(goal)
-            },
-            modifier = Modifier.fillMaxWidth().height(56.dp),
-            shape = RoundedCornerShape(16.dp),
-        ) { Text(if (last) "Начать учиться!" else "Далее", style = MaterialTheme.typography.titleMedium) }
+        com.nihongo.app.ui.components.GameButton(
+            if (last) "Начать учиться!" else "Далее",
+            onClick = { if (!last) page++ else onFinish(goal) },
+            modifier = Modifier.fillMaxWidth(),
+        )
     }
 }

@@ -36,6 +36,7 @@ class DataStoreSettingsRepository @Inject constructor(
         val JP_SCALE = floatPreferencesKey("jp_font_scale")
         val ONBOARDED = booleanPreferencesKey("onboarded")
         val AUDIO_SPEED = floatPreferencesKey("audio_speed")
+        val SYS_VOICE = booleanPreferencesKey("system_voice_fallback")
         val SEEN = stringSetPreferencesKey("seen_achievements")
     }
 
@@ -53,6 +54,7 @@ class DataStoreSettingsRepository @Inject constructor(
             reminderMinute = p[Keys.REMINDER_MINUTE] ?: d.reminderMinute,
             japaneseFontScale = p[Keys.JP_SCALE] ?: d.japaneseFontScale,
             audioSpeed = p[Keys.AUDIO_SPEED] ?: d.audioSpeed,
+            systemVoiceFallback = p[Keys.SYS_VOICE] ?: d.systemVoiceFallback,
         )
     }
 
@@ -81,6 +83,10 @@ class DataStoreSettingsRepository @Inject constructor(
 
     override suspend fun setAudioSpeed(speed: Float) {
         dataStore.edit { it[Keys.AUDIO_SPEED] = speed.coerceIn(0.5f, 1.5f) }
+    }
+
+    override suspend fun setSystemVoiceFallback(enabled: Boolean) {
+        dataStore.edit { it[Keys.SYS_VOICE] = enabled }
     }
 
     override val onboarded: Flow<Boolean> = dataStore.data.map { it[Keys.ONBOARDED] ?: false }

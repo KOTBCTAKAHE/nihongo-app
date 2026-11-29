@@ -35,9 +35,27 @@ class Speaker @Inject constructor(
 ) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     @Volatile private var speed: Float = 1.0f
+    @Volatile private var systemFallback: Boolean = false
+    @Volatile private var generation = 0L
 
     init {
-        scope.launch { settings.settings.collect { speed = it.audioSpeed } }
+        scope.launch {
+            settings.settings.collect {
+                speed = it.audioSpeed
+                systemFallback = it.systemVoiceFallback
+            }
+        }
+    }
+
+    /** Останавливает текущее воспроизведение (при смене упражнения, новой фразе). */
+    fun stop() {
+        generation++
+        synchronized(this) {
+            runCatching { player?.stop() }
+            runCatching { player?.release() }
+            player = null
+        }
+        tts.stop()
     }
     @Volatile private var available: Set<String>? = null
     private var player: MediaPlayer? = null
@@ -54,16 +72,26 @@ class Speaker @Inject constructor(
 
     fun speak(text: String, slow: Boolean = false) {
         if (text.isBlank()) return
+        val gen = ++generation
+        tts.stop()
         scope.launch {
             val key = AudioKey.of(text)
-            if (key in index()) play(key, slow) else tts.speak(text, slow, speed)
+            if (gen != generation) return@launch // уже запрошена другая фраза
+            when {
+                key in index() -> play(key, slow, gen)
+                systemFallback -> tts.speak(text, slow, speed)
+                else -> Log.i("Speaker", "нет записи для: $text")
+            }
         }
     }
 
     @Synchronized
-    private fun play(key: String, slow: Boolean) {
+    private fun play(key: String, slow: Boolean, gen: Long) {
+        if (gen != generation) return
         runCatching {
+            runCatching { player?.stop() }
             player?.release()
+            player = null
             val afd = context.assets.openFd("audio/$key.ogg")
             val mp = MediaPlayer()
             mp.setAudioAttributes(

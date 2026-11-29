@@ -10,6 +10,6 @@
         android:pathData="M36,32h36a4,4 0,0 1,4 4v36a4,4 0,0 1,-4 4h-36a4,4 0,0 1,-4 -4v-36a4,4 0,0 1,4 -4z" />
     <!-- Солнце -->
     <path
-        android:fillColor="#FFD9480F"
+        android:fillColor="#FFFF9600"
         android:pathData="M54,54m-11,0a11,11 0,1 1,22 0a11,11 0,1 1,-22 0" />
 </vector>

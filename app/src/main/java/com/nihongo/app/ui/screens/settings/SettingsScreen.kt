@@ -108,6 +108,7 @@ class SettingsViewModel @Inject constructor(
     fun setGoal(t: GoalType, v: Int) = io { repo.setGoal(t, v) }
     fun setJpScale(s: Float) = io { repo.setJapaneseFontScale(s) }
     fun setAudioSpeed(s: Float) = io { repo.setAudioSpeed(s) }
+    fun setSystemVoice(v: Boolean) = io { repo.setSystemVoiceFallback(v) }
 
     private fun io(block: suspend () -> Unit) {
         viewModelScope.launch { block() }
@@ -170,6 +171,7 @@ fun SettingsScreen(onOpenAbout: () -> Unit, viewModel: SettingsViewModel = hiltV
                     com.nihongo.app.ui.components.SpeakButton("こんにちは")
                     Text("Проверить: «こんにちは»", style = JpText.body())
                 }
+                SwitchRow("Системный голос, если нет записи", s.systemVoiceFallback, viewModel::setSystemVoice)
                 TextButton(onClick = {
                     runCatching {
                         context.startActivity(

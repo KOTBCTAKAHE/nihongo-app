@@ -20,6 +20,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
@@ -39,7 +40,16 @@ import com.nihongo.app.domain.exercise.Exercise
 import com.nihongo.app.domain.exercise.ExerciseKind
 import com.nihongo.app.domain.exercise.InputExercise
 import com.nihongo.app.domain.exercise.WritingExercise
+import androidx.compose.foundation.background
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
 import com.nihongo.app.ui.components.FuriganaText
+import com.nihongo.app.ui.components.GameButton
+import com.nihongo.app.ui.components.GameColorSets
+import com.nihongo.app.ui.components.GameOption
+import com.nihongo.app.ui.components.Mascot
+import com.nihongo.app.ui.components.Mood
+import com.nihongo.app.ui.components.OptionState
 import com.nihongo.app.ui.components.JapaneseInput
 import com.nihongo.app.ui.components.LocalTts
 import com.nihongo.app.ui.components.SpeakButton
@@ -62,6 +72,7 @@ fun ExerciseHost(
     var feedback by remember { mutableStateOf("") }
     val tts = LocalTts.current
     val haptic = LocalHapticFeedback.current
+    DisposableEffect(Unit) { onDispose { tts?.stop() } }
     LaunchedEffect(result) {
         result?.let { haptic.performHapticFeedback(if (it) HapticFeedbackType.TextHandleMove else HapticFeedbackType.LongPress) }
     }
@@ -131,14 +142,14 @@ private fun ChoiceBody(ex: ChoiceExercise, showRomaji: Boolean, result: Boolean?
         }
     }
     if (ex.hidePrompt) {
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(20.dp, Alignment.CenterHorizontally), verticalAlignment = Alignment.CenterVertically) {
             ex.audio?.let {
-                SpeakButton(it)
-                SpeakButton(it, slow = true)
+                SpeakButton(it, size = 96.dp)
+                SpeakButton(it, slow = true, size = 64.dp)
             }
         }
         Text(
-            "Нажмите ▶, чтобы прослушать ещё раз (вторая кнопка — медленно).",
+            "🔊 — прослушать ещё раз, 🐢 — медленно.",
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -157,22 +168,21 @@ private fun ChoiceBody(ex: ChoiceExercise, showRomaji: Boolean, result: Boolean?
             }
         }
     }
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         ex.options.forEachIndexed { i, opt ->
-            val colors = when {
-                result == null -> ButtonDefaults.outlinedButtonColors()
-                i == ex.correctIndex -> ButtonDefaults.outlinedButtonColors(containerColor = MaterialTheme.colorScheme.tertiaryContainer)
-                i == picked -> ButtonDefaults.outlinedButtonColors(containerColor = MaterialTheme.colorScheme.errorContainer)
-                else -> ButtonDefaults.outlinedButtonColors()
+            val st = when {
+                result == null -> if (picked == i) OptionState.SELECTED else OptionState.IDLE
+                i == ex.correctIndex -> OptionState.CORRECT
+                i == picked -> OptionState.WRONG
+                else -> OptionState.DIMMED
             }
-            OutlinedButton(
+            GameOption(
+                state = st,
                 onClick = { if (result == null) { picked = i; onPick(i) } },
-                modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
-                colors = colors,
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+                modifier = Modifier.fillMaxWidth(),
             ) {
-                if (ex.japaneseOptions) FuriganaText(opt, style = JpText.title(), color = MaterialTheme.colorScheme.onSurface)
-                else Text(opt, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface)
+                if (ex.japaneseOptions) FuriganaText(opt, style = JpText.title(), color = MaterialTheme.colorScheme.onSurface, center = true)
+                else Text(opt, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface)
             }
         }
     }
@@ -193,7 +203,7 @@ private fun InputBody(ex: InputExercise, result: Boolean?, onCheck: (String) -> 
         onSubmit = { if (result == null && text.isNotBlank()) onCheck(text) },
     )
     if (result == null) {
-        Button(onClick = { onCheck(text) }, enabled = text.isNotBlank(), modifier = Modifier.fillMaxWidth()) { Text("Проверить") }
+        GameButton("Проверить", onClick = { onCheck(text) }, enabled = text.isNotBlank(), modifier = Modifier.fillMaxWidth())
     }
 }
 
@@ -218,45 +228,54 @@ private fun AssemblyBody(ex: AssemblyExercise, result: Boolean?, onCheck: (List<
     ) {
         FlowRow(Modifier.padding(12.dp), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             chosen.forEach { idx ->
-                Button(onClick = { if (result == null) chosen.remove(idx) }) {
-                    FuriganaText(ex.chunks[idx], style = JpText.body(), color = MaterialTheme.colorScheme.onPrimary)
+                GameOption(OptionState.SELECTED, onClick = { if (result == null) chosen.remove(idx) }) {
+                    FuriganaText(ex.chunks[idx], style = JpText.body(), color = MaterialTheme.colorScheme.onSurface)
                 }
             }
         }
     }
     FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         ex.shuffled.filter { it !in chosen }.forEach { idx ->
-            OutlinedButton(onClick = { if (result == null) chosen.add(idx) }) {
+            GameOption(OptionState.IDLE, onClick = { if (result == null) chosen.add(idx) }) {
                 FuriganaText(ex.chunks[idx], style = JpText.body(), color = MaterialTheme.colorScheme.onSurface)
             }
         }
     }
     if (result == null) {
-        Button(
+        GameButton(
+            "Проверить",
             onClick = { onCheck(chosen.toList()) },
             enabled = chosen.size == ex.chunks.size,
             modifier = Modifier.fillMaxWidth(),
-        ) { Text("Проверить") }
+        )
     }
 }
 
 @Composable
 fun FeedbackBar(correct: Boolean, text: String, onContinue: () -> Unit) {
-    val bg: Color = if (correct) MaterialTheme.colorScheme.tertiaryContainer else MaterialTheme.colorScheme.errorContainer
-    val fg: Color = if (correct) MaterialTheme.colorScheme.onTertiaryContainer else MaterialTheme.colorScheme.onErrorContainer
-    Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = bg)) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            val praise = remember { listOf("Верно! 👍", "Отлично! ✨", "すごい！ 🎉", "Так держать! 💪", "Правильно! ⭐").random() }
-            Text(
-                if (correct) praise else "Не совсем 🙈",
-                style = MaterialTheme.typography.titleLarge, color = fg,
-            )
-            if (text.isNotBlank()) Text(text, style = JpText.body(), color = fg)
-            Button(
-                onClick = onContinue,
-                modifier = Modifier.fillMaxWidth().height(52.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = if (correct) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.error),
-            ) { Text(if (correct) "Дальше" else "Понятно, дальше", style = MaterialTheme.typography.titleMedium) }
+    val bg: Color = if (correct) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.errorContainer
+    val fg: Color = if (correct) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onErrorContainer
+    val praise = remember { listOf("Верно!", "Отлично!", "すごい！", "Так держать!", "Правильно!", "Супер!").random() }
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(24.dp))
+            .background(bg)
+            .padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Mascot(if (correct) Mood.CHEER else Mood.SAD, size = 56.dp)
+            Column(Modifier.weight(1f)) {
+                Text(if (correct) praise else "Не совсем…", style = MaterialTheme.typography.titleLarge, color = fg)
+                if (text.isNotBlank()) Text(text, style = JpText.body(), color = fg)
+            }
         }
+        GameButton(
+            if (correct) "Дальше" else "Понятно",
+            onClick = onContinue,
+            modifier = Modifier.fillMaxWidth(),
+            colors = if (correct) GameColorSets.Green else GameColorSets.Red,
+        )
     }
 }

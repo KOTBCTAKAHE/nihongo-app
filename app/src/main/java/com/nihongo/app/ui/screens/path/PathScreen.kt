@@ -34,6 +34,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -126,10 +127,10 @@ private fun buildRows(units: List<CourseUnit>): List<PathRow> {
 
 @Composable
 private fun stageColor(stage: Stage): Color = when (stage) {
-    Stage.HIRAGANA -> MaterialTheme.colorScheme.secondary
-    Stage.KATAKANA -> Color(0xFF8E44AD)
-    Stage.N5 -> MaterialTheme.colorScheme.primary
-    Stage.N4 -> MaterialTheme.colorScheme.tertiary
+    Stage.HIRAGANA -> com.nihongo.app.ui.theme.Palette.Orange
+    Stage.KATAKANA -> com.nihongo.app.ui.theme.Palette.Purple
+    Stage.N5 -> com.nihongo.app.ui.theme.Palette.Green
+    Stage.N4 -> com.nihongo.app.ui.theme.Palette.Sky
 }
 
 @Composable
@@ -197,8 +198,13 @@ private fun LessonNode(row: PathRow.Node, onOpen: (String) -> Unit) {
         infiniteRepeatable(tween(800), RepeatMode.Reverse), label = "s",
     )
     val locked = MaterialTheme.colorScheme.surfaceVariant
+    val edgeColor = when (state) {
+        LessonState.COMPLETED -> com.nihongo.app.ui.theme.Palette.GoldDark
+        LessonState.AVAILABLE -> androidx.compose.ui.graphics.lerp(c, Color.Black, 0.25f)
+        LessonState.LOCKED -> MaterialTheme.colorScheme.outlineVariant
+    }
     val bg = when (state) {
-        LessonState.COMPLETED -> Brush.linearGradient(listOf(Gold, Color(0xFFFF9F1C)))
+        LessonState.COMPLETED -> Brush.linearGradient(listOf(com.nihongo.app.ui.theme.Palette.Gold, com.nihongo.app.ui.theme.Palette.Gold))
         LessonState.AVAILABLE -> Brush.linearGradient(listOf(c, c.copy(alpha = 0.8f)))
         LessonState.LOCKED -> Brush.linearGradient(listOf(locked, locked))
     }
@@ -214,9 +220,12 @@ private fun LessonNode(row: PathRow.Node, onOpen: (String) -> Unit) {
                     .padding(top = 4.dp)
                     .scale(scale)
                     .size(if (l.lesson.kind == LessonKind.EXAM) 84.dp else 68.dp)
+                    .drawBehind {
+                        drawCircle(edgeColor, radius = size.minDimension / 2, center = androidx.compose.ui.geometry.Offset(center.x, center.y + 6.dp.toPx()))
+                    }
                     .clip(CircleShape)
                     .background(bg)
-                    .border(4.dp, Color.White.copy(alpha = 0.6f), CircleShape)
+                    .border(3.dp, Color.White.copy(alpha = 0.35f), CircleShape)
                     .clickable(enabled = state != LessonState.LOCKED) { onOpen(l.lesson.id) },
                 contentAlignment = Alignment.Center,
             ) {

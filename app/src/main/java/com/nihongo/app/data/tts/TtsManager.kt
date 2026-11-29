@@ -66,6 +66,11 @@ class TtsManager @Inject constructor(
         }.onFailure { Log.w("TtsManager", "speak failed", it) }
     }
 
+    fun stop() {
+        pending = null
+        runCatching { tts?.stop() }
+    }
+
     fun installVoiceIntent(): Intent =
         Intent(TextToSpeech.Engine.ACTION_INSTALL_TTS_DATA).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
 }

@@ -149,6 +149,8 @@ data class UserSettings(
     val japaneseFontScale: Float = 1.15f,
     /** Скорость воспроизведения озвучки (1.0 — как записано). */
     val audioSpeed: Float = 1.0f,
+    /** Использовать системный TTS, если встроенной записи нет (может звучать другим голосом). */
+    val systemVoiceFallback: Boolean = false,
 ) {
     fun showRomajiFor(stage: Stage): Boolean = when (romajiMode) {
         RomajiMode.ALWAYS -> true

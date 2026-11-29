@@ -79,6 +79,8 @@ def collect():
                         texts.add(w["reading"])
                     for e in it.get("examples", []):
                         texts.add(e.get("furigana") or e["ja"])
+    # Фразы из интерфейса (проверка звука, знакомство с приложением)
+    texts |= {"こんにちは", "にほんご"}
     return {t for t in texts if t and t.strip()}
 
 
@@ -134,8 +136,11 @@ def render(text: str, force: bool = False):
     if not s or set(s) <= set("ッっーン。、"):
         return key, "skip"
     plain_len = len(re.sub(r"[。、！？\s]", "", s))
+    # Одиночные слоги каны нейросеть произносит нечётко («に» звучит как «уни»),
+    # поэтому их озвучивает Open JTalk — он точнее на изолированных слогах.
+    syllable = plain_len <= 2 and all("\u3040" <= c <= "\u30ff" for c in s)
     try:
-        res = synth_kokoro(s, plain_len)
+        res = None if syllable else synth_kokoro(s, plain_len)
     except Exception:  # noqa: BLE001
         res = None
     engine = "ok"
@@ -176,7 +181,12 @@ def main():
         unique.setdefault(key_of(t), t)
     print("текстов:", len(texts), "уникальных:", len(unique), "kokoro:", bool(kokoro()))
     stats = {}
+    only_short = "--short" in sys.argv
     for i, t in enumerate(unique.values()):
+        if only_short:
+            r = synth_text(t)
+            if not (len(r) <= 2 and all("\u3040" <= c <= "\u30ff" for c in r)):
+                continue
         _, status = render(t, force)
         st = status.split()[0]
         stats[st] = stats.get(st, 0) + 1

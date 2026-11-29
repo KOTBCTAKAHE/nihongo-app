@@ -1,7 +1,9 @@
 package com.nihongo.app.ui.theme
 
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Shapes
 import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
@@ -13,81 +15,118 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.nihongo.app.R
 import com.nihongo.app.domain.model.ThemeMode
 
-// Палитра: «ай-иро» (японский индиго) + киноварь.
-private val Indigo = Color(0xFF1F3A5F)
-private val IndigoLight = Color(0xFFA9C7F0)
-private val Vermilion = Color(0xFFD9480F)
-private val VermilionLight = Color(0xFFFFB59A)
-private val Paper = Color(0xFFFBF7F2)
-private val Ink = Color(0xFF1B1C1F)
-private val Matcha = Color(0xFF5B7F3A)
+// Игровая палитра: сочные, дружелюбные цвета.
+object Palette {
+    val Green = Color(0xFF2EBD59)
+    val GreenDark = Color(0xFF1E9A45)
+    val Orange = Color(0xFFFF9600)
+    val OrangeDark = Color(0xFFD97E00)
+    val Sky = Color(0xFF1CB0F6)
+    val SkyDark = Color(0xFF1592CF)
+    val Purple = Color(0xFFA46BF5)
+    val PurpleDark = Color(0xFF8250D6)
+    val Red = Color(0xFFFF4B4B)
+    val RedDark = Color(0xFFD93636)
+    val Gold = Color(0xFFFFC800)
+    val GoldDark = Color(0xFFE0A800)
+    val Pink = Color(0xFFFF6FA8)
+}
 
 private val LightColors = lightColorScheme(
-    primary = Indigo,
+    primary = Palette.Green,
     onPrimary = Color.White,
-    primaryContainer = Color(0xFFD4E3FF),
-    onPrimaryContainer = Color(0xFF001C3A),
-    secondary = Vermilion,
+    primaryContainer = Color(0xFFD9F7E2),
+    onPrimaryContainer = Color(0xFF0C3B1B),
+    secondary = Palette.Orange,
     onSecondary = Color.White,
-    secondaryContainer = Color(0xFFFFDBCF),
-    onSecondaryContainer = Color(0xFF3A0B00),
-    tertiary = Matcha,
+    secondaryContainer = Color(0xFFFFEBCC),
+    onSecondaryContainer = Color(0xFF4A2B00),
+    tertiary = Palette.Sky,
     onTertiary = Color.White,
-    tertiaryContainer = Color(0xFFDCEBC8),
-    onTertiaryContainer = Color(0xFF162B05),
-    background = Paper,
-    onBackground = Ink,
-    surface = Paper,
-    onSurface = Ink,
-    surfaceVariant = Color(0xFFECE6DF),
-    onSurfaceVariant = Color(0xFF4A4640),
-    surfaceContainer = Color(0xFFF3EEE7),
-    surfaceContainerHigh = Color(0xFFEDE8E1),
-    surfaceContainerLow = Color(0xFFF7F2EC),
-    outline = Color(0xFF7C766E),
+    tertiaryContainer = Color(0xFFD6F1FF),
+    onTertiaryContainer = Color(0xFF003550),
+    error = Palette.Red,
+    onError = Color.White,
+    errorContainer = Color(0xFFFFE1E1),
+    onErrorContainer = Color(0xFF5C0000),
+    background = Color(0xFFFFFCF5),
+    onBackground = Color(0xFF3C3C3C),
+    surface = Color(0xFFFFFCF5),
+    onSurface = Color(0xFF3C3C3C),
+    surfaceVariant = Color(0xFFEFEAE0),
+    onSurfaceVariant = Color(0xFF6F6A62),
+    surfaceContainerLowest = Color.White,
+    surfaceContainerLow = Color(0xFFFFFFFF),
+    surfaceContainer = Color(0xFFFFFFFF),
+    surfaceContainerHigh = Color(0xFFF6F2EA),
+    surfaceContainerHighest = Color(0xFFEFEAE0),
+    outline = Color(0xFFB5AFA5),
+    outlineVariant = Color(0xFFE7E1D6),
 )
 
 private val DarkColors = darkColorScheme(
-    primary = IndigoLight,
-    onPrimary = Color(0xFF00315E),
-    primaryContainer = Color(0xFF2C4A72),
-    onPrimaryContainer = Color(0xFFD4E3FF),
-    secondary = VermilionLight,
-    onSecondary = Color(0xFF5E1700),
-    secondaryContainer = Color(0xFF842400),
-    onSecondaryContainer = Color(0xFFFFDBCF),
-    tertiary = Color(0xFFB4D19A),
-    onTertiary = Color(0xFF213610),
-    tertiaryContainer = Color(0xFF3A5424),
-    onTertiaryContainer = Color(0xFFDCEBC8),
-    background = Color(0xFF15171C),
-    onBackground = Color(0xFFE4E2E6),
-    surface = Color(0xFF15171C),
-    onSurface = Color(0xFFE4E2E6),
-    surfaceVariant = Color(0xFF2E3036),
-    onSurfaceVariant = Color(0xFFC5C6D0),
-    surfaceContainer = Color(0xFF1E2026),
-    surfaceContainerHigh = Color(0xFF282A30),
-    surfaceContainerLow = Color(0xFF1A1C21),
-    outline = Color(0xFF8F9099),
+    primary = Color(0xFF58D68D),
+    onPrimary = Color(0xFF00391A),
+    primaryContainer = Color(0xFF1D4D30),
+    onPrimaryContainer = Color(0xFFD9F7E2),
+    secondary = Color(0xFFFFB13D),
+    onSecondary = Color(0xFF452B00),
+    secondaryContainer = Color(0xFF5A3A00),
+    onSecondaryContainer = Color(0xFFFFEBCC),
+    tertiary = Color(0xFF5CC8FF),
+    onTertiary = Color(0xFF00344E),
+    tertiaryContainer = Color(0xFF0B4A6B),
+    onTertiaryContainer = Color(0xFFD6F1FF),
+    error = Color(0xFFFF7A7A),
+    onError = Color(0xFF5C0000),
+    errorContainer = Color(0xFF7A1F1F),
+    onErrorContainer = Color(0xFFFFE1E1),
+    background = Color(0xFF131F24),
+    onBackground = Color(0xFFEAF1F4),
+    surface = Color(0xFF131F24),
+    onSurface = Color(0xFFEAF1F4),
+    surfaceVariant = Color(0xFF263840),
+    onSurfaceVariant = Color(0xFFB4C3CA),
+    surfaceContainerLowest = Color(0xFF0F191D),
+    surfaceContainerLow = Color(0xFF18272D),
+    surfaceContainer = Color(0xFF1B2B32),
+    surfaceContainerHigh = Color(0xFF22343C),
+    surfaceContainerHighest = Color(0xFF2A3F48),
+    outline = Color(0xFF5B707A),
+    outlineVariant = Color(0xFF34474F),
 )
 
-val NotoSansJp = FontFamily(
-    Font(R.font.noto_sans_jp_regular, FontWeight.Normal),
-    Font(R.font.noto_sans_jp_bold, FontWeight.Bold),
+/** Японский: округлый M PLUS Rounded 1c. */
+val JpFamily = FontFamily(
+    Font(R.font.jp_rounded_regular, FontWeight.Normal),
+    Font(R.font.jp_rounded_bold, FontWeight.Bold),
+)
+
+/** Старое имя оставлено для совместимости. */
+val NotoSansJp = JpFamily
+
+/** Интерфейс: округлый Nunito (с кириллицей). */
+val UiFamily = FontFamily(
+    Font(R.font.nunito_regular, FontWeight.Normal),
+    Font(R.font.nunito_bold, FontWeight.Bold),
+    Font(R.font.nunito_bold, FontWeight.SemiBold),
+    Font(R.font.nunito_bold, FontWeight.Medium),
+    Font(R.font.nunito_black, FontWeight.ExtraBold),
+    Font(R.font.nunito_black, FontWeight.Black),
 )
 
 /** Масштаб японского текста из настроек. */
 val LocalJapaneseScale = staticCompositionLocalOf { 1.15f }
 
-/** Стили для японского текста: всегда Noto Sans JP, размер учитывает масштаб. */
+/** Стили для японского текста: всегда M PLUS Rounded, размер учитывает масштаб. */
 object JpText {
-    @Composable fun display() = jp(56, FontWeight.Normal)
-    @Composable fun headline() = jp(32, FontWeight.Normal)
+    @Composable fun display() = jp(56, FontWeight.Bold)
+    @Composable fun headline() = jp(32, FontWeight.Bold)
     @Composable fun title() = jp(22, FontWeight.Normal)
     @Composable fun body() = jp(18, FontWeight.Normal)
     @Composable fun small() = jp(14, FontWeight.Normal)
@@ -95,11 +134,38 @@ object JpText {
     @Composable
     private fun jp(size: Int, weight: FontWeight): TextStyle {
         val scale = LocalJapaneseScale.current
-        return TextStyle(fontFamily = NotoSansJp, fontWeight = weight, fontSize = (size * scale).sp, lineHeight = (size * scale * 1.4f).sp)
+        return TextStyle(fontFamily = JpFamily, fontWeight = weight, fontSize = (size * scale).sp, lineHeight = (size * scale * 1.4f).sp)
     }
 }
 
-private val AppTypography = Typography()
+private val AppTypography: Typography = Typography().let { t ->
+    fun TextStyle.ui(w: FontWeight) = copy(fontFamily = UiFamily, fontWeight = w)
+    t.copy(
+        displayLarge = t.displayLarge.ui(FontWeight.Black),
+        displayMedium = t.displayMedium.ui(FontWeight.Black),
+        displaySmall = t.displaySmall.ui(FontWeight.Black),
+        headlineLarge = t.headlineLarge.ui(FontWeight.ExtraBold),
+        headlineMedium = t.headlineMedium.ui(FontWeight.ExtraBold),
+        headlineSmall = t.headlineSmall.ui(FontWeight.ExtraBold),
+        titleLarge = t.titleLarge.ui(FontWeight.ExtraBold),
+        titleMedium = t.titleMedium.ui(FontWeight.Bold),
+        titleSmall = t.titleSmall.ui(FontWeight.Bold),
+        bodyLarge = t.bodyLarge.ui(FontWeight.Normal),
+        bodyMedium = t.bodyMedium.ui(FontWeight.Normal),
+        bodySmall = t.bodySmall.ui(FontWeight.Normal),
+        labelLarge = t.labelLarge.ui(FontWeight.Bold),
+        labelMedium = t.labelMedium.ui(FontWeight.Bold),
+        labelSmall = t.labelSmall.ui(FontWeight.Bold),
+    )
+}
+
+private val AppShapes = Shapes(
+    extraSmall = RoundedCornerShape(10.dp),
+    small = RoundedCornerShape(14.dp),
+    medium = RoundedCornerShape(18.dp),
+    large = RoundedCornerShape(24.dp),
+    extraLarge = RoundedCornerShape(32.dp),
+)
 
 @Composable
 fun NihongoTheme(
@@ -116,6 +182,7 @@ fun NihongoTheme(
         MaterialTheme(
             colorScheme = if (dark) DarkColors else LightColors,
             typography = AppTypography,
+            shapes = AppShapes,
             content = content,
         )
     }

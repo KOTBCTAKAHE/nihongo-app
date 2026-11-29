@@ -20,6 +20,14 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.isSpecified
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.size
+import androidx.compose.ui.draw.clip
 import com.nihongo.app.data.tts.Speaker
 import com.nihongo.app.domain.model.Furigana
 import com.nihongo.app.ui.theme.JpText
@@ -101,9 +109,26 @@ private fun splitLines(segments: List<Furigana.Segment>): List<List<Furigana.Seg
 
 /** Кнопка «прослушать» (TTS ja-JP). */
 @Composable
-fun SpeakButton(text: String, modifier: Modifier = Modifier, slow: Boolean = false) {
+fun SpeakButton(text: String, modifier: Modifier = Modifier, slow: Boolean = false, size: androidx.compose.ui.unit.Dp = 44.dp) {
     val tts = LocalTts.current
-    FilledTonalIconButton(onClick = { tts?.speak(text, slow) }, modifier = modifier) {
-        Icon(Icons.Filled.PlayArrow, contentDescription = "Прослушать")
+    val face = if (slow) com.nihongo.app.ui.theme.Palette.Purple else com.nihongo.app.ui.theme.Palette.Sky
+    val edge = if (slow) com.nihongo.app.ui.theme.Palette.PurpleDark else com.nihongo.app.ui.theme.Palette.SkyDark
+    androidx.compose.foundation.layout.Box(
+        modifier
+            .size(size)
+            .clip(androidx.compose.foundation.shape.RoundedCornerShape(size * 0.3f))
+            .background(edge)
+            .clickable { tts?.speak(text, slow) },
+    ) {
+        androidx.compose.foundation.layout.Box(
+            Modifier
+                .fillMaxWidth()
+                .height(size - size * 0.1f)
+                .clip(androidx.compose.foundation.shape.RoundedCornerShape(size * 0.3f))
+                .background(face),
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(if (slow) "🐢" else "🔊", fontSize = (size.value * 0.45f).sp)
+        }
     }
 }

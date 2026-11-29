@@ -116,10 +116,7 @@ fun ExamScreen(onBack: () -> Unit, viewModel: ExamViewModel = hiltViewModel()) {
                         Text(q.section.titleRu, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
                         Text("${state.index + 1} / ${state.questions.size}", style = MaterialTheme.typography.labelLarge)
                     }
-                    LinearProgressIndicator(
-                        progress = { state.index.toFloat() / state.questions.size },
-                        modifier = Modifier.fillMaxWidth(),
-                    )
+                    com.nihongo.app.ui.components.GameProgress(state.index.toFloat() / state.questions.size, color = com.nihongo.app.ui.theme.Palette.Orange)
                     key(state.index) {
                         // В тесте нет подсказок и мгновенной обратной связи.
                         ExerciseHost(
@@ -142,7 +139,8 @@ private fun ExamResultView(result: ExamResult, modifier: Modifier, onRetry: () -
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        Text(if (result.passed) "合格" else "不合格", style = MaterialTheme.typography.displayMedium,
+        com.nihongo.app.ui.components.Mascot(if (result.passed) com.nihongo.app.ui.components.Mood.CHEER else com.nihongo.app.ui.components.Mood.SAD, size = 120.dp)
+        Text(if (result.passed) "合格" else "不合格", style = com.nihongo.app.ui.theme.JpText.display(),
             color = if (result.passed) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.error)
         Text(if (result.passed) "Сдали бы! Следующий уровень открыт." else "Пока не сдали бы",
             style = MaterialTheme.typography.headlineSmall)
@@ -163,7 +161,7 @@ private fun ExamResultView(result: ExamResult, modifier: Modifier, onRetry: () -
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-        Button(onClick = onDone, modifier = Modifier.fillMaxWidth()) { Text("Готово") }
-        OutlinedButton(onClick = onRetry, modifier = Modifier.fillMaxWidth()) { Text("Пройти заново") }
+        com.nihongo.app.ui.components.GameButton("Готово", onClick = onDone, modifier = Modifier.fillMaxWidth())
+        com.nihongo.app.ui.components.GameButton("Пройти заново", onClick = onRetry, modifier = Modifier.fillMaxWidth(), colors = com.nihongo.app.ui.components.GameColorSets.Sky)
     }
 }

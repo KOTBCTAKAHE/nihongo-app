@@ -160,6 +160,15 @@ fun HomeScreen(
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
+        com.nihongo.app.ui.components.MascotSays(
+            when {
+                state.goalFraction >= 1f -> "Цель на сегодня выполнена! すごい！ Можно ещё немного? 😉"
+                state.dueCount > 0 -> "Привет! Тебя ждут ${state.dueCount} карточек на повторение 🧠"
+                state.streak > 0 -> "Серия ${state.streak} 🔥 — не прерывай её! Один урок — и готово."
+                else -> "こんにちは！ Давай начнём — всего 5 минут в день!"
+            },
+            mood = if (state.goalFraction >= 1f) com.nihongo.app.ui.components.Mood.CHEER else com.nihongo.app.ui.components.Mood.HAPPY,
+        )
         HeroCard(state)
         GoalCard(state)
         ContinueCard(state, onOpenLesson, onOpenPath)
@@ -182,8 +191,6 @@ private fun HeroCard(state: HomeUiState) {
         Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
-                    Text("こんにちは！", style = JpText.title(), color = MaterialTheme.colorScheme.onPrimaryContainer)
-                    Spacer(Modifier.height(8.dp))
                     LevelBadge(state.level)
                 }
                 StreakFlame(state.streak)
@@ -246,16 +253,12 @@ private fun ContinueCard(state: HomeUiState, onOpenLesson: (String) -> Unit, onO
                     style = MaterialTheme.typography.bodyMedium,
                     color = onP.copy(alpha = 0.9f),
                 )
-                Button(
+                com.nihongo.app.ui.components.GameButton(
+                    "Начать ▶",
                     onClick = { onOpenLesson(next.lesson.id) },
-                    colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondary),
-                    modifier = Modifier.fillMaxWidth().height(52.dp),
-                    shape = RoundedCornerShape(16.dp),
-                ) {
-                    Icon(Icons.Filled.PlayArrow, contentDescription = null)
-                    Spacer(Modifier.width(8.dp))
-                    Text("Начать", style = MaterialTheme.typography.titleMedium)
-                }
+                    modifier = Modifier.fillMaxWidth(),
+                    colors = com.nihongo.app.ui.components.GameColorSets.Orange,
+                )
             } else {
                 Text("Все доступные уроки пройдены! 🎉", style = MaterialTheme.typography.titleMedium, color = onP)
             }
@@ -284,11 +287,13 @@ private fun ReviewCard(state: HomeUiState, onOpenReview: () -> Unit) {
                 ) { Text("${state.dueCount}", color = MaterialTheme.colorScheme.onError, fontWeight = FontWeight.Bold) }
             }
         }
-        FilledTonalButton(onClick = onOpenReview, enabled = state.dueCount > 0, modifier = Modifier.fillMaxWidth()) {
-            Icon(Icons.Filled.Refresh, contentDescription = null)
-            Spacer(Modifier.width(8.dp))
-            Text("Повторить (+5 XP за карточку)")
-        }
+        com.nihongo.app.ui.components.GameButton(
+            "Повторить · +5 XP",
+            onClick = onOpenReview,
+            enabled = state.dueCount > 0,
+            modifier = Modifier.fillMaxWidth(),
+            colors = com.nihongo.app.ui.components.GameColorSets.Sky,
+        )
     }
 }
 

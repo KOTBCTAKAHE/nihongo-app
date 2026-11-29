@@ -13,6 +13,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import com.nihongo.app.domain.game.Xp
 import com.nihongo.app.ui.components.Confetti
+import com.nihongo.app.ui.components.GameButton
+import com.nihongo.app.ui.components.GameColorSets
+import com.nihongo.app.ui.components.GameProgress
+import com.nihongo.app.ui.components.Mascot
+import com.nihongo.app.ui.components.MascotSays
+import com.nihongo.app.ui.components.Mood
 import com.nihongo.app.ui.components.Flame
 import com.nihongo.app.ui.components.Gold
 import androidx.compose.foundation.layout.Arrangement
@@ -232,13 +238,15 @@ private fun Intro(content: LessonContent, settings: UserSettings, modifier: Modi
         modifier.verticalScroll(rememberScrollState()).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        if (lesson.kind == LessonKind.LESSON) {
-            Text(
-                "Шаг 1 из 2 · Познакомьтесь с новым материалом. Нажмите ▶, чтобы послушать. Затем — упражнения.",
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
+        MascotSays(
+            when (lesson.kind) {
+                LessonKind.LESSON -> "Сначала посмотрим новое! Нажимай 🔊, чтобы послушать, а потом — упражнения."
+                LessonKind.REVIEW -> "Повторим пройденное! Ошибки я запомню и напомню позже."
+                LessonKind.READING -> "Прочитай текст и ответь на вопросы. Можно послушать 🔊"
+                LessonKind.EXAM -> "Большой тест! Без подсказок. Ты справишься! 💪"
+            },
+            mood = if (lesson.kind == LessonKind.EXAM) Mood.THINK else Mood.HAPPY,
+        )
         if (lesson.explanation.isNotBlank()) {
             SectionCard {
                 Text("Объяснение", style = MaterialTheme.typography.titleMedium)
@@ -265,9 +273,12 @@ private fun Intro(content: LessonContent, settings: UserSettings, modifier: Modi
             )
             LessonKind.LESSON -> content.items.forEach { ItemCard(it, showRomaji) }
         }
-        Button(onClick = onStart, modifier = Modifier.fillMaxWidth().height(56.dp), shape = RoundedCornerShape(16.dp)) {
-            Text(if (lesson.kind == LessonKind.EXAM) "Начать тест" else "Всё понятно — к упражнениям →", style = MaterialTheme.typography.titleMedium)
-        }
+        GameButton(
+            if (lesson.kind == LessonKind.EXAM) "Начать тест" else "К упражнениям",
+            onClick = onStart,
+            modifier = Modifier.fillMaxWidth(),
+            colors = if (lesson.kind == LessonKind.EXAM) GameColorSets.Orange else GameColorSets.Green,
+        )
     }
 }
 
@@ -322,12 +333,7 @@ fun ItemCard(item: StudyItem, showRomaji: Boolean) {
 private fun LessonTopBar(state: LessonUiState) {
     val p by animateFloatAsState(state.progress, tween(400), label = "p")
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        LinearProgressIndicator(
-            progress = { p },
-            modifier = Modifier.weight(1f).height(14.dp).clip(RoundedCornerShape(7.dp)),
-            color = MaterialTheme.colorScheme.tertiary,
-            trackColor = MaterialTheme.colorScheme.surfaceVariant,
-        )
+        GameProgress(p, Modifier.weight(1f))
         AnimatedVisibility(state.combo >= 2) {
             Text("🔥×${state.combo}", style = MaterialTheme.typography.titleMedium, color = Flame, fontWeight = FontWeight.Bold)
         }
@@ -343,7 +349,7 @@ private fun Result(state: LessonUiState, modifier: Modifier, onRetry: () -> Unit
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        Text(if (state.score == 100) "🏆" else if (state.passed) "🎉" else "💪", fontSize = 64.sp)
+        Mascot(if (state.passed) Mood.CHEER else Mood.SAD, size = 140.dp)
         Text(
             when {
                 state.score == 100 -> "Идеально! Без единой ошибки"
@@ -375,8 +381,8 @@ private fun Result(state: LessonUiState, modifier: Modifier, onRetry: () -> Unit
                 }
             }
         }
-        Button(onClick = onDone, modifier = Modifier.fillMaxWidth().height(52.dp)) { Text(if (state.passed) "Продолжить" else "К учебному пути") }
-        OutlinedButton(onClick = onRetry, modifier = Modifier.fillMaxWidth()) { Text("Пройти ещё раз") }
+        GameButton(if (state.passed) "Продолжить" else "К учебному пути", onClick = onDone, modifier = Modifier.fillMaxWidth())
+        GameButton("Пройти ещё раз", onClick = onRetry, modifier = Modifier.fillMaxWidth(), colors = GameColorSets.Sky)
     }
     if (state.passed) Confetti()
     }

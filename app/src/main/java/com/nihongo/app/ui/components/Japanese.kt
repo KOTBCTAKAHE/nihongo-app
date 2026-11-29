@@ -34,6 +34,7 @@ import com.nihongo.app.ui.theme.JpText
 
 val LocalShowFurigana = compositionLocalOf { true }
 val LocalTts = staticCompositionLocalOf<Speaker?> { null }
+val LocalSfx = staticCompositionLocalOf<com.nihongo.app.data.tts.SfxPlayer?> { null }
 
 /**
  * Японский текст с фуриганой над кандзи. Разметка: «{漢字|かんじ}を書く».

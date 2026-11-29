@@ -15,6 +15,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
@@ -44,20 +45,27 @@ object Routes {
     const val REVIEW = "review"
     const val ABOUT = "about"
     const val ACHIEVEMENTS = "achievements"
+    const val GAMES = "games"
+    const val LEAGUE = "league"
+    const val PROFILE = "profile"
+    const val ALBUM = "album"
+    const val LIGHTNING = "lightning"
+    const val PAIRS = "pairs"
+    const val CATCH = "catch"
     const val LESSON = "lesson/{lessonId}"
     const val EXAM = "exam/{lessonId}"
     fun lesson(id: String) = "lesson/$id"
     fun exam(id: String) = "exam/$id"
 }
 
-private data class TopDestination(val route: String, val label: String, val icon: ImageVector)
+private data class TopDestination(val route: String, val label: String, val emoji: String)
 
 private val topDestinations = listOf(
-    TopDestination(Routes.HOME, "Главная", Icons.Filled.Home),
-    TopDestination(Routes.PATH, "Путь", Icons.AutoMirrored.Filled.List),
-    TopDestination(Routes.DICTIONARY, "Словарь", Icons.Filled.Search),
-    TopDestination(Routes.STATS, "Прогресс", Icons.Filled.Star),
-    TopDestination(Routes.SETTINGS, "Настройки", Icons.Filled.Settings),
+    TopDestination(Routes.HOME, "Главная", "🏠"),
+    TopDestination(Routes.PATH, "Путь", "🗺️"),
+    TopDestination(Routes.GAMES, "Игры", "🎮"),
+    TopDestination(Routes.LEAGUE, "Лига", "🏆"),
+    TopDestination(Routes.PROFILE, "Профиль", "🍙"),
 )
 
 @Composable
@@ -69,13 +77,21 @@ fun NihongoNavHost(navController: NavHostController = rememberNavController()) {
     Scaffold(
         bottomBar = {
             if (showBottomBar) {
-                NavigationBar {
+                NavigationBar(containerColor = androidx.compose.material3.MaterialTheme.colorScheme.surfaceContainer) {
                     topDestinations.forEach { dest ->
+                        val selected = currentRoute == dest.route
+                        val scale by androidx.compose.animation.core.animateFloatAsState(if (selected) 1.25f else 1f, label = "nav")
                         NavigationBarItem(
-                            selected = currentRoute == dest.route,
+                            selected = selected,
                             onClick = { navController.navigateTopLevel(dest.route) },
-                            icon = { Icon(dest.icon, contentDescription = null) },
-                            label = { Text(dest.label) },
+                            icon = {
+                                Text(dest.emoji, fontSize = androidx.compose.ui.unit.TextUnit(22f, androidx.compose.ui.unit.TextUnitType.Sp),
+                                    modifier = Modifier.graphicsLayer { scaleX = scale; scaleY = scale })
+                            },
+                            label = { Text(dest.label, style = androidx.compose.material3.MaterialTheme.typography.labelMedium) },
+                            colors = androidx.compose.material3.NavigationBarItemDefaults.colors(
+                                indicatorColor = androidx.compose.material3.MaterialTheme.colorScheme.primaryContainer,
+                            ),
                         )
                     }
                 }
@@ -98,11 +114,26 @@ fun NihongoNavHost(navController: NavHostController = rememberNavController()) {
             composable(Routes.PATH) {
                 PathScreen(onOpenLesson = { navController.navigate(Routes.lesson(it)) })
             }
-            composable(Routes.DICTIONARY) { DictionaryScreen() }
-            composable(Routes.STATS) { StatsScreen(onOpenAchievements = { navController.navigate(Routes.ACHIEVEMENTS) }) }
+            composable(Routes.DICTIONARY) { DictionaryScreen(onBack = { navController.popBackStack() }) }
+            composable(Routes.GAMES) { com.nihongo.app.ui.screens.games.GamesScreen(onOpen = { navController.navigate(it) }) }
+            composable(Routes.LIGHTNING) { com.nihongo.app.ui.screens.games.LightningScreen(onBack = { navController.popBackStack() }) }
+            composable(Routes.PAIRS) { com.nihongo.app.ui.screens.games.PairsScreen(onBack = { navController.popBackStack() }) }
+            composable(Routes.CATCH) { com.nihongo.app.ui.screens.games.CatchScreen(onBack = { navController.popBackStack() }) }
+            composable(Routes.ALBUM) { com.nihongo.app.ui.screens.games.KanjiAlbumScreen(onBack = { navController.popBackStack() }) }
+            composable(Routes.LEAGUE) { com.nihongo.app.ui.screens.league.LeagueScreen() }
+            composable(Routes.PROFILE) {
+                com.nihongo.app.ui.screens.profile.ProfileScreen(
+                    onOpenStats = { navController.navigate(Routes.STATS) },
+                    onOpenAchievements = { navController.navigate(Routes.ACHIEVEMENTS) },
+                    onOpenDictionary = { navController.navigate(Routes.DICTIONARY) },
+                    onOpenSettings = { navController.navigate(Routes.SETTINGS) },
+                    onOpenAlbum = { navController.navigate(Routes.ALBUM) },
+                )
+            }
+            composable(Routes.STATS) { StatsScreen(onOpenAchievements = { navController.navigate(Routes.ACHIEVEMENTS) }, onBack = { navController.popBackStack() }) }
             composable(Routes.ACHIEVEMENTS) { AchievementsScreen(onBack = { navController.popBackStack() }) }
             composable(Routes.SETTINGS) {
-                SettingsScreen(onOpenAbout = { navController.navigate(Routes.ABOUT) })
+                SettingsScreen(onOpenAbout = { navController.navigate(Routes.ABOUT) }, onBack = { navController.popBackStack() })
             }
             composable(Routes.REVIEW) { ReviewScreen(onBack = { navController.popBackStack() }) }
             composable(Routes.ABOUT) { AboutScreen(onBack = { navController.popBackStack() }) }

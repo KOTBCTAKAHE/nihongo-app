@@ -133,19 +133,42 @@ private fun stageColor(stage: Stage): Color = when (stage) {
     Stage.N4 -> com.nihongo.app.ui.theme.Palette.Sky
 }
 
+private data class Region(val emoji: String, val place: String, val jp: String, val scenery: String)
+
+private fun regionOf(stage: Stage) = when (stage) {
+    Stage.HIRAGANA -> Region("🏡", "Деревня Хирагана", "ひらがな村", "🌾 🐓 🌸 🏡 🌳")
+    Stage.KATAKANA -> Region("⛵", "Порт Катакана", "カタカナ港", "⚓ 🐟 ⛵ 🌊 🦀")
+    Stage.N5 -> Region("⛩️", "Киото · JLPT N5", "京都", "⛩️ 🍵 🦌 🏯 🍁")
+    Stage.N4 -> Region("🗼", "Токио · JLPT N4", "東京", "🗼 🚅 🍣 🌃 🎌")
+}
+
 @Composable
 private fun StageHeader(row: PathRow.StageHeader) {
-    Column(Modifier.fillMaxWidth().padding(top = 16.dp, bottom = 8.dp)) {
-        Row(verticalAlignment = Alignment.Bottom) {
-            Text(row.stage.titleRu, style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
-            Text(row.stage.shortRu, fontFamily = NotoSansJp, fontSize = 22.sp, color = stageColor(row.stage))
+    val r = regionOf(row.stage)
+    val c = stageColor(row.stage)
+    Box(
+        Modifier
+            .fillMaxWidth()
+            .padding(top = 16.dp, bottom = 8.dp)
+            .clip(RoundedCornerShape(28.dp))
+            .background(Brush.verticalGradient(listOf(c.copy(alpha = 0.95f), androidx.compose.ui.graphics.lerp(c, Color.Black, 0.2f))))
+            .padding(20.dp),
+    ) {
+        Column {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(r.emoji, fontSize = 40.sp)
+                Column(Modifier.weight(1f).padding(start = 12.dp)) {
+                    Text(r.place, style = MaterialTheme.typography.headlineSmall, color = Color.White)
+                    Text(r.jp, fontFamily = NotoSansJp, fontSize = 18.sp, color = Color.White.copy(alpha = 0.9f))
+                }
+            }
+            Text(r.scenery, fontSize = 22.sp, modifier = Modifier.padding(vertical = 8.dp))
+            com.nihongo.app.ui.components.GameProgress(
+                if (row.total == 0) 0f else row.done.toFloat() / row.total,
+                color = com.nihongo.app.ui.theme.Palette.Gold,
+            )
+            Text("Пройдено ${row.done} из ${row.total} уроков", style = MaterialTheme.typography.labelMedium, color = Color.White, modifier = Modifier.padding(top = 4.dp))
         }
-        LinearProgressIndicator(
-            progress = { if (row.total == 0) 0f else row.done.toFloat() / row.total },
-            modifier = Modifier.fillMaxWidth().padding(top = 6.dp),
-            color = stageColor(row.stage),
-        )
-        Text("Пройдено ${row.done} из ${row.total} уроков", style = MaterialTheme.typography.labelSmall, modifier = Modifier.padding(top = 4.dp))
     }
 }
 

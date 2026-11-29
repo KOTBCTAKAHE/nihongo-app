@@ -9,6 +9,10 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.foundation.background
+import androidx.compose.animation.togetherWith
+import androidx.compose.animation.core.animateFloat
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import com.nihongo.app.domain.game.Xp
@@ -69,12 +73,13 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 import kotlin.random.Random
 
-enum class LessonPhase { LOADING, INTRO, EXERCISES, RESULT, MISSING }
+enum class LessonPhase { LOADING, INTRO, EXERCISES, RESULT, OUT_OF_HEARTS, MISSING }
 
 data class LessonUiState(
     val phase: LessonPhase = LessonPhase.LOADING,
@@ -91,6 +96,11 @@ data class LessonUiState(
     val xpEarned: Int = 0,
     val total: Int = 0,
     val durationSec: Long = 0,
+    /** null — сердечки выключены. */
+    val hearts: Int? = null,
+    val chest: com.nihongo.app.domain.game.ChestKind? = null,
+    val reward: com.nihongo.app.domain.game.Reward? = null,
+    val levelUp: Int? = null,
 )
 
 @HiltViewModel
@@ -99,6 +109,8 @@ class LessonViewModel @Inject constructor(
     private val study: StudyRepository,
     private val strokes: StrokeRepository,
     settingsRepository: SettingsRepository,
+    private val activity: com.nihongo.app.domain.repository.ActivityRepository,
+    private val gameState: com.nihongo.app.domain.repository.GameStateRepository,
 ) : ViewModel() {
 
     private val lessonId: String = checkNotNull(savedStateHandle["lessonId"])
@@ -109,6 +121,8 @@ class LessonViewModel @Inject constructor(
 
     private var session: LessonSession? = null
     private var startedAt = 0L
+    private var listeningCorrect = 0
+    private var xpBefore = 0
 
     init {
         viewModelScope.launch {
@@ -137,20 +151,60 @@ class LessonViewModel @Inject constructor(
             val s = LessonSession(exercises)
             session = s
             startedAt = System.currentTimeMillis()
+            listeningCorrect = 0
+            xpBefore = activity.observeTotalXp().first()
+            _state.value = _state.value.copy(
+                hearts = if (settings.value.heartsEnabled) com.nihongo.app.domain.game.Hearts.MAX else null,
+                chest = null, reward = null, levelUp = null,
+            )
             publish(s)
         }
     }
 
     fun answer(correct: Boolean) {
         val s = session ?: return
+        val ex = s.current
+        if (correct && ex != null && (ex.kind == com.nihongo.app.domain.exercise.ExerciseKind.LISTENING ||
+                ex.kind == com.nihongo.app.domain.exercise.ExerciseKind.SENTENCE_LISTENING)
+        ) listeningCorrect++
         val combo = if (correct) _state.value.combo + 1 else 0
+        val hearts = _state.value.hearts?.let { if (correct) it else it - 1 }
         _state.value = _state.value.copy(
             combo = combo,
             maxCombo = maxOf(_state.value.maxCombo, combo),
             sessionXp = _state.value.sessionXp + if (correct) Xp.CORRECT_ANSWER else 0,
+            hearts = hearts,
         )
         s.submit(correct)
-        if (s.isFinished) finish(s) else publish(s)
+        when {
+            hearts != null && hearts <= 0 -> outOfHearts(s)
+            s.isFinished -> finish(s)
+            else -> publish(s)
+        }
+    }
+
+    private fun outOfHearts(s: LessonSession) {
+        val content = _state.value.content ?: return
+        _state.value = _state.value.copy(phase = LessonPhase.OUT_OF_HEARTS, current = null)
+        viewModelScope.launch {
+            study.finishLesson(
+                content = content, mistakes = s.mistakes, score = 0, passed = false,
+                durationMs = System.currentTimeMillis() - startedAt, answered = s.answered, correct = s.correctAnswers,
+                xp = s.firstTryCorrect * Xp.CORRECT_ANSWER / 2, listening = listeningCorrect,
+            )
+        }
+    }
+
+    /** Открыть сундук после урока: монеты, бонусный XP, иногда заморозка серии. */
+    fun openChest() {
+        val kind = _state.value.chest ?: return
+        if (_state.value.reward != null) return
+        val reward = com.nihongo.app.domain.game.Chests.open(kind, Random(System.nanoTime()))
+        _state.value = _state.value.copy(reward = reward)
+        viewModelScope.launch {
+            gameState.addReward(reward)
+            if (reward.xp > 0) activity.addStudy(seconds = 0, xp = reward.xp)
+        }
     }
 
     private fun publish(s: LessonSession) {
@@ -169,9 +223,13 @@ class LessonViewModel @Inject constructor(
         val mistakes = content.items.filter { it.id in s.mistakes }
         val xp = Xp.forLesson(s.firstTryCorrect, passed, s.score == 100 && s.total > 0, _state.value.maxCombo)
         val duration = (System.currentTimeMillis() - startedAt).coerceAtMost(60 * 60_000L)
+        val before = Xp.levelOf(xpBefore).level
+        val after = Xp.levelOf(xpBefore + xp).level
         _state.value = _state.value.copy(
             phase = LessonPhase.RESULT, current = null, score = s.score, passed = passed, mistakes = mistakes,
             progress = 1f, xpEarned = xp, total = s.total, durationSec = duration / 1000,
+            chest = if (passed) com.nihongo.app.domain.game.Chests.forLesson(s.score) else null,
+            levelUp = after.takeIf { it > before },
         )
         viewModelScope.launch {
             study.finishLesson(
@@ -183,6 +241,7 @@ class LessonViewModel @Inject constructor(
                 answered = s.answered,
                 correct = s.correctAnswers,
                 xp = xp,
+                listening = listeningCorrect,
             )
         }
     }
@@ -225,7 +284,8 @@ fun LessonScreen(
                     }
                 }
             }
-            LessonPhase.RESULT -> Result(state, modifier, onRetry = viewModel::retry, onDone = onBack)
+            LessonPhase.RESULT -> Result(state, modifier, onRetry = viewModel::retry, onDone = onBack, onOpenChest = viewModel::openChest)
+            LessonPhase.OUT_OF_HEARTS -> OutOfHearts(modifier, onRetry = viewModel::retry, onBack = onBack)
         }
     }
 }
@@ -333,16 +393,41 @@ fun ItemCard(item: StudyItem, showRomaji: Boolean) {
 private fun LessonTopBar(state: LessonUiState) {
     val p by animateFloatAsState(state.progress, tween(400), label = "p")
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        state.hearts?.let { h ->
+            val scale by animateFloatAsState(1f, label = "h")
+            androidx.compose.animation.AnimatedContent(h, label = "hearts") { v ->
+                Text("❤️ $v", style = MaterialTheme.typography.titleMedium, color = com.nihongo.app.ui.theme.Palette.Red,
+                    fontWeight = FontWeight.Bold, modifier = Modifier.graphicsLayer { scaleX = scale; scaleY = scale })
+            }
+        }
         GameProgress(p, Modifier.weight(1f))
         AnimatedVisibility(state.combo >= 2) {
             Text("🔥×${state.combo}", style = MaterialTheme.typography.titleMedium, color = Flame, fontWeight = FontWeight.Bold)
         }
-        Text("⭐ ${state.sessionXp}", style = MaterialTheme.typography.titleMedium, color = Gold, fontWeight = FontWeight.Bold)
+        // XP «подпрыгивает» при каждом начислении
+        androidx.compose.animation.AnimatedContent(
+            state.sessionXp,
+            transitionSpec = {
+                (androidx.compose.animation.slideInVertically { it } + androidx.compose.animation.fadeIn()) togetherWith
+                    (androidx.compose.animation.slideOutVertically { -it } + androidx.compose.animation.fadeOut())
+            },
+            label = "xp",
+        ) { xp ->
+            Text("⭐ $xp", style = MaterialTheme.typography.titleMedium, color = Gold, fontWeight = FontWeight.Bold)
+        }
     }
 }
 
 @Composable
-private fun Result(state: LessonUiState, modifier: Modifier, onRetry: () -> Unit, onDone: () -> Unit) {
+private fun Result(state: LessonUiState, modifier: Modifier, onRetry: () -> Unit, onDone: () -> Unit, onOpenChest: () -> Unit) {
+    val sfx = com.nihongo.app.ui.components.LocalSfx.current
+    androidx.compose.runtime.LaunchedEffect(Unit) {
+        sfx?.play(if (state.passed) com.nihongo.app.data.tts.Sfx.COMPLETE else com.nihongo.app.data.tts.Sfx.WRONG)
+        if (state.levelUp != null) {
+            kotlinx.coroutines.delay(900)
+            sfx?.play(com.nihongo.app.data.tts.Sfx.LEVEL_UP)
+        }
+    }
     Box(modifier.fillMaxSize()) {
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp),
@@ -364,6 +449,21 @@ private fun Result(state: LessonUiState, modifier: Modifier, onRetry: () -> Unit
             ResultTile("Комбо", "×${state.maxCombo}", Flame, Modifier.weight(1f))
         }
         Text("Время: ${state.durationSec / 60} мин ${state.durationSec % 60} с", style = MaterialTheme.typography.bodyMedium)
+        state.levelUp?.let { lvl ->
+            val rank = com.nihongo.app.domain.game.Rank.of(lvl)
+            Box(
+                Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp))
+                    .background(androidx.compose.ui.graphics.Brush.horizontalGradient(listOf(com.nihongo.app.ui.theme.Palette.Purple, com.nihongo.app.ui.theme.Palette.Sky)))
+                    .padding(16.dp),
+                contentAlignment = Alignment.Center,
+            ) {
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Text("🎊 НОВЫЙ УРОВЕНЬ $lvl!", style = MaterialTheme.typography.titleLarge, color = androidx.compose.ui.graphics.Color.White)
+                    Text("${rank.japanese} · ${rank.titleRu}", style = MaterialTheme.typography.titleMedium, color = androidx.compose.ui.graphics.Color.White)
+                }
+            }
+        }
+        state.chest?.let { kind -> ChestCard(kind, state.reward, onOpenChest) }
         if (!state.passed) {
             Text(
                 "Нужно не меньше ${LessonSession.PASS_SCORE}%, чтобы открыть следующий урок.",
@@ -385,6 +485,64 @@ private fun Result(state: LessonUiState, modifier: Modifier, onRetry: () -> Unit
         GameButton("Пройти ещё раз", onClick = onRetry, modifier = Modifier.fillMaxWidth(), colors = GameColorSets.Sky)
     }
     if (state.passed) Confetti()
+    }
+}
+
+@Composable
+private fun ChestCard(kind: com.nihongo.app.domain.game.ChestKind, reward: com.nihongo.app.domain.game.Reward?, onOpen: () -> Unit) {
+    val sfx = com.nihongo.app.ui.components.LocalSfx.current
+    val wobble = androidx.compose.animation.core.rememberInfiniteTransition(label = "chest")
+    val angle by wobble.animateFloat(
+        -8f, 8f,
+        androidx.compose.animation.core.infiniteRepeatable(tween(220), androidx.compose.animation.core.RepeatMode.Reverse),
+        label = "a",
+    )
+    val pop by animateFloatAsState(if (reward != null) 1.25f else 1f, androidx.compose.animation.core.spring(dampingRatio = 0.35f), label = "pop")
+    SectionCard(containerColor = MaterialTheme.colorScheme.secondaryContainer) {
+        Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(
+                if (reward == null) kind.emoji else "✨",
+                fontSize = 64.sp,
+                modifier = Modifier.graphicsLayer {
+                    rotationZ = if (reward == null) angle else 0f
+                    scaleX = pop; scaleY = pop
+                },
+            )
+            Text(kind.titleRu, style = MaterialTheme.typography.titleMedium)
+            if (reward == null) {
+                GameButton("Открыть", onClick = { sfx?.play(com.nihongo.app.data.tts.Sfx.CHEST); onOpen() },
+                    modifier = Modifier.fillMaxWidth(), colors = GameColorSets.Gold)
+            } else {
+                Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                    Text("🪙 +${reward.coins}", style = MaterialTheme.typography.titleLarge)
+                    if (reward.xp > 0) Text("⭐ +${reward.xp}", style = MaterialTheme.typography.titleLarge)
+                    if (reward.freezes > 0) Text("❄️ +1", style = MaterialTheme.typography.titleLarge)
+                }
+                if (reward.freezes > 0) Text("Заморозка серии спасёт 🔥, если пропустите день", style = MaterialTheme.typography.bodySmall)
+            }
+        }
+    }
+}
+
+@Composable
+private fun OutOfHearts(modifier: Modifier, onRetry: () -> Unit, onBack: () -> Unit) {
+    val sfx = com.nihongo.app.ui.components.LocalSfx.current
+    androidx.compose.runtime.LaunchedEffect(Unit) { sfx?.play(com.nihongo.app.data.tts.Sfx.WRONG) }
+    Column(
+        modifier.fillMaxSize().padding(24.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
+    ) {
+        Mascot(Mood.SAD, size = 140.dp)
+        Text("💔 Сердечки закончились", style = MaterialTheme.typography.headlineSmall)
+        Text(
+            "Ничего страшного! Ошибки уже добавлены в повторение. Посмотрите объяснение ещё раз и попробуйте снова.",
+            style = MaterialTheme.typography.bodyMedium,
+            textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+        )
+        GameButton("Попробовать снова", onClick = onRetry, modifier = Modifier.fillMaxWidth())
+        GameButton("К учебному пути", onClick = onBack, modifier = Modifier.fillMaxWidth(), colors = GameColorSets.Sky)
+        Text("Сердечки можно выключить в настройках", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 

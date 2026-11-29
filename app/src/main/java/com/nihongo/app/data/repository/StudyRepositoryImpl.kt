@@ -35,6 +35,7 @@ class StudyRepositoryImpl @Inject constructor(
     private val activity: ActivityRepository,
     private val fsrs: Fsrs,
     private val time: TimeProvider,
+    private val gameState: com.nihongo.app.domain.repository.GameStateRepository,
 ) : StudyRepository {
 
     private val poolCache = HashMap<Stage, List<StudyItem>>()
@@ -63,6 +64,7 @@ class StudyRepositoryImpl @Inject constructor(
         answered: Int,
         correct: Int,
         xp: Int,
+        listening: Int,
     ) = withContext(Dispatchers.IO) {
         val now = time.now()
         val lessonId = content.lesson.lesson.id
@@ -101,7 +103,10 @@ class StudyRepositoryImpl @Inject constructor(
                 }
             }
         }
-        activity.addStudy(seconds = durationMs / 1000, correct = correct, answered = answered, xp = xp)
+        activity.addStudy(
+            seconds = durationMs / 1000, correct = correct, answered = answered, xp = xp,
+            lessons = if (passed) 1 else 0, perfect = if (passed && score >= 100) 1 else 0, listening = listening,
+        )
     }
 
     override suspend fun loadExam(stage: Stage): ExamContent = withContext(Dispatchers.IO) {
@@ -141,6 +146,26 @@ class StudyRepositoryImpl @Inject constructor(
 
     override fun observeExamResults(): Flow<List<ExamRecord>> = db.examDao().observeAll().map { list ->
         list.map { ExamRecord(it.level, it.takenAt, it.vocabulary, it.grammar, it.reading, it.listening, it.total, it.passed) }
+    }
+
+    override suspend fun practiceItems(): List<StudyItem> = withContext(Dispatchers.IO) {
+        val ids = db.reviewDao().allCards().map { it.itemId }
+        val learned = ids.chunked(500).flatMap { db.itemDao().itemsByIds(it) }.map { it.toDomain(learned = true) }
+            .filter { it.type != com.nihongo.app.domain.model.ItemType.GRAMMAR && it.japanese.length <= 6 }
+        if (learned.size >= 8) learned
+        else learned + pool(Stage.HIRAGANA).filter { it.type == com.nihongo.app.domain.model.ItemType.KANA && it.japanese.length == 1 }
+            .filter { k -> learned.none { it.id == k.id } }
+    }
+
+    override suspend fun kanjiAlbum(): List<Pair<StudyItem, Double?>> = withContext(Dispatchers.IO) {
+        val cards = db.reviewDao().allCards().associateBy { it.itemId }
+        (pool(Stage.N5) + pool(Stage.N4)).filter { it.type == com.nihongo.app.domain.model.ItemType.KANJI }
+            .map { it to cards[it.id]?.takeIf { c -> c.state != 0 }?.stability }
+    }
+
+    override suspend fun rewardGame(xp: Int, coins: Int, seconds: Long, correct: Int, answered: Int) {
+        activity.addStudy(seconds = seconds, correct = correct, answered = answered, xp = xp)
+        gameState.addReward(com.nihongo.app.domain.game.Reward(coins, 0, 0))
     }
 
     override suspend fun itemDetails(id: String): StudyItem? = withContext(Dispatchers.IO) {

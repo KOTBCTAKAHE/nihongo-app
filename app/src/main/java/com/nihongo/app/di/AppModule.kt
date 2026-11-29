@@ -8,7 +8,9 @@ import androidx.datastore.preferences.preferencesDataStoreFile
 import androidx.room.Room
 import com.nihongo.app.data.content.ContentImporter
 import com.nihongo.app.data.db.AppDatabase
+import com.nihongo.app.data.prefs.DataStoreGameStateRepository
 import com.nihongo.app.data.prefs.DataStoreSettingsRepository
+import com.nihongo.app.domain.repository.GameStateRepository
 import com.nihongo.app.data.reminder.WorkManagerReminderScheduler
 import com.nihongo.app.data.repository.ActivityRepositoryImpl
 import com.nihongo.app.data.repository.AssetStrokeRepository
@@ -48,7 +50,7 @@ object DataModule {
     @Singleton
     fun provideDatabase(@ApplicationContext context: Context): AppDatabase =
         Room.databaseBuilder(context, AppDatabase::class.java, AppDatabase.NAME)
-            .addMigrations(AppDatabase.MIGRATION_1_2, AppDatabase.MIGRATION_2_3)
+            .addMigrations(AppDatabase.MIGRATION_1_2, AppDatabase.MIGRATION_2_3, AppDatabase.MIGRATION_3_4)
             .build()
 
     @Provides
@@ -74,6 +76,7 @@ abstract class BindingsModule {
     @Binds abstract fun bindStudy(impl: StudyRepositoryImpl): StudyRepository
     @Binds abstract fun bindBackup(impl: BackupRepositoryImpl): BackupRepository
     @Binds abstract fun bindStrokes(impl: AssetStrokeRepository): StrokeRepository
+    @Binds abstract fun bindGameState(impl: DataStoreGameStateRepository): GameStateRepository
     @Binds abstract fun bindGame(impl: GameRepositoryImpl): GameRepository
     @Binds abstract fun bindReminder(impl: WorkManagerReminderScheduler): ReminderScheduler
 }

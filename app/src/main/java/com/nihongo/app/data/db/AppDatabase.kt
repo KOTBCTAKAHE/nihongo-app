@@ -18,7 +18,7 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         DailyActivityEntity::class,
         MockExamResultEntity::class,
     ],
-    version = 3,
+    version = 4,
     exportSchema = true,
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -44,6 +44,15 @@ abstract class AppDatabase : RoomDatabase() {
         val MIGRATION_2_3 = object : Migration(2, 3) {
             override fun migrate(db: SupportSQLiteDatabase) {
                 db.execSQL("ALTER TABLE daily_activity ADD COLUMN xp INTEGER NOT NULL DEFAULT 0")
+            }
+        }
+
+        /** v4: счётчики для ежедневных заданий. */
+        val MIGRATION_3_4 = object : Migration(3, 4) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE daily_activity ADD COLUMN lessons INTEGER NOT NULL DEFAULT 0")
+                db.execSQL("ALTER TABLE daily_activity ADD COLUMN perfect INTEGER NOT NULL DEFAULT 0")
+                db.execSQL("ALTER TABLE daily_activity ADD COLUMN listening INTEGER NOT NULL DEFAULT 0")
             }
         }
     }

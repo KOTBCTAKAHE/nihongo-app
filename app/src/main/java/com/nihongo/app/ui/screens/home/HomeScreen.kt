@@ -34,6 +34,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -92,6 +93,9 @@ data class HomeUiState(
     val todayXp: Int = 0,
     val stats: PlayerStats = PlayerStats(),
     val fresh: List<Achievement> = emptyList(),
+    val today: com.nihongo.app.domain.model.DayActivity = com.nihongo.app.domain.model.DayActivity("", 0, 0, 0, 0, 0),
+    val quests: List<com.nihongo.app.domain.game.Quest> = emptyList(),
+    val game: com.nihongo.app.domain.repository.GameState = com.nihongo.app.domain.repository.GameState(),
 )
 
 @HiltViewModel
@@ -101,14 +105,30 @@ class HomeViewModel @Inject constructor(
     activity: ActivityRepository,
     private val settings: SettingsRepository,
     game: GameRepository,
+    private val gameState: com.nihongo.app.domain.repository.GameStateRepository,
 ) : ViewModel() {
+
+    val lastReward = kotlinx.coroutines.flow.MutableStateFlow<com.nihongo.app.domain.game.Reward?>(null)
+
+    fun claimQuest(q: com.nihongo.app.domain.game.Quest) {
+        viewModelScope.launch {
+            val key = com.nihongo.app.domain.game.Quests.claimKey(java.time.LocalDate.now(), q)
+            if (gameState.claimQuest(key)) {
+                val r = com.nihongo.app.domain.game.Chests.open(com.nihongo.app.domain.game.ChestKind.SILVER, kotlin.random.Random(System.nanoTime()))
+                gameState.addReward(r)
+                lastReward.value = r
+            }
+        }
+    }
+
+    fun dismissReward() { lastReward.value = null }
 
     private val lessonPart = combine(curriculum.observeNextLesson(), curriculum.observeUnits()) { next, units ->
         next to units.firstOrNull { u -> u.lessons.any { it.lesson.id == next?.lesson?.id } }
     }
     private val reviewPart = combine(reviews.observeDueCount(), reviews.observeNewToday(), settings.settings) { due, n, s -> Triple(due, n, s) }
     private val dayPart = combine(activity.observeToday(), activity.observeStreak(), activity.observeWeekXp()) { d, st, w -> Triple(d, st, w) }
-    private val gamePart = combine(game.observeStats(), settings.seenAchievements) { s, seen -> s to Achievements.fresh(s, seen) }
+    private val gamePart = combine(game.observeStats(), settings.seenAchievements, gameState.state) { s, seen, gs -> Triple(s, Achievements.fresh(s, seen), gs) }
 
     val state: StateFlow<HomeUiState> = combine(lessonPart, reviewPart, dayPart, gamePart) { l, r, d, g ->
         val s: UserSettings = r.third
@@ -130,6 +150,7 @@ class HomeViewModel @Inject constructor(
             streak = d.second, goalFraction = fraction, goalLabel = label,
             weekXp = d.third, todayXp = today.xp,
             level = Xp.levelOf(g.first.totalXp), stats = g.first, fresh = g.second,
+            today = today, quests = com.nihongo.app.domain.game.Quests.forDay(java.time.LocalDate.now()), game = g.third,
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), HomeUiState())
 
@@ -147,6 +168,26 @@ fun HomeScreen(
     viewModel: HomeViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val reward by viewModel.lastReward.collectAsStateWithLifecycle()
+    val sfx = com.nihongo.app.ui.components.LocalSfx.current
+    reward?.let { r ->
+        androidx.compose.runtime.LaunchedEffect(r) { sfx?.play(com.nihongo.app.data.tts.Sfx.CHEST) }
+        AlertDialog(
+            onDismissRequest = viewModel::dismissReward,
+            confirmButton = { Button(onClick = viewModel::dismissReward) { Text("Забрать!") } },
+            title = { Text("🎁 Награда за задание", textAlign = TextAlign.Center) },
+            text = {
+                Box {
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
+                        Text("🪙 +${r.coins}", style = MaterialTheme.typography.headlineSmall)
+                        if (r.xp > 0) Text("⭐ +${r.xp}", style = MaterialTheme.typography.headlineSmall)
+                        if (r.freezes > 0) Text("❄️ +1", style = MaterialTheme.typography.headlineSmall)
+                    }
+                    Confetti(Modifier.matchParentSize())
+                }
+            },
+        )
+    }
 
     if (state.loaded && state.fresh.isNotEmpty()) {
         AchievementDialog(state.fresh) { viewModel.dismissAchievements(state.fresh.mapTo(HashSet()) { it.id }) }
@@ -172,6 +213,7 @@ fun HomeScreen(
         HeroCard(state)
         GoalCard(state)
         ContinueCard(state, onOpenLesson, onOpenPath)
+        QuestsCard(state, viewModel::claimQuest)
         ReviewCard(state, onOpenReview)
         if (state.stats.lessonsCompleted < 3) HowItWorks()
         WeekCard(state)
@@ -193,7 +235,10 @@ private fun HeroCard(state: HomeUiState) {
                 Column(Modifier.weight(1f)) {
                     LevelBadge(state.level)
                 }
-                StreakFlame(state.streak)
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    StreakFlame(state.streak)
+                    Text("🪙 ${state.game.coins}  ❄️ ${state.game.freezes}", style = MaterialTheme.typography.labelLarge)
+                }
             }
             XpBar(state.level)
         }
@@ -294,6 +339,36 @@ private fun ReviewCard(state: HomeUiState, onOpenReview: () -> Unit) {
             modifier = Modifier.fillMaxWidth(),
             colors = com.nihongo.app.ui.components.GameColorSets.Sky,
         )
+    }
+}
+
+@Composable
+private fun QuestsCard(state: HomeUiState, onClaim: (com.nihongo.app.domain.game.Quest) -> Unit) {
+    val date = java.time.LocalDate.now()
+    SectionCard {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text("🎯 Задания на сегодня", style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+            Text("за каждое — 🎁", style = MaterialTheme.typography.labelMedium)
+        }
+        state.quests.forEach { q ->
+            val progress = q.progress(state.today)
+            val done = q.done(state.today)
+            val claimed = com.nihongo.app.domain.game.Quests.claimKey(date, q) in state.game.claimed
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text(q.emoji, fontSize = 26.sp)
+                Column(Modifier.weight(1f)) {
+                    Text(q.title, style = MaterialTheme.typography.bodyMedium)
+                    com.nihongo.app.ui.components.GameProgress(progress.toFloat() / q.target, height = 12.dp,
+                        color = if (done) com.nihongo.app.ui.theme.Palette.Green else com.nihongo.app.ui.theme.Palette.Orange)
+                    Text("$progress / ${q.target}", style = MaterialTheme.typography.labelSmall)
+                }
+                when {
+                    claimed -> Text("✅", fontSize = 26.sp)
+                    done -> com.nihongo.app.ui.components.GameButton("🎁", onClick = { onClaim(q) }, colors = com.nihongo.app.ui.components.GameColorSets.Gold)
+                    else -> Text("🎁", fontSize = 26.sp, modifier = Modifier.graphicsLayer { alpha = 0.35f })
+                }
+            }
+        }
     }
 }
 

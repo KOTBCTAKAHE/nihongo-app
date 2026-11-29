@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Офлайн-озвучка всего учебного контента.
 
+Основной движок — VOICEVOX CORE, голос 春日部つむぎ (VOICEVOX_DIR: 0.vvm, open_jtalk_dic, onnxruntime).
+
 Основной движок — нейросеть Kokoro-82M (Apache 2.0), голос jf_alpha; G2P — misaki[ja].
 Запасной — Open JTalk с голосом HTS «Mei» (CC BY 3.0).
 
@@ -93,6 +95,49 @@ def synth_text(text: str) -> str:
     return r
 
 
+_VV = None
+VV_STYLE = int(os.environ.get("VOICEVOX_STYLE", "8"))  # 8 = 春日部つむぎ (ノーマル)
+
+
+def voicevox():
+    """VOICEVOX CORE (если задан VOICEVOX_DIR с 0.vvm, словарём и onnxruntime)."""
+    global _VV
+    if _VV is None:
+        d = os.environ.get("VOICEVOX_DIR", "")
+        if d and os.path.exists(os.path.join(d, "0.vvm")):
+            import glob
+            from voicevox_core.blocking import Onnxruntime, OpenJtalk, Synthesizer, VoiceModelFile
+            so = glob.glob(os.path.join(d, "voicevox_onnxruntime-linux-x64-*", "lib", "libvoicevox_onnxruntime.so*"))[0]
+            syn = Synthesizer(Onnxruntime.load_once(filename=so), OpenJtalk(os.path.join(d, "open_jtalk_dic_utf_8-1.11")))
+            with VoiceModelFile.open(os.path.join(d, "0.vvm")) as m:
+                syn.load_voice_model(m)
+            _VV = syn
+        else:
+            _VV = False
+    return _VV
+
+
+def synth_voicevox(s: str, plain_len: int, syllable: bool):
+    syn = voicevox()
+    if not syn:
+        return None
+    import io
+    q = syn.create_audio_query(s, VV_STYLE)
+    q.speed_scale = 0.9
+    q.pre_phoneme_length = 0.15
+    q.post_phoneme_length = 0.3
+    if syllable:
+        # Отдельный слог произносим протяжнее — так его легче расслышать.
+        for ap in q.accent_phrases:
+            for m in ap.moras:
+                m.vowel_length *= 1.6
+    wav = syn.synthesis(q, VV_STYLE)
+    with wave.open(io.BytesIO(wav)) as f:
+        sr = f.getframerate()
+        x = np.frombuffer(f.readframes(f.getnframes()), dtype=np.int16).astype(np.float64)
+    return x, sr
+
+
 _KOKORO = None
 
 
@@ -139,11 +184,17 @@ def render(text: str, force: bool = False):
     # Одиночные слоги каны нейросеть произносит нечётко («に» звучит как «уни»),
     # поэтому их озвучивает Open JTalk — он точнее на изолированных слогах.
     syllable = plain_len <= 2 and all("\u3040" <= c <= "\u30ff" for c in s)
+    res = None
     try:
-        res = None if syllable else synth_kokoro(s, plain_len)
-    except Exception:  # noqa: BLE001
-        res = None
-    engine = "ok"
+        res = synth_voicevox(s, plain_len, syllable)
+    except Exception as e:  # noqa: BLE001
+        print("voicevox error:", s, e)
+    if res is None:
+        try:
+            res = None if syllable else synth_kokoro(s, plain_len)
+        except Exception:  # noqa: BLE001
+            res = None
+    engine = "voicevox" if voicevox() else "kokoro"
     if res is None:
         # Open JTalk: медленнее, чем по умолчанию; короткие — ещё медленнее.
         speed = 0.65 if plain_len <= 3 else 0.75 if plain_len <= 12 else 0.8
@@ -153,11 +204,19 @@ def render(text: str, force: bool = False):
         except Exception as e:  # noqa: BLE001
             return key, f"error {e}"
     x, sr = res
+    if engine == "voicevox":
+        # паузы уже заданы в audio query
+        x = np.clip(x, -32768, 32767).astype(np.int16)
+        return write_ogg(x, sr, dst, key, engine)
     if len(x) < sr * 0.05:
         return key, "skip"
     # Паузы: 0.15 с в начале (чтобы плеер не «съедал» начало) и 0.3 с в конце.
     x = np.concatenate([np.zeros(int(sr * 0.15)), x, np.zeros(int(sr * 0.3))])
     x = np.clip(x, -32768, 32767).astype(np.int16)
+    return write_ogg(x, sr, dst, key, engine)
+
+
+def write_ogg(x, sr, dst, key, engine):
     with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as tmp:
         with wave.open(tmp.name, "wb") as w:
             w.setnchannels(1)
@@ -182,6 +241,11 @@ def main():
     print("текстов:", len(texts), "уникальных:", len(unique), "kokoro:", bool(kokoro()))
     stats = {}
     only_short = "--short" in sys.argv
+    shard = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--shard=")), None)
+    if shard:
+        si, sn = map(int, shard.split("/"))
+        unique = {k: v for k, v in unique.items() if int(k, 16) % sn == si}
+        print("шард", shard, "текстов:", len(unique))
     for i, t in enumerate(unique.values()):
         if only_short:
             r = synth_text(t)
@@ -193,6 +257,8 @@ def main():
         if i % 100 == 0:
             print(i, stats, flush=True)
     print(stats)
+    if shard:
+        return
     keys = {key_of(t) for t in texts}
     for f in os.listdir(OUT):
         if f.endswith(".ogg") and f[:-4] not in keys:

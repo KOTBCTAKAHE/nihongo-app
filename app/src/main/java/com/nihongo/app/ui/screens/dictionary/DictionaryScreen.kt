@@ -100,7 +100,7 @@ class DictionaryViewModel @Inject constructor(
 }
 
 @Composable
-fun DictionaryScreen(viewModel: DictionaryViewModel = hiltViewModel()) {
+fun DictionaryScreen(onBack: (() -> Unit)? = null, viewModel: DictionaryViewModel = hiltViewModel()) {
     val query by viewModel.query.collectAsStateWithLifecycle()
     val onlyLearned by viewModel.onlyLearned.collectAsStateWithLifecycle()
     val results by viewModel.results.collectAsStateWithLifecycle()
@@ -119,7 +119,7 @@ fun DictionaryScreen(viewModel: DictionaryViewModel = hiltViewModel()) {
         )
     }
 
-    NihongoScaffold(title = "Словарь") { modifier ->
+    NihongoScaffold(title = "Словарь", onBack = onBack) { modifier ->
         Column(modifier.padding(horizontal = 16.dp)) {
             OutlinedTextField(
                 value = query,

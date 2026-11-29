@@ -65,12 +65,22 @@ interface StudyRepository {
         answered: Int,
         correct: Int,
         xp: Int,
+        listening: Int = 0,
     )
 
     suspend fun loadExam(stage: Stage): ExamContent
     suspend fun saveExam(lessonId: String, stage: Stage, result: ExamResult, durationMs: Long, answered: Int, correct: Int)
     fun observeExamResults(): Flow<List<ExamRecord>>
     suspend fun itemDetails(id: String): StudyItem?
+
+    /** Элементы для мини-игр: изученные (есть карточка), иначе базовая хирагана. */
+    suspend fun practiceItems(): List<StudyItem>
+
+    /** Все кандзи с устойчивостью памяти (null — не изучен). */
+    suspend fun kanjiAlbum(): List<Pair<StudyItem, Double?>>
+
+    /** Начислить награду за мини-игру. */
+    suspend fun rewardGame(xp: Int, coins: Int, seconds: Long, correct: Int, answered: Int)
 }
 
 data class ReviewEntry(val card: SrsCard, val item: StudyItem)
@@ -94,9 +104,13 @@ interface DictionaryRepository {
 interface ActivityRepository {
     fun observeActivity(): Flow<List<DayActivity>>
     fun observeStreak(): Flow<Int>
+    fun observeMetDays(): Flow<Set<java.time.LocalDate>>
     fun observeLongestStreak(): Flow<Int>
     fun observeToday(): Flow<DayActivity>
-    suspend fun addStudy(seconds: Long, reviews: Int = 0, newItems: Int = 0, correct: Int = 0, answered: Int = 0, xp: Int = 0)
+    suspend fun addStudy(
+        seconds: Long, reviews: Int = 0, newItems: Int = 0, correct: Int = 0, answered: Int = 0, xp: Int = 0,
+        lessons: Int = 0, perfect: Int = 0, listening: Int = 0,
+    )
     fun observeTotalXp(): Flow<Int>
     /** XP за последние 7 дней (индекс 6 — сегодня). */
     fun observeWeekXp(): Flow<IntArray>
@@ -123,11 +137,40 @@ interface SettingsRepository {
     suspend fun setJapaneseFontScale(scale: Float)
     suspend fun setAudioSpeed(speed: Float)
     suspend fun setSystemVoiceFallback(enabled: Boolean)
+    suspend fun setSoundEffects(enabled: Boolean)
+    suspend fun setHeartsEnabled(enabled: Boolean)
     suspend fun replaceAll(settings: UserSettings)
     val onboarded: Flow<Boolean>
     suspend fun setOnboarded()
     val seenAchievements: Flow<Set<String>>
     suspend fun markAchievementsSeen(ids: Set<String>)
+}
+
+data class GameState(
+    val coins: Int = 0,
+    val freezes: Int = 0,
+    val frozenDays: Set<java.time.LocalDate> = emptySet(),
+    val owned: Set<com.nihongo.app.domain.game.Outfit> = setOf(com.nihongo.app.domain.game.Outfit.NONE),
+    val equipped: com.nihongo.app.domain.game.Outfit = com.nihongo.app.domain.game.Outfit.NONE,
+    val claimed: Set<String> = emptySet(),
+    val league: com.nihongo.app.domain.game.League = com.nihongo.app.domain.game.League.BRONZE,
+    val leagueWeek: java.time.LocalDate? = null,
+    val lastLeagueMessage: String? = null,
+    val best: Map<String, Int> = emptyMap(),
+)
+
+interface GameStateRepository {
+    val state: Flow<GameState>
+    suspend fun addReward(reward: com.nihongo.app.domain.game.Reward)
+    suspend fun buyFreeze(): Boolean
+    suspend fun buyOutfit(outfit: com.nihongo.app.domain.game.Outfit): Boolean
+    suspend fun equip(outfit: com.nihongo.app.domain.game.Outfit)
+    suspend fun claimQuest(key: String): Boolean
+    suspend fun setFreezeState(frozen: Set<java.time.LocalDate>, freezes: Int)
+    suspend fun setLeague(league: com.nihongo.app.domain.game.League, week: java.time.LocalDate, message: String?)
+    suspend fun clearLeagueMessage()
+    /** Сохраняет рекорд игры; true — если это новый рекорд. */
+    suspend fun recordBest(game: String, score: Int): Boolean
 }
 
 interface GameRepository {

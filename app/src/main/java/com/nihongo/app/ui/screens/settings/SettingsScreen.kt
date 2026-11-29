@@ -109,6 +109,8 @@ class SettingsViewModel @Inject constructor(
     fun setJpScale(s: Float) = io { repo.setJapaneseFontScale(s) }
     fun setAudioSpeed(s: Float) = io { repo.setAudioSpeed(s) }
     fun setSystemVoice(v: Boolean) = io { repo.setSystemVoiceFallback(v) }
+    fun setSfx(v: Boolean) = io { repo.setSoundEffects(v) }
+    fun setHearts(v: Boolean) = io { repo.setHeartsEnabled(v) }
 
     private fun io(block: suspend () -> Unit) {
         viewModelScope.launch { block() }
@@ -116,7 +118,7 @@ class SettingsViewModel @Inject constructor(
 }
 
 @Composable
-fun SettingsScreen(onOpenAbout: () -> Unit, viewModel: SettingsViewModel = hiltViewModel()) {
+fun SettingsScreen(onOpenAbout: () -> Unit, onBack: (() -> Unit)? = null, viewModel: SettingsViewModel = hiltViewModel()) {
     val s by viewModel.settings.collectAsStateWithLifecycle()
     val message by viewModel.message.collectAsStateWithLifecycle()
     val context = LocalContext.current
@@ -128,7 +130,7 @@ fun SettingsScreen(onOpenAbout: () -> Unit, viewModel: SettingsViewModel = hiltV
         uri?.let { viewModel.importFrom(context, it) }
     }
 
-    NihongoScaffold(title = "Настройки") { modifier ->
+    NihongoScaffold(title = "Настройки", onBack = onBack) { modifier ->
         Column(
             modifier.verticalScroll(rememberScrollState()).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
@@ -172,6 +174,8 @@ fun SettingsScreen(onOpenAbout: () -> Unit, viewModel: SettingsViewModel = hiltV
                     Text("Проверить: «こんにちは»", style = JpText.body())
                 }
                 SwitchRow("Системный голос, если нет записи", s.systemVoiceFallback, viewModel::setSystemVoice)
+                SwitchRow("Звуки интерфейса (дзинь, фанфары)", s.soundEffects, viewModel::setSfx)
+                SwitchRow("Сердечки в уроках ❤️", s.heartsEnabled, viewModel::setHearts)
                 TextButton(onClick = {
                     runCatching {
                         context.startActivity(

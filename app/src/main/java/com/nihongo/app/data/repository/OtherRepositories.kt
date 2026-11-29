@@ -141,6 +141,7 @@ class DictionaryRepositoryImpl @Inject constructor(
 class ActivityRepositoryImpl @Inject constructor(
     private val db: AppDatabase,
     private val settings: SettingsRepository,
+    private val gameState: com.nihongo.app.domain.repository.GameStateRepository,
     private val time: TimeProvider,
 ) : ActivityRepository {
 
@@ -149,7 +150,13 @@ class ActivityRepositoryImpl @Inject constructor(
     override fun observeActivity(): Flow<List<DayActivity>> =
         db.activityDao().observeAll().map { list -> list.map { it.toDomain() } }
 
+    /** Дни с выполненной целью + замороженные дни (заморозка серии). */
     private fun goalDays(): Flow<Set<LocalDate>> =
+        combine(db.activityDao().observeAll(), settings.settings, gameState.state) { days, s, g ->
+            days.filter { d -> metGoal(d, s.goalType, s.goalValue) }.mapTo(HashSet()) { LocalDate.parse(it.date) } + g.frozenDays
+        }
+
+    override fun observeMetDays(): Flow<Set<LocalDate>> =
         combine(db.activityDao().observeAll(), settings.settings) { days, s ->
             days.filter { d -> metGoal(d, s.goalType, s.goalValue) }.mapTo(HashSet()) { LocalDate.parse(it.date) }
         }
@@ -171,7 +178,10 @@ class ActivityRepositoryImpl @Inject constructor(
         IntArray(7) { i -> days.firstOrNull { it.date == today.minusDays((6 - i).toLong()).toString() }?.xp ?: 0 }
     }
 
-    override suspend fun addStudy(seconds: Long, reviews: Int, newItems: Int, correct: Int, answered: Int, xp: Int) {
+    override suspend fun addStudy(
+        seconds: Long, reviews: Int, newItems: Int, correct: Int, answered: Int, xp: Int,
+        lessons: Int, perfect: Int, listening: Int,
+    ) {
         mutex.withLock {
             withContext(Dispatchers.IO) {
                 val date = time.today().toString()
@@ -184,6 +194,9 @@ class ActivityRepositoryImpl @Inject constructor(
                         correct = cur.correct + correct,
                         answered = cur.answered + answered,
                         xp = cur.xp + xp,
+                        lessons = cur.lessons + lessons,
+                        perfect = cur.perfect + perfect,
+                        listening = cur.listening + listening,
                     )
                 )
             }
@@ -202,7 +215,7 @@ class ActivityRepositoryImpl @Inject constructor(
     }
 
     private fun DailyActivityEntity.toDomain() =
-        DayActivity(date, studySeconds, reviews, newItems, correct, answered, xp)
+        DayActivity(date, studySeconds, reviews, newItems, correct, answered, xp, lessons, perfect, listening)
 }
 
 /** Порядок черт из assets/content/strokes.json (KanjiVG), загружается лениво один раз. */

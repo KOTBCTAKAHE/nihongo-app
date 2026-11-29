@@ -31,7 +31,7 @@ import javax.inject.Singleton
     val itemId: String, val rating: Int, val stateBefore: Int, val reviewedAt: Long,
     val elapsedDays: Double, val scheduledDays: Int, val durationMs: Long,
 )
-@Serializable data class BackupDay(val date: String, val studySeconds: Long, val reviews: Int, val newItems: Int, val correct: Int, val answered: Int, val xp: Int = 0)
+@Serializable data class BackupDay(val date: String, val studySeconds: Long, val reviews: Int, val newItems: Int, val correct: Int, val answered: Int, val xp: Int = 0, val lessons: Int = 0, val perfect: Int = 0, val listening: Int = 0)
 @Serializable data class BackupExam(
     val level: String, val takenAt: Long, val vocabulary: Int, val grammar: Int, val reading: Int,
     val listening: Int, val total: Int, val passed: Boolean,
@@ -112,7 +112,7 @@ class BackupRepositoryImpl @Inject constructor(
             logs = db.reviewDao().allLogs().map {
                 BackupLog(it.itemId, it.rating, it.stateBefore, it.reviewedAt, it.elapsedDays, it.scheduledDays, it.durationMs)
             },
-            days = db.activityDao().getAll().map { BackupDay(it.date, it.studySeconds, it.reviews, it.newItems, it.correct, it.answered, it.xp) },
+            days = db.activityDao().getAll().map { BackupDay(it.date, it.studySeconds, it.reviews, it.newItems, it.correct, it.answered, it.xp, it.lessons, it.perfect, it.listening) },
             exams = db.examDao().getAll().map {
                 BackupExam(it.level, it.takenAt, it.vocabulary, it.grammar, it.reading, it.listening, it.total, it.passed)
             },
@@ -135,7 +135,7 @@ class BackupRepositoryImpl @Inject constructor(
             db.reviewDao().insertLogs(file.logs.map {
                 ReviewLogEntity(0, it.itemId, it.rating, it.stateBefore, it.reviewedAt, it.elapsedDays, it.scheduledDays, it.durationMs)
             })
-            db.activityDao().insertAll(file.days.map { DailyActivityEntity(it.date, it.studySeconds, it.reviews, it.newItems, it.correct, it.answered, it.xp) })
+            db.activityDao().insertAll(file.days.map { DailyActivityEntity(it.date, it.studySeconds, it.reviews, it.newItems, it.correct, it.answered, it.xp, it.lessons, it.perfect, it.listening) })
             db.examDao().insertAll(file.exams.map {
                 MockExamResultEntity(0, it.level, it.takenAt, it.vocabulary, it.grammar, it.reading, it.listening, it.total, it.passed)
             })

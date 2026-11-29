@@ -33,6 +33,7 @@ import com.nihongo.app.domain.repository.ReminderScheduler
 import com.nihongo.app.ui.components.LocalShowFurigana
 import com.nihongo.app.ui.components.LocalTts
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import com.nihongo.app.domain.repository.ContentRepository
 import com.nihongo.app.domain.repository.SettingsRepository
 import com.nihongo.app.ui.navigation.NihongoNavHost
@@ -59,7 +60,13 @@ class MainViewModel @Inject constructor(
     private val content: ContentRepository,
     settingsRepository: SettingsRepository,
     reminders: ReminderScheduler,
+    private val maintenance: com.nihongo.app.data.repository.GameMaintenance,
+    gameState: com.nihongo.app.domain.repository.GameStateRepository,
 ) : ViewModel() {
+
+    val outfit: StateFlow<com.nihongo.app.domain.game.Outfit> = gameState.state
+        .map { it.equipped }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, com.nihongo.app.domain.game.Outfit.NONE)
 
     private val _startup = MutableStateFlow<StartupState>(StartupState.Loading)
     val startup: StateFlow<StartupState> = _startup.asStateFlow()
@@ -91,7 +98,10 @@ class MainViewModel @Inject constructor(
     fun importContent() {
         _startup.value = StartupState.Loading
         viewModelScope.launch {
-            _startup.value = runCatching { content.ensureContentImported() }.fold(
+            _startup.value = runCatching {
+                content.ensureContentImported()
+                runCatching { maintenance.run() }
+            }.fold(
                 onSuccess = { StartupState.Ready },
                 onFailure = { StartupState.Failed(it.message ?: it.javaClass.simpleName) },
             )
@@ -105,6 +115,7 @@ class MainActivity : ComponentActivity() {
     private val viewModel: MainViewModel by viewModels()
 
     @Inject lateinit var speaker: Speaker
+    @Inject lateinit var sfx: com.nihongo.app.data.tts.SfxPlayer
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -114,9 +125,10 @@ class MainActivity : ComponentActivity() {
             val settings by viewModel.settings.collectAsStateWithLifecycle()
             val startup by viewModel.startup.collectAsStateWithLifecycle()
             val onboarded by viewModel.onboarded.collectAsStateWithLifecycle()
+            val outfit by viewModel.outfit.collectAsStateWithLifecycle()
             val s = settings ?: UserSettings()
             NihongoTheme(themeMode = s.themeMode, japaneseScale = s.japaneseFontScale) {
-              CompositionLocalProvider(LocalTts provides speaker, LocalShowFurigana provides s.showFurigana) {
+              CompositionLocalProvider(LocalTts provides speaker, com.nihongo.app.ui.components.LocalOutfit provides outfit, com.nihongo.app.ui.components.LocalSfx provides sfx, LocalShowFurigana provides s.showFurigana) {
                 Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
                     when (val st = startup) {
                         StartupState.Loading -> Splash(null, onRetry = {})

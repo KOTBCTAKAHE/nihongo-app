@@ -150,11 +150,45 @@ fun GameOption(
 
 enum class Mood { HAPPY, CHEER, SAD, THINK }
 
+/** Текущий наряд маскота (задаётся на уровне приложения). */
+val LocalOutfit = androidx.compose.runtime.compositionLocalOf { com.nihongo.app.domain.game.Outfit.NONE }
+
 /**
  * Маскот «Онигири-кун»: рисовый шарик с нори. Покачивается и меняет эмоцию.
  */
 @Composable
-fun Mascot(mood: Mood = Mood.HAPPY, modifier: Modifier = Modifier, size: Dp = 96.dp) {
+fun Mascot(
+    mood: Mood = Mood.HAPPY,
+    modifier: Modifier = Modifier,
+    size: Dp = 96.dp,
+    outfit: com.nihongo.app.domain.game.Outfit = LocalOutfit.current,
+) {
+    Box(modifier.size(size), contentAlignment = Alignment.TopCenter) {
+        MascotBody(mood, size, outfit)
+        val emoji = when (outfit) {
+            com.nihongo.app.domain.game.Outfit.STRAW_HAT -> "👒"
+            com.nihongo.app.domain.game.Outfit.CROWN -> "👑"
+            com.nihongo.app.domain.game.Outfit.HEADPHONES -> "🎧"
+            com.nihongo.app.domain.game.Outfit.SAKURA -> "🌸"
+            else -> null
+        }
+        if (emoji != null) {
+            val fs = (size.value * if (outfit == com.nihongo.app.domain.game.Outfit.SAKURA) 0.22f else 0.42f)
+            Text(
+                emoji,
+                fontSize = androidx.compose.ui.unit.TextUnit(fs, androidx.compose.ui.unit.TextUnitType.Sp),
+                modifier = Modifier.offset(
+                    x = if (outfit == com.nihongo.app.domain.game.Outfit.SAKURA) size * 0.22f else 0.dp,
+                    y = if (outfit == com.nihongo.app.domain.game.Outfit.SAKURA) size * 0.12f else -size * 0.16f,
+                ),
+            )
+        }
+    }
+}
+
+@Composable
+private fun MascotBody(mood: Mood, size: Dp, outfit: com.nihongo.app.domain.game.Outfit) {
+    val modifier = Modifier
     val t = rememberInfiniteTransition(label = "mascot")
     val bounce by t.animateFloat(
         0f, if (mood == Mood.CHEER) -10f else -4f,
@@ -213,6 +247,41 @@ fun Mascot(mood: Mood = Mood.HAPPY, modifier: Modifier = Modifier, size: Dp = 96
                 drawOval(Palette.Sky, Offset(w * 0.66f, eyeY + w * 0.05f), Size(w * 0.04f, w * 0.07f))
             }
             Mood.THINK -> drawCircle(outline, w * 0.03f, Offset(w * 0.5f, mouthY + w * 0.01f), style = Stroke(stroke))
+        }
+        // Наряды, нарисованные вектором
+        when (outfit) {
+            com.nihongo.app.domain.game.Outfit.HACHIMAKI -> {
+                drawLine(Color.White, Offset(w * 0.2f, h * 0.36f), Offset(w * 0.8f, h * 0.36f), strokeWidth = w * 0.08f, cap = StrokeCap.Round)
+                drawLine(outline, Offset(w * 0.2f, h * 0.32f), Offset(w * 0.8f, h * 0.32f), strokeWidth = stroke * 0.6f)
+                drawLine(outline, Offset(w * 0.2f, h * 0.40f), Offset(w * 0.8f, h * 0.40f), strokeWidth = stroke * 0.6f)
+                drawCircle(Palette.Red, w * 0.035f, Offset(w * 0.5f, h * 0.36f))
+                drawLine(Color.White, Offset(w * 0.8f, h * 0.36f), Offset(w * 0.95f, h * 0.30f), strokeWidth = w * 0.05f, cap = StrokeCap.Round)
+                drawLine(Color.White, Offset(w * 0.8f, h * 0.36f), Offset(w * 0.97f, h * 0.42f), strokeWidth = w * 0.05f, cap = StrokeCap.Round)
+            }
+            com.nihongo.app.domain.game.Outfit.GLASSES -> {
+                for (x in listOf(0.36f, 0.64f)) drawCircle(outline, w * 0.085f, Offset(w * x, eyeY), style = Stroke(stroke))
+                drawLine(outline, Offset(w * 0.445f, eyeY), Offset(w * 0.555f, eyeY), strokeWidth = stroke)
+            }
+            com.nihongo.app.domain.game.Outfit.CAT_EARS -> {
+                for (side in listOf(-1f, 1f)) {
+                    val cx = w * (0.5f + side * 0.17f)
+                    val ear = Path().apply {
+                        moveTo(cx - w * 0.09f, h * 0.24f); lineTo(cx + side * w * 0.04f, h * 0.02f); lineTo(cx + w * 0.09f, h * 0.24f); close()
+                    }
+                    drawPath(ear, Color(0xFFFFB6C8)); drawPath(ear, outline, style = Stroke(stroke))
+                }
+            }
+            com.nihongo.app.domain.game.Outfit.KABUTO -> {
+                drawArc(Color(0xFF2B2B3A), 180f, 180f, true, Offset(w * 0.22f, h * 0.06f), Size(w * 0.56f, h * 0.4f))
+                drawLine(Color(0xFF2B2B3A), Offset(w * 0.14f, h * 0.27f), Offset(w * 0.86f, h * 0.27f), strokeWidth = w * 0.06f, cap = StrokeCap.Round)
+                val crest = Path().apply {
+                    moveTo(w * 0.5f, h * 0.12f); quadraticTo(w * 0.3f, h * -0.02f, w * 0.22f, h * -0.06f)
+                    moveTo(w * 0.5f, h * 0.12f); quadraticTo(w * 0.7f, h * -0.02f, w * 0.78f, h * -0.06f)
+                }
+                drawPath(crest, Palette.Gold, style = Stroke(w * 0.045f, cap = StrokeCap.Round))
+                drawCircle(Palette.Gold, w * 0.04f, Offset(w * 0.5f, h * 0.15f))
+            }
+            else -> Unit
         }
         if (mood == Mood.CHEER) {
             drawCircle(Palette.Gold, w * 0.03f, Offset(w * 0.1f, h * 0.2f))

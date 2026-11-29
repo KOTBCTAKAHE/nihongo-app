@@ -151,6 +151,10 @@ data class UserSettings(
     val audioSpeed: Float = 1.0f,
     /** Использовать системный TTS, если встроенной записи нет (может звучать другим голосом). */
     val systemVoiceFallback: Boolean = false,
+    /** Звуки интерфейса (верно/ошибка/фанфары). */
+    val soundEffects: Boolean = true,
+    /** Сердечки в уроках. */
+    val heartsEnabled: Boolean = true,
 ) {
     fun showRomajiFor(stage: Stage): Boolean = when (romajiMode) {
         RomajiMode.ALWAYS -> true
@@ -167,4 +171,7 @@ data class DayActivity(
     val correct: Int,
     val answered: Int,
     val xp: Int = 0,
+    val lessons: Int = 0,
+    val perfect: Int = 0,
+    val listening: Int = 0,
 )

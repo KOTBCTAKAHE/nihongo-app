@@ -43,6 +43,8 @@ import com.nihongo.app.domain.exercise.WritingExercise
 import androidx.compose.foundation.background
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.animation.core.tween
 import com.nihongo.app.ui.components.FuriganaText
 import com.nihongo.app.ui.components.GameButton
 import com.nihongo.app.ui.components.GameColorSets
@@ -73,9 +75,19 @@ fun ExerciseHost(
     val tts = LocalTts.current
     val haptic = LocalHapticFeedback.current
     DisposableEffect(Unit) { onDispose { tts?.stop() } }
+    val sfx = com.nihongo.app.ui.components.LocalSfx.current
+    val shake = remember { androidx.compose.animation.core.Animatable(0f) }
     LaunchedEffect(result) {
-        result?.let { haptic.performHapticFeedback(if (it) HapticFeedbackType.TextHandleMove else HapticFeedbackType.LongPress) }
+        result?.let {
+            haptic.performHapticFeedback(if (it) HapticFeedbackType.TextHandleMove else HapticFeedbackType.LongPress)
+            if (instantFeedback) sfx?.play(if (it) com.nihongo.app.data.tts.Sfx.CORRECT else com.nihongo.app.data.tts.Sfx.WRONG)
+            if (!it) {
+                for (x in listOf(18f, -16f, 12f, -8f, 4f, 0f)) shake.animateTo(x, tween(45))
+            }
+        }
     }
+    val appear = remember { androidx.compose.animation.core.Animatable(0f) }
+    LaunchedEffect(Unit) { appear.animateTo(1f, androidx.compose.animation.core.spring(dampingRatio = 0.55f, stiffness = 400f)) }
 
     LaunchedEffect(Unit) {
         val audio = when (exercise) {
@@ -85,7 +97,15 @@ fun ExerciseHost(
         audio?.let { tts?.speak(it) }
     }
 
-    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+    Column(
+        modifier.fillMaxWidth().graphicsLayer {
+            translationX = shake.value * density
+            scaleX = 0.9f + 0.1f * appear.value
+            scaleY = 0.9f + 0.1f * appear.value
+            alpha = appear.value.coerceIn(0f, 1f)
+        },
+        verticalArrangement = Arrangement.spacedBy(16.dp),
+    ) {
         Column(
             Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.spacedBy(16.dp),

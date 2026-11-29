@@ -90,10 +90,10 @@ class StatsViewModel @Inject constructor(
 }
 
 @Composable
-fun StatsScreen(onOpenAchievements: () -> Unit, viewModel: StatsViewModel = hiltViewModel()) {
+fun StatsScreen(onOpenAchievements: () -> Unit, onBack: (() -> Unit)? = null, viewModel: StatsViewModel = hiltViewModel()) {
     val state by viewModel.state.collectAsStateWithLifecycle()
 
-    NihongoScaffold(title = "Прогресс") { modifier ->
+    NihongoScaffold(title = "Статистика", onBack = onBack) { modifier ->
         Column(
             modifier.verticalScroll(rememberScrollState()).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),

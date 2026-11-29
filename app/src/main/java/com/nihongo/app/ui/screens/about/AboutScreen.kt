@@ -53,11 +53,18 @@ private val sources = listOf(
         usage = "Распределение кандзи по уровням JLPT, чтения и число черт.",
     ),
     Source(
+        name = "VOICEVOX:春日部つむぎ",
+        author = "VOICEVOX (Hiroshiba) · голос © 春日部つむぎ",
+        license = "Бесплатно с указанием «VOICEVOX:春日部つむぎ»; VOICEVOX CORE — MIT",
+        url = "https://voicevox.hiroshiba.jp",
+        usage = "Озвучка всех знаков, слов, примеров и текстов (записи сгенерированы заранее, работает офлайн).",
+    ),
+    Source(
         name = "Kokoro-82M (голос jf_alpha)",
         author = "hexgrad; ONNX-версия — thewh1teagle/kokoro-onnx; G2P — misaki",
         license = "Apache License 2.0",
         url = "https://github.com/hexgrad/kokoro",
-        usage = "Нейросетевая озвучка всех слов, знаков, примеров и текстов (записи сгенерированы заранее, работает офлайн).",
+        usage = "Запасной нейросетевой движок озвучки в инструментах сборки.",
     ),
     Source(
         name = "Голос HTS «Mei» и Open JTalk",
@@ -83,7 +90,7 @@ fun AboutScreen(onBack: () -> Unit) {
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Text(
-                "Нихонго ${BuildConfig.VERSION_NAME}. Приложение работает полностью офлайн. " +
+                "Нихонго ${BuildConfig.VERSION_NAME}. Приложение работает полностью офлайн. Голос: VOICEVOX:春日部つむぎ. " +
                     "Объяснения грамматики и русские переводы написаны для этого приложения.",
                 style = MaterialTheme.typography.bodyMedium,
             )

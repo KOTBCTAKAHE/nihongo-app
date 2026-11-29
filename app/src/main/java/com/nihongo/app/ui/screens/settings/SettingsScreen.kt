@@ -150,7 +150,7 @@ fun SettingsScreen(onOpenAbout: () -> Unit, onBack: (() -> Unit)? = null, viewMo
             SectionCard {
                 Text("Озвучка", style = MaterialTheme.typography.titleMedium)
                 Text(
-                    "Встроенный японский голос работает офлайн и не требует Google: все слова, знаки, примеры и тексты уже записаны в приложении. " +
+                    "Встроенный голос VOICEVOX:春日部つむぎ работает офлайн и не требует Google: все слова, знаки, примеры и тексты уже записаны в приложении. " +
                         "Системный синтезатор используется, только если записи нет.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
